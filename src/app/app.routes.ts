@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { HomePageComponent } from './features/home/home-page.component';
 import { ProductDetailComponent } from './features/product-detail/product-detail.component';
 import { CategoryPageComponent } from './features/category-page/category-page.component';
+import { CategoryDetailComponent } from './features/category-detail/category-detail.component';
 import { FavoritesPageComponent } from './features/favorites/favorites-page.component';
 import { adminGuard } from './core/guards/admin.guard';
 
@@ -9,6 +10,7 @@ export const routes: Routes = [
   { path: '', component: HomePageComponent, title: 'Crumb & Bloom | Fresh Eggless Cakes' },
   { path: 'cakes', component: CategoryPageComponent, title: 'Cakes | Crumb & Bloom' },
   { path: 'cakes/:category', component: CategoryPageComponent, title: 'Shop Cakes | Crumb & Bloom' },
+  { path: 'category/:category', component: CategoryDetailComponent, title: 'Shop | Crumb & Bloom' },
   {
     path: 'best-sellers',
     loadComponent: () => import('./features/best-sellers/best-sellers-page.component').then(module => module.BestSellersPageComponent),

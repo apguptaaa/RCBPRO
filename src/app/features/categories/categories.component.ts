@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { StoreService } from '../../core/services/store.service';
+import { CATEGORY_META } from '../../core/data/catalog.data';
 
 @Component({
   selector: 'app-categories',
@@ -17,6 +18,11 @@ export class CategoriesComponent {
   }
 
   pick(name: string): void {
-    void this.router.navigate(['/cakes', name]);
+    // Categories with rich subcategory pages go to /category/:name
+    if (CATEGORY_META[name]) {
+      void this.router.navigate(['/category', name]);
+    } else {
+      void this.router.navigate(['/cakes', name]);
+    }
   }
 }

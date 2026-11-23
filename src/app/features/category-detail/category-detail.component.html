@@ -1,0 +1,342 @@
+<main class="min-h-screen" style="background:#f7f0e5;">
+
+  <!-- ═══ HERO ═══ -->
+  <div class="relative overflow-hidden" style="min-height:280px;">
+    @if (categoryData(); as cat) {
+      <img [src]="cat.image" [alt]="cat.name"
+        class="absolute inset-0 h-full w-full object-cover"
+        style="filter:brightness(.3) saturate(1.3);" />
+    }
+    <div class="absolute inset-0"
+      style="background:linear-gradient(135deg,rgba(36,21,15,.95) 0%,rgba(58,36,27,.75) 55%,rgba(168,111,69,.4) 100%);"></div>
+
+    <div class="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
+      <nav class="mb-5 flex flex-wrap items-center gap-1.5 text-xs" style="color:rgba(255,250,243,.5);">
+        <a routerLink="/" class="transition hover:text-white">Home</a>
+        <svg lucideChevronRight [size]="12"></svg>
+        <a routerLink="/cakes" class="transition hover:text-white">Cakes</a>
+        <svg lucideChevronRight [size]="12"></svg>
+        @if (activeSubcategory() && activeSubcategory() !== 'All') {
+          <button (click)="clearSub()" class="transition hover:text-white">{{ categoryName() }}</button>
+          <svg lucideChevronRight [size]="12"></svg>
+          <span style="color:#f0d0a6;font-weight:700;">{{ activeSubcategory() }}</span>
+        } @else {
+          <span style="color:#f0d0a6;font-weight:700;">{{ categoryName() }}</span>
+        }
+      </nav>
+
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span class="block text-[10px] font-black uppercase tracking-[.3em]" style="color:#d8b7a4;">Fresh from our kitchen</span>
+          <h1 class="mt-2 font-display text-5xl font-extrabold leading-tight text-white sm:text-6xl">
+            @if (activeSubcategory() && activeSubcategory() !== 'All') { {{ activeSubcategory() }}
+            } @else { {{ categoryName() }} }
+          </h1>
+          <p class="mt-3 max-w-xl text-sm leading-6" style="color:rgba(255,250,243,.70);">
+            @if (meta()) { {{ meta()!.heroDescription }}
+            } @else { Freshly made, 100% eggless cakes for your Gwalior celebrations. }
+          </p>
+        </div>
+        <div class="flex shrink-0 flex-wrap items-center gap-2">
+          <span class="rounded-full px-4 py-1.5 text-xs font-bold" style="background:rgba(255,250,243,.12);color:#fffaf3;">
+            {{ allProducts().length }} cakes
+          </span>
+          @if (activeSubcategory()) {
+            <button (click)="clearSub()" class="rounded-full px-4 py-1.5 text-xs font-bold transition hover:opacity-80"
+              style="background:#a86f45;color:#fffaf3;">
+              ← All {{ categoryName() }}
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ BODY ═══ -->
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+
+    <!-- ══ STATE A — Subcategory picker ══ -->
+    @if (!activeSubcategory() && meta() && meta()!.subcategories.length) {
+      <section class="cat-grid-enter">
+        <div class="mb-8 text-center">
+          <span class="text-xs font-black uppercase tracking-[.28em]" style="color:#a86f45;">Choose your style</span>
+          <h2 class="mt-2 font-display text-3xl font-bold sm:text-4xl" style="color:#24150f;">What are you looking for?</h2>
+          <p class="mt-2 text-sm" style="color:rgba(58,36,27,.60);">Pick a style below to see matching cakes</p>
+        </div>
+
+        <!-- Mobile: 2-col compact image cards (fully visible, no scroll) -->
+        <div class="grid grid-cols-2 gap-3 sm:hidden">
+          <button (click)="selectSub('All')"
+            class="group relative overflow-hidden text-left cat-card-enter"
+            style="border-radius:1rem;min-height:120px;box-shadow:0 4px 16px rgba(58,36,27,.13);">
+            @if (categoryData(); as cat) {
+              <img [src]="cat.image" alt="All" class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-110" />
+            }
+            <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(36,21,15,.88) 0%,rgba(36,21,15,.15) 65%,transparent 100%);"></div>
+            <div class="absolute inset-x-0 bottom-0 p-3">
+              <span class="block font-display text-sm font-bold leading-tight text-white">All</span>
+              <span class="block text-[10px]" style="color:rgba(255,250,243,.70);">{{ allProducts().length }} cakes</span>
+            </div>
+          </button>
+
+          @for (sub of meta()!.subcategories; track sub.name; let i = $index) {
+            <button (click)="selectSub(sub.name)"
+              class="group relative overflow-hidden text-left cat-card-enter"
+              [style.animationDelay]="animDelay(i)"
+              style="border-radius:1rem;min-height:120px;box-shadow:0 4px 16px rgba(58,36,27,.13);">
+              <img [src]="sub.image" [alt]="sub.name"
+                class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-110" />
+              <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(36,21,15,.88) 0%,rgba(36,21,15,.15) 65%,transparent 100%);"></div>
+              <div class="absolute inset-x-0 bottom-0 p-3">
+                <span class="block font-display text-sm font-bold leading-tight text-white">{{ sub.name }}</span>
+                <span class="block text-[10px]" style="color:rgba(255,250,243,.70);">{{ sub.note }}</span>
+              </div>
+            </button>
+          }
+        </div>
+
+        <!-- Desktop sm+: tall image cards -->
+        <div class="hidden gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-3">
+          <button (click)="selectSub('All')"
+            class="group relative overflow-hidden text-left"
+            style="border-radius:1.5rem;min-height:230px;box-shadow:0 8px 28px rgba(58,36,27,.14);transform:translateZ(0);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease;"
+            onmouseenter="this.style.transform='translateY(-4px)';this.style.boxShadow='0 16px 40px rgba(58,36,27,.2)'"
+            onmouseleave="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 28px rgba(58,36,27,.14)'">
+            @if (categoryData(); as cat) {
+              <img [src]="cat.image" alt="All" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+            }
+            <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(36,21,15,.92) 0%,rgba(36,21,15,.25) 55%,transparent 100%);"></div>
+            <div class="absolute inset-x-0 bottom-0 p-5">
+              <span class="block font-display text-xl font-bold text-white">All {{ categoryName() }}</span>
+              <span class="block text-xs mt-1" style="color:rgba(255,250,243,.70);">Browse everything · {{ allProducts().length }} cakes</span>
+              <span class="mt-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold"
+                style="background:rgba(255,250,243,.18);color:#fffaf3;backdrop-filter:blur(6px);">
+                Explore <svg lucideChevronRight [size]="13"></svg>
+              </span>
+            </div>
+          </button>
+
+          @for (sub of meta()!.subcategories; track sub.name; let i = $index) {
+            <button (click)="selectSub(sub.name)"
+              class="group relative overflow-hidden text-left cat-card-enter"
+              [style.animationDelay]="animDelay(i)"
+              style="border-radius:1.5rem;min-height:230px;box-shadow:0 8px 28px rgba(58,36,27,.14);transform:translateZ(0);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease;"
+              onmouseenter="this.style.transform='translateY(-4px)';this.style.boxShadow='0 16px 40px rgba(58,36,27,.2)'"
+              onmouseleave="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 28px rgba(58,36,27,.14)'">
+              <img [src]="sub.image" [alt]="sub.name"
+                class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+              <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(36,21,15,.92) 0%,rgba(36,21,15,.25) 55%,transparent 100%);"></div>
+              <div class="absolute inset-x-0 bottom-0 p-5">
+                <span class="block font-display text-xl font-bold text-white">{{ sub.name }}</span>
+                <span class="block text-xs mt-1" style="color:rgba(255,250,243,.70);">{{ sub.note }}</span>
+                <span class="mt-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold"
+                  style="background:rgba(255,250,243,.18);color:#fffaf3;backdrop-filter:blur(6px);">
+                  Explore <svg lucideChevronRight [size]="13"></svg>
+                </span>
+              </div>
+            </button>
+          }
+        </div>
+      </section>
+
+    } @else {
+
+      <!-- ══ STATE B — Product listing ══ -->
+      <div class="lg:flex lg:gap-8">
+
+        <!-- Desktop sidebar -->
+        @if (meta() && meta()!.subcategories.length) {
+          <aside class="hidden lg:block lg:w-60 lg:shrink-0">
+            <div class="sticky top-24 overflow-hidden rounded-2xl"
+              style="background:white;border:1px solid rgba(58,36,27,.08);box-shadow:0 4px 20px rgba(58,36,27,.07);">
+              <div class="border-b p-4" style="border-color:rgba(58,36,27,.07);">
+                <p class="text-[10px] font-black uppercase tracking-[.25em]" style="color:#a86f45;">Filter by style</p>
+              </div>
+              <div class="p-2">
+                <!-- All -->
+                <button (click)="selectSub('All')"
+                  class="mb-1 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all duration-200"
+                  [style]="activeSubcategory() === 'All' ? 'background:#3a241b;color:#fffaf3;' : 'color:#3a241b;'">
+                  <div class="h-8 w-8 shrink-0 overflow-hidden rounded-lg" style="background:#e8d7c0;">
+                    @if (categoryData(); as cat) {
+                      <img [src]="cat.image" alt="" class="h-full w-full object-cover" />
+                    }
+                  </div>
+                  <span class="flex-1 text-left">All</span>
+                  @if (activeSubcategory() === 'All') {
+                    <span class="h-2 w-2 shrink-0 rounded-full" style="background:#a86f45;"></span>
+                  }
+                </button>
+
+                @for (sub of meta()!.subcategories; track sub.name) {
+                  <button (click)="selectSub(sub.name)"
+                    class="mb-1 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all duration-200"
+                    [style]="activeSubcategory() === sub.name ? 'background:#3a241b;color:#fffaf3;' : 'color:#3a241b;'">
+                    <div class="h-8 w-8 shrink-0 overflow-hidden rounded-lg" style="background:#e8d7c0;">
+                      <img [src]="sub.image" [alt]="sub.name" class="h-full w-full object-cover" />
+                    </div>
+                    <span class="flex-1 text-left leading-tight">{{ sub.name }}</span>
+                    @if (activeSubcategory() === sub.name) {
+                      <span class="h-2 w-2 shrink-0 rounded-full" style="background:#a86f45;"></span>
+                    }
+                  </button>
+                }
+              </div>
+              <div class="border-t p-3" style="border-color:rgba(58,36,27,.07);">
+                <button (click)="clearSub()"
+                  class="w-full rounded-xl border py-2.5 text-xs font-bold transition hover:opacity-80"
+                  style="border-color:rgba(58,36,27,.15);color:#3a241b;">
+                  ← All styles
+                </button>
+              </div>
+            </div>
+          </aside>
+        }
+
+        <!-- Product grid -->
+        <div id="cat-products" class="min-w-0 flex-1">
+
+          <!-- ── Mobile filter: styled dropdown ── (hidden on lg) -->
+          @if (meta() && meta()!.subcategories.length) {
+            <div class="mb-5 lg:hidden">
+              <label class="mb-1.5 block text-xs font-bold uppercase tracking-[.18em]" style="color:#a86f45;"
+                for="mobile-style-select">Filter by style</label>
+              <div class="relative">
+                <!-- Custom arrow -->
+                <div class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2"
+                  style="color:#3a241b;">
+                  <svg lucideChevronRight [size]="16" style="transform:rotate(90deg);"></svg>
+                </div>
+                <select
+                  id="mobile-style-select"
+                  (change)="onDropdownChange($event)"
+                  class="w-full appearance-none rounded-xl pr-10 pl-4 py-3.5 text-sm font-semibold outline-none transition"
+                  style="background:white;border:1.5px solid rgba(58,36,27,.15);color:#24150f;box-shadow:0 2px 10px rgba(58,36,27,.08);">
+                  <option value="All">All {{ categoryName() }}</option>
+                  @for (sub of meta()!.subcategories; track sub.name) {
+                    <option [value]="sub.name"
+                      [selected]="activeSubcategory() === sub.name">
+                      {{ sub.name }}
+                    </option>
+                  }
+                </select>
+              </div>
+            </div>
+          }
+
+          <!-- Section heading -->
+          <div class="mb-5 flex items-end justify-between gap-4">
+            <div>
+              <h2 class="font-display text-2xl font-bold sm:text-3xl" style="color:#24150f;">
+                @if (activeSubcategory() && activeSubcategory() !== 'All') {
+                  {{ activeSubcategory() }} {{ categoryName() }}
+                } @else {
+                  All {{ categoryName() }}
+                }
+              </h2>
+              <p class="mt-1 text-sm" style="color:rgba(58,36,27,.50);">
+                {{ filteredProducts().length }} {{ filteredProducts().length === 1 ? 'cake' : 'cakes' }}
+              </p>
+            </div>
+            @if (activeSubcategory() && activeSubcategory() !== 'All') {
+              <button (click)="clearSub()" class="shrink-0 text-xs font-bold transition hover:opacity-70 hidden sm:block"
+                style="color:#a86f45;">
+                ← All styles
+              </button>
+            }
+          </div>
+
+          <!-- Cards -->
+          @if (filteredProducts().length) {
+            <div class="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3" [attr.data-key]="gridKey()">
+              @for (product of filteredProducts(); track product.id; let i = $index) {
+                <article
+                  class="cat-card-enter group overflow-hidden"
+                  [style]="'animation-delay:' + animDelay(i) + ';border-radius:1.25rem;background:white;border:1px solid rgba(58,36,27,.08);box-shadow:0 4px 16px rgba(58,36,27,.08);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease;'"
+                  onmouseenter="this.style.transform='translateY(-5px)';this.style.boxShadow='0 12px 32px rgba(58,36,27,.14)'"
+                  onmouseleave="this.style.transform='translateY(0)';this.style.boxShadow='0 4px 16px rgba(58,36,27,.08)'">
+
+                  <div class="relative overflow-hidden" style="aspect-ratio:1/1;background:#e8d7c0;">
+                    <a [routerLink]="['/products', product.id]">
+                      <img [src]="product.image" [alt]="product.name"
+                        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        loading="lazy" />
+                    </a>
+                    <button (click)="store.toggleWishlist(product.id)"
+                      class="absolute right-2.5 top-2.5 grid h-9 w-9 place-items-center rounded-full transition-all duration-200"
+                      [style]="store.isWishlisted(product.id) ? 'background:#3a241b;color:#fffaf3;' : 'background:rgba(255,255,255,.92);color:#3a241b;'">
+                      <svg lucideHeart [size]="16" [class]="store.isWishlisted(product.id) ? 'fill-current' : ''"></svg>
+                    </button>
+                    <div class="absolute inset-x-0 bottom-0 translate-y-full p-2.5 transition-transform duration-300 group-hover:translate-y-0">
+                      <button (click)="store.quickView.set(product)"
+                        class="w-full rounded-xl py-2.5 text-xs font-bold"
+                        style="background:rgba(36,21,15,.88);color:#fffaf3;backdrop-filter:blur(8px);">
+                        Quick view
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="p-3 sm:p-4">
+                    <span class="text-[10px] font-black uppercase tracking-[.14em]" style="color:#a86f45;">
+                      {{ product.category }}
+                    </span>
+                    <h3 class="mt-1.5 font-display text-sm font-bold leading-snug sm:text-base"
+                      style="color:#24150f;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">
+                      <a [routerLink]="['/products', product.id]" class="transition hover:text-caramel">
+                        {{ product.name }}
+                      </a>
+                    </h3>
+                    <p class="mt-1 text-[11px] leading-4"
+                      style="color:rgba(58,36,27,.48);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;">
+                      {{ product.description }}
+                    </p>
+                    <div class="mt-3 flex items-center justify-between gap-2">
+                      <div>
+                        <strong class="text-base sm:text-lg" style="color:#24150f;">{{ product.price | formatPrice }}</strong>
+                        @if (product.oldPrice > product.price) {
+                          <span class="ml-1.5 text-xs line-through" style="color:rgba(58,36,27,.35);">{{ product.oldPrice | formatPrice }}</span>
+                        }
+                      </div>
+                      <button (click)="store.addToCart(product)"
+                        class="grid h-9 w-9 shrink-0 place-items-center rounded-xl transition-all duration-200 hover:scale-105"
+                        style="background:#3a241b;color:#fffaf3;">
+                        <svg lucideShoppingBag [size]="16"></svg>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              }
+            </div>
+          } @else {
+            <div class="rounded-2xl border border-dashed py-16 text-center"
+              style="border-color:rgba(58,36,27,.15);background:rgba(255,255,255,.60);">
+              <p class="font-display text-2xl font-bold" style="color:#24150f;">No cakes found</p>
+              <p class="mt-2 text-sm" style="color:rgba(58,36,27,.55);">Try a different style.</p>
+              <button (click)="clearSub()" class="mt-5 rounded-full px-5 py-2.5 text-sm font-bold"
+                style="background:#3a241b;color:#fffaf3;">
+                Show all {{ categoryName() }}
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Bottom nav -->
+    <div class="mt-12 flex flex-wrap items-center justify-center gap-3">
+      @if (activeSubcategory()) {
+        <button (click)="clearSub()"
+          class="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition hover:opacity-80"
+          style="background:#3a241b;color:#fffaf3;">
+          ← All {{ categoryName() }} styles
+        </button>
+      }
+      <a routerLink="/cakes"
+        class="inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-bold transition hover:opacity-70"
+        style="border-color:rgba(58,36,27,.2);color:#3a241b;">
+        Browse all categories
+      </a>
+    </div>
+  </div>
+
+</main>

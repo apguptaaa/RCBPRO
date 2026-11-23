@@ -94,13 +94,8 @@ export class CartComponent implements OnDestroy {
 
   async checkout(): Promise<void> {
     if (this.submitting() || !this.store.cart().length) return;
-    const checkoutWindow = window.open('about:blank', '_blank');
-    if (!checkoutWindow) {
-      this.store.toast.set('Allow pop-ups to continue to WhatsApp.');
-      return;
-    }
-    checkoutWindow.opener = null;
     this.submitting.set(true);
+
     const lines = this.store.cart().map((item, index) => {
       const details = [
         item.variant ? `Options: ${item.variant}` : '',
@@ -112,6 +107,7 @@ export class CartComponent implements OnDestroy {
         `   ${this.formatCurrency(item.price)} each — ${this.formatCurrency(item.price * item.quantity)}`
       ].join('\n');
     });
+
     const delivery = this.store.delivery() === 0 ? 'Free' : this.formatCurrency(this.store.delivery());
     const message = [
       'Hello! I would like to place this cake order:',
@@ -125,31 +121,28 @@ export class CartComponent implements OnDestroy {
       'Please confirm availability and delivery details.'
     ].join('\n');
 
-    try {
-      await this.accountData.createOrderInquiry({
-        kind: 'cart',
-        customer_name: this.auth.user()?.name,
-        details: {
-          items: this.store.cart().map(item => ({
-            product_id: item.id,
-            name: item.name,
-            quantity: item.quantity,
-            variant: item.variant,
-            message: item.message,
-            unit_price: item.price
-          })),
-          subtotal: this.store.subtotal(),
-          delivery: this.store.delivery(),
-          total: this.store.total()
-        }
-      });
-      checkoutWindow.location.href = this.whatsAppUrl(message);
-    } catch (error) {
-      checkoutWindow.close();
-      this.store.toast.set(error instanceof Error ? error.message : 'Your order request could not be saved.');
-    } finally {
-      this.submitting.set(false);
-    }
+    // Redirect to WhatsApp immediately — never blocked by backend
+    window.open(this.whatsAppUrl(message), '_blank', 'noopener,noreferrer');
+    this.submitting.set(false);
+
+    // Save to backend in background — failure is silent, never blocks the user
+    this.accountData.createOrderInquiry({
+      kind: 'cart',
+      customer_name: this.auth.user()?.name,
+      details: {
+        items: this.store.cart().map(item => ({
+          product_id: item.id,
+          name: item.name,
+          quantity: item.quantity,
+          variant: item.variant,
+          message: item.message,
+          unit_price: item.price
+        })),
+        subtotal: this.store.subtotal(),
+        delivery: this.store.delivery(),
+        total: this.store.total()
+      }
+    }).catch(() => { /* backend log failure — ignored */ });
   }
 
   private formatCurrency(amount: number): string {
