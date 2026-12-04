@@ -5,17 +5,19 @@
         <span class="text-[10px] font-bold uppercase tracking-[.2em] text-caramel">Find your favourite</span>
         <h2 class="mt-1 font-display text-xl font-bold text-espresso sm:text-2xl">Shop by category</h2>
       </div>
-      <button
-        (click)="viewAll()"
-        class="shrink-0 text-xs font-bold text-cocoa transition hover:text-caramel sm:text-sm">
-        View all cakes
-      </button>
+      @if (categories().length > 6) {
+        <button
+          (click)="toggleCategories()"
+          class="shrink-0 text-xs font-bold text-cocoa transition hover:text-caramel sm:text-sm">
+          {{ showAllCategories() ? 'Show fewer' : 'Show all categories' }}
+        </button>
+      }
     </div>
 
     <div class="grid grid-cols-3 gap-x-1 gap-y-3 sm:grid-cols-4 sm:gap-x-2 lg:grid-cols-7">
-      @for (cat of categories(); track cat.name) {
+      @for (cat of visibleCategories(); track cat.id) {
         <button
-          (click)="pick(cat.name)"
+          (click)="pick(cat.id)"
           class="group flex min-w-0 flex-col items-center text-center">
           <div class="h-16 w-16 overflow-hidden rounded-full border-2 border-white bg-sand shadow-card transition duration-300 group-hover:-translate-y-1 group-hover:border-caramel min-[380px]:h-20 min-[380px]:w-20 sm:h-[88px] sm:w-[88px]">
             <img
@@ -26,9 +28,6 @@
           <span class="mt-2 block w-full text-[10px] font-semibold leading-4 text-cocoa transition group-hover:text-caramel sm:text-xs">
             {{ cat.name }}
           </span>
-          @if (cat.parentName) {
-            <span class="text-[9px] text-cocoa/45">{{ cat.parentName }}</span>
-          }
         </button>
       }
     </div>

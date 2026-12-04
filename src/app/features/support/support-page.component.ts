@@ -17,9 +17,9 @@ import { Component } from '@angular/core';
           <h2 class="mt-3 font-display text-2xl font-bold text-espresso">Speak with a cake expert</h2>
           <p class="mt-3 text-sm leading-6 text-cocoa/65">Call us for order questions, cake recommendations or help planning a custom order.</p>
           <a
-            href="tel:+919876543210"
+            href="tel:+919131138005"
             class="mt-6 inline-flex min-h-12 items-center rounded-full bg-cocoa px-6 py-3 text-sm font-bold text-cream transition hover:bg-espresso">
-            Call +91 98765 43210
+            Call +91 91311 38005
           </a>
         </article>
         <article class="rounded-3xl border border-cocoa/10 bg-white/75 p-6 shadow-card sm:p-8">
@@ -33,7 +33,22 @@ import { Component } from '@angular/core';
           </a>
         </article>
       </section>
-      <p class="mt-7 text-center text-sm text-cocoa/55">Available daily · 8:00 AM–10:00 PM · Delivery across Gwalior</p>
+      <section class="mt-6 rounded-3xl border border-cocoa/10 bg-white/75 p-6 shadow-card sm:p-8">
+        <span class="text-xs font-bold uppercase tracking-[.18em] text-caramel">Visit us</span>
+        <h2 class="mt-2 font-display text-2xl font-bold text-espresso">Royal Cake Bakery</h2>
+        <address class="mt-3 not-italic text-sm leading-6 text-cocoa/65">
+          Near Bija Sen Mata Mandir, Khallashipura, Shinde Ki Chhawani,<br class="hidden sm:block" />
+          Gwalior, Madhya Pradesh 474012
+        </address>
+        <a
+          href="https://maps.google.com/?q=near+by+bija+sen+mata+mandir%2C+Khallashipura%2C+Shinde+Ki+Chhawani%2C+Gwalior%2C+Madhya+Pradesh+474012"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-4 inline-flex min-h-11 items-center rounded-full border border-cocoa/15 px-5 py-2.5 text-sm font-bold text-cocoa transition hover:border-caramel hover:text-caramel">
+          Get directions
+        </a>
+      </section>
+      <p class="mt-7 text-center text-sm text-cocoa/55">Delivery every day · 6:00 AM–12:00 PM · Gwalior</p>
     </main>
   `
 })

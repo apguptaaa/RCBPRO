@@ -29,7 +29,7 @@ import { NewsletterComponent } from '../newsletter/newsletter.component';
       <app-categories />
       <app-marquee />
       <app-promo-carousel />
-      <app-shop />
+      <app-shop [preview]="true" />
       <app-custom-order-banner />
       <app-occasions />
       <app-reviews />

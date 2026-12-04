@@ -1,41 +1,77 @@
-import { Component, computed, inject } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
-import { FormsModule } from '@angular/forms';
-import { StoreService } from '../../core/services/store.service';
-import { FormatPricePipe } from '../../core/pipes/format-price.pipe';
-import {
-  LucideHeart,
-  LucideStar,
-  LucideSearchX
-} from '@lucide/angular';
+import { CurrencyPipe } from '@angular/common';
+import { Component, computed, inject, input, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import { MenuItem } from '../../core/models/menu.model';
+import { MenuService } from '../../core/services/menu.service';
 
 @Component({
   selector: 'app-shop',
   standalone: true,
-  imports: [FormsModule, DecimalPipe, RouterLink, FormatPricePipe, LucideHeart, LucideStar, LucideSearchX],
+  imports: [CurrencyPipe],
   templateUrl: './shop.component.html'
 })
 export class ShopComponent {
-  readonly store = inject(StoreService);
-  readonly featuredProducts = computed(() => {
-    const products = this.store.filteredProducts();
-    return this.store.activeCategory() === 'All' ? products.slice(0, 4) : products;
+  private readonly router = inject(Router);
+  readonly menu = inject(MenuService);
+  readonly categories = computed(() => this.menu.data().categories);
+  readonly activeCategory = this.menu.activeCategory;
+  readonly preview = input(false);
+  readonly showMobileMenu = input(false);
+  readonly loading = signal(true);
+  readonly loadError = signal('');
+  readonly filteredItems = computed(() => {
+    this.menu.data();
+    return this.menu.getItemsByCategory(this.activeCategory());
   });
+  readonly displayedItems = computed(() => this.preview()
+    ? this.filteredItems().slice(0, 6)
+    : this.filteredItems());
+  readonly visibleCategories = computed(() => this.preview()
+    ? this.categories().slice(0, 6)
+    : this.categories());
 
-  readonly filterChips = computed(() => ['All', ...this.store.categories().map(category => category.name)]);
+  constructor() {
+    this.loadMenu();
+  }
 
-  readonly sortOptions = [
-    { value: 'popular',    label: 'Most popular'        },
-    { value: 'rating',     label: 'Top rated'           },
-    { value: 'priceLow',   label: 'Price: low to high'  },
-    { value: 'priceHigh',  label: 'Price: high to low'  },
-  ];
+  loadMenu(): void {
+    this.loading.set(true);
+    this.loadError.set('');
+    void this.menu.load().then(
+      () => this.loading.set(false),
+      error => {
+        this.loading.set(false);
+        this.loadError.set(
+          error instanceof Error ? `Menu could not be loaded: ${error.message}` : 'Menu could not be loaded.'
+        );
+        console.error('Could not load menu data:', error);
+      }
+    );
+  }
 
-  get sortModel(): string { return this.store.sort(); }
-  set sortModel(v: string) { this.store.sort.set(v); }
+  lowestPrice(item: MenuItem): number {
+    return item.variants.length
+      ? Math.min(...item.variants.map(variant => variant.price))
+      : 0;
+  }
 
-  animDelay(index: number): string {
-    return `${Math.min(index * 45, 250)}ms`;
+  openItem(item: MenuItem): void {
+    void this.router.navigate(['/menu', item.catalogueId]);
+  }
+
+  selectCategory(categoryId: string): void {
+    this.activeCategory.set(categoryId);
+    if (this.showMobileMenu()) {
+      document.getElementById('menu-items')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  showFullMenu(): void {
+    const category = this.categories().find(item => item.id === this.activeCategory());
+    if (category) {
+      void this.router.navigate(['/cakes', category.name]);
+      return;
+    }
+    void this.router.navigateByUrl('/menu');
   }
 }

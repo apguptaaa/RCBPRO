@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { signal } from '@angular/core';
 import { provideRouter, Router } from '@angular/router';
 import { App } from './app';
 import { routes } from './app.routes';
@@ -6,6 +7,8 @@ import { StoreService } from './core/services/store.service';
 import { AdminAuthService } from './core/services/admin-auth.service';
 import { AdminDataService } from './core/services/admin-data.service';
 import { ApiClientService } from './core/services/api-client.service';
+import { MenuData } from './core/models/menu.model';
+import { MenuService } from './core/services/menu.service';
 import { CATEGORY_DATA, PRODUCTS } from './core/data/catalog.data';
 import { vi } from 'vitest';
 
@@ -22,6 +25,24 @@ describe('App', () => {
 
   beforeEach(async () => {
     sessionStorage.clear();
+    const importedMenu: MenuData = {
+      categories: [{ id: 'simple-cakes', name: 'Simple Cakes', subcategories: [] }],
+      items: [{
+        catalogueId: 'menu-1001',
+        name: 'Imported Chocolate Cake',
+        category: 'Simple Cakes',
+        subcategory: 'Chocolate',
+        description: 'Imported menu item for route test.',
+        imageUrl: '/images/menu-placeholder.svg',
+        taxPercent: 5,
+        gstType: 'Goods',
+        foodType: 'Veg',
+        variants: [{ variantId: 'variant-1001', name: '500 g', price: 799 }],
+        modifierGroupIds: []
+      }],
+      modifierGroups: []
+    };
+    const menuData = signal(importedMenu);
     const catalog = {
       products: PRODUCTS.map(product => ({ ...product, old_price: product.oldPrice, active: true })),
       categories: CATEGORY_DATA.map((category, index) => ({
@@ -59,7 +80,29 @@ describe('App', () => {
       imports: [App],
       providers: [
         provideRouter(routes),
-        { provide: ApiClientService, useValue: apiMock }
+        { provide: ApiClientService, useValue: apiMock },
+        {
+          provide: MenuService,
+          useValue: {
+            data: menuData,
+            activeCategory: signal('All'),
+            load: vi.fn(async () => undefined),
+            getCategories: vi.fn(() => menuData().categories),
+            getItemsByCategory: vi.fn((categoryId?: string) => {
+              if (!categoryId || categoryId === 'All') return menuData().items;
+              const category = menuData().categories.find(
+                item => item.id === categoryId || item.name === categoryId
+              );
+              return category
+                ? menuData().items.filter(item => item.category === category.name)
+                : [];
+            }),
+            getItem: vi.fn((id: string) => menuData().items.find(item => item.catalogueId === id)),
+            getAddOns: vi.fn((item: MenuData['items'][number]) =>
+              menuData().modifierGroups.filter(group => item.modifierGroupIds.includes(group.id))
+            )
+          }
+        }
       ]
     }).compileComponents();
   });
@@ -119,18 +162,21 @@ describe('App', () => {
     expect(pageText).toContain('Questions & answers');
   });
 
-  it('should show products for a selected cake category route', async () => {
+  it('should show imported menu items in Our Sweet Collection', async () => {
     const fixture = TestBed.createComponent(App);
     const router = TestBed.inject(Router);
     await router.navigateByUrl(`/cakes/${encodeURIComponent(CATEGORY_DATA[0].name)}`);
     fixture.detectChanges();
     await fixture.whenStable();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    fixture.detectChanges();
     const pageText = (fixture.nativeElement as HTMLElement).textContent ?? '';
     expect(pageText).toContain(CATEGORY_DATA[0].name);
-    expect(pageText).toContain(PRODUCTS.find(product => product.category === CATEGORY_DATA[0].name)!.name);
+    expect(pageText).toContain('Our Sweet Collection');
+    expect(pageText).toContain('Imported Chocolate Cake');
   });
 
-  it('should keep five static cakes per category and merge API catalog products', async () => {
+  it('should keep static cakes and merge API catalog products', async () => {
     const store = TestBed.inject(StoreService);
     const liveProduct = {
       ...PRODUCTS[0],
@@ -155,7 +201,8 @@ describe('App', () => {
     await store.refreshCatalog();
 
     for (const category of CATEGORY_DATA) {
-      expect(store.products().filter(product => product.category === category.name)).toHaveLength(5);
+      const expectedCount = PRODUCTS.filter(product => product.category === category.name).length;
+      expect(store.products().filter(product => product.category === category.name)).toHaveLength(expectedCount);
     }
     expect(store.products().some(product => product.id === liveProduct.id)).toBe(true);
   });
@@ -167,7 +214,8 @@ describe('App', () => {
     await store.refreshCatalog();
 
     for (const category of CATEGORY_DATA) {
-      expect(store.products().filter(product => product.category === category.name)).toHaveLength(5);
+      const expectedCount = PRODUCTS.filter(product => product.category === category.name).length;
+      expect(store.products().filter(product => product.category === category.name)).toHaveLength(expectedCount);
     }
     expect(store.categories().map(category => category.name)).toEqual(CATEGORY_DATA.map(category => category.name));
   });
@@ -264,7 +312,7 @@ describe('App', () => {
     fixture.nativeElement.querySelector('[aria-label="Account welcome"] button').click();
     await fixture.whenStable();
     expect(TestBed.inject(Router).url).toBe('/login');
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Welcome to Crumb & Bloom');
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Welcome to Royal Cake Bakery');
   });
 
   it('should redirect unauthenticated visitors away from the admin dashboard', async () => {

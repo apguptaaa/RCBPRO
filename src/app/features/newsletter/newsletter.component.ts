@@ -18,7 +18,7 @@ export class NewsletterComponent {
     try {
       await this.api.post('/newsletter', { email });
       form.reset();
-      this.store.toast.set('Welcome to the Crumb & Bloom table');
+      this.store.toast.set('Welcome to the Royal Cake Bakery table');
     } catch (error) {
       this.store.toast.set(error instanceof Error ? error.message : 'Newsletter signup failed.');
     }

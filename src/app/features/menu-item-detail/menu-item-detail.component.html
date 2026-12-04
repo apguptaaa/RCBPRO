@@ -1,0 +1,240 @@
+<main class="min-h-[65vh] bg-cream/70 pb-24 sm:px-6 sm:pb-10 sm:pt-8 lg:px-8">
+  <div class="mx-auto max-w-7xl">
+    @if (loading()) {
+      <p class="px-4 py-12 text-center text-sm text-cocoa/65" role="status">Loading item…</p>
+    } @else if (loadError()) {
+      <div class="px-4 py-12 text-center" role="alert">
+        <p class="text-sm text-cocoa/70">{{ loadError() }}</p>
+        <button (click)="browseMenu()" class="mt-4 rounded-full bg-cocoa px-5 py-2.5 text-sm font-bold text-cream">
+          Back to menu
+        </button>
+      </div>
+    } @else if (item(); as menuItem) {
+      <nav aria-label="Breadcrumb" class="hidden px-1 pb-6 text-sm text-cocoa/55 sm:flex sm:items-center sm:gap-2">
+        <a routerLink="/" class="hover:text-caramel">Home</a>
+        <span aria-hidden="true">›</span>
+        <button type="button" (click)="browseMenu()" class="hover:text-caramel">Menu</button>
+        <span aria-hidden="true">›</span>
+        <span class="font-semibold text-cocoa">{{ menuItem.name }}</span>
+      </nav>
+
+      <div class="grid items-start gap-0 sm:gap-6 lg:grid-cols-[1.05fr_.95fr] lg:gap-10">
+        <section aria-label="Menu item photo" class="relative sm:space-y-3 lg:sticky lg:top-24">
+          <div class="relative aspect-[1.45/1] max-h-[340px] w-full overflow-hidden bg-sand sm:aspect-[1.35/1] sm:max-h-[420px] sm:rounded-2xl sm:shadow-card lg:max-h-[390px]">
+            <img [src]="menuItem.imageUrl" [alt]="menuItem.name" class="h-full w-full object-cover" />
+            <button
+              type="button"
+              (click)="browseMenu()"
+              class="absolute left-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-cream/95 text-cocoa shadow sm:hidden"
+              aria-label="Back to menu">
+              <svg lucideArrowLeft [size]="19"></svg>
+            </button>
+            <span class="absolute bottom-3 left-3 rounded-full bg-cream/95 px-3 py-1.5 text-[10px] font-bold text-cocoa shadow sm:hidden">
+              {{ menuItem.category }}
+            </span>
+          </div>
+          <p class="hidden text-xs leading-5 text-cocoa/50 sm:block">
+            <strong class="text-cocoa/70">NOTE:</strong>
+            This item is freshly prepared to order. The final decoration may vary slightly from the image.
+          </p>
+          <div class="hidden grid-cols-3 gap-2 sm:grid">
+            <div class="rounded-xl border border-cocoa/10 bg-white/70 px-2 py-3 text-center sm:px-3">
+              <span class="mx-auto grid h-8 w-8 place-items-center rounded-full bg-sand/50 text-caramel">
+                <svg lucideHeart [size]="17"></svg>
+              </span>
+              <strong class="mt-2 block text-[10px] leading-4 text-espresso sm:text-xs">Made with care</strong>
+              <span class="mt-1 block text-[9px] text-cocoa/50 sm:text-[10px]">Freshly prepared</span>
+            </div>
+            <div class="rounded-xl border border-cocoa/10 bg-white/70 px-2 py-3 text-center sm:px-3">
+              <span class="mx-auto grid h-8 w-8 place-items-center rounded-full bg-sand/50 text-caramel">
+                <svg lucideCheck [size]="17"></svg>
+              </span>
+              <strong class="mt-2 block text-[10px] leading-4 text-espresso sm:text-xs">Made to order</strong>
+              <span class="mt-1 block text-[9px] text-cocoa/50 sm:text-[10px]">Prepared fresh</span>
+            </div>
+            <div class="rounded-xl border border-cocoa/10 bg-white/70 px-2 py-3 text-center sm:px-3">
+              <span class="mx-auto grid h-8 w-8 place-items-center rounded-full bg-sand/50 text-caramel">
+                <svg lucideTruck [size]="17"></svg>
+              </span>
+              <strong class="mt-2 block text-[10px] leading-4 text-espresso sm:text-xs">Gwalior delivery</strong>
+              <span class="mt-1 block text-[9px] text-cocoa/50 sm:text-[10px]">Made to order</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-5 px-4 py-5 sm:space-y-6 sm:rounded-2xl sm:border sm:border-cocoa/10 sm:bg-white/70 sm:p-6 sm:shadow-soft lg:p-8">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-[.18em] text-caramel sm:text-xs">
+                {{ menuItem.category }}@if (menuItem.subcategory) { <span> · {{ menuItem.subcategory }}</span> }
+              </span>
+              @if (menuItem.foodType) {
+                <span class="inline-flex items-center gap-1 rounded-full border border-sage/30 px-2 py-0.5 text-[9px] font-bold uppercase text-sage">
+                  <span class="h-1.5 w-1.5 rounded-full bg-sage"></span>{{ menuItem.foodType }}
+                </span>
+              }
+            </div>
+            <h1 class="mt-2 font-display text-2xl font-bold leading-tight text-espresso sm:text-4xl">{{ menuItem.name }}</h1>
+            @if (menuItem.description) {
+              <p class="mt-3 text-sm leading-6 text-cocoa/65 sm:mt-4 sm:text-base sm:leading-7">{{ menuItem.description }}</p>
+            }
+            <div class="mt-4 flex flex-wrap items-baseline gap-x-2">
+              <strong class="font-display text-3xl font-bold text-espresso sm:text-4xl">
+                {{ totalPrice(menuItem) | currency:'INR':'symbol':'1.0-0':'en-IN' }}
+              </strong>
+              <span class="text-xs text-cocoa/45">Inclusive of all taxes</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 rounded-xl bg-sand/35 p-3 text-sm sm:p-4">
+            <svg lucideTruck [size]="19" class="shrink-0 text-caramel"></svg>
+            <span>
+              <strong class="text-espresso">Freshly made to order</strong>
+              <span class="block text-xs text-cocoa/55">Gwalior delivery · 6:00 AM–12:00 PM</span>
+            </span>
+          </div>
+
+          @if (menuItem.variants.length) {
+            <fieldset>
+              <legend class="text-sm font-bold text-espresso">Weight / serving size</legend>
+              <p class="mt-0.5 text-xs text-cocoa/50">Choose one option</p>
+              <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                @for (variant of menuItem.variants; track variant.variantId) {
+                  <label
+                    [class]="'flex min-h-12 cursor-pointer items-center justify-between gap-2 rounded-lg border px-3 py-2.5 text-xs font-semibold transition sm:text-sm ' +
+                      (selectedVariantId(menuItem) === variant.variantId
+                        ? 'border-cocoa bg-cocoa text-cream'
+                        : 'border-cocoa/15 bg-cream text-cocoa hover:border-caramel')">
+                    <span class="flex min-w-0 items-center gap-2">
+                      <input
+                        type="radio"
+                        [name]="'variant-' + menuItem.catalogueId"
+                        [checked]="selectedVariantId(menuItem) === variant.variantId"
+                        (change)="selectVariant(menuItem, variant.variantId)"
+                        class="accent-caramel" />
+                      <span>{{ variant.name }}</span>
+                    </span>
+                    <span class="shrink-0 opacity-80">{{ variant.price | currency:'INR':'symbol':'1.0-0':'en-IN' }}</span>
+                  </label>
+                }
+              </div>
+            </fieldset>
+          }
+
+          @for (group of menu.getAddOns(menuItem); track group.id) {
+            @if (isSingleChoice(group)) {
+              <fieldset>
+                <legend class="text-sm font-bold text-espresso">{{ group.name }}</legend>
+                <p class="mt-0.5 text-xs text-cocoa/50">Select one flavour</p>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  @for (option of group.options; track option.id) {
+                    <label
+                      [class]="'inline-flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-semibold transition ' +
+                        (isOptionSelected(menuItem, option.id)
+                          ? 'border-cocoa bg-cocoa text-cream'
+                          : 'border-cocoa/15 bg-cream text-cocoa hover:border-caramel')">
+                      <input
+                        type="radio"
+                        [name]="'addon-' + menuItem.catalogueId + '-' + group.id"
+                        [checked]="isOptionSelected(menuItem, option.id)"
+                        (change)="toggleOption(menuItem, group, option.id, $event)"
+                        class="accent-caramel" />
+                      {{ option.name }}
+                      @if (option.price > 0) {
+                        <span class="text-xs opacity-75">+{{ option.price | currency:'INR':'symbol':'1.0-0':'en-IN' }}</span>
+                      }
+                    </label>
+                  }
+                </div>
+              </fieldset>
+            } @else {
+              <section class="overflow-hidden rounded-xl border border-cocoa/10 bg-white/65">
+                <button
+                  type="button"
+                  (click)="toggleAddonGroup(group)"
+                  [attr.aria-expanded]="isAddonGroupExpanded(group)"
+                  class="flex w-full items-center justify-between gap-3 px-3 py-3 text-left transition hover:bg-white sm:px-4">
+                  <span class="min-w-0">
+                    <span class="block text-sm font-bold text-espresso">{{ group.name }}</span>
+                    <span class="mt-0.5 block truncate text-xs text-cocoa/55">
+                      {{ addonSummary(menuItem, group) }}
+                    </span>
+                  </span>
+                  <span class="flex shrink-0 items-center gap-2">
+                    <span class="rounded-full bg-sand/60 px-2 py-1 text-[10px] font-bold text-cocoa/65">
+                      {{ group.options.length }}
+                    </span>
+                    <svg
+                      lucideChevronDown
+                      [size]="18"
+                      [class]="'text-cocoa/55 transition-transform ' + (isAddonGroupExpanded(group) ? 'rotate-180' : '')">
+                    </svg>
+                  </span>
+                </button>
+                @if (isAddonGroupExpanded(group)) {
+                  <div class="grid max-h-56 gap-2 overflow-y-auto border-t border-cocoa/10 p-3 sm:grid-cols-2 sm:p-4">
+                    @for (option of group.options; track option.id) {
+                      <label
+                        [class]="'flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-lg border px-3 py-2 text-sm transition ' +
+                          (isOptionSelected(menuItem, option.id)
+                            ? 'border-caramel bg-caramel/10'
+                            : 'border-cocoa/10 bg-cream/70 hover:border-caramel/50')">
+                        <span class="flex min-w-0 items-center gap-2">
+                          <input
+                            type="checkbox"
+                            [checked]="isOptionSelected(menuItem, option.id)"
+                            (change)="toggleOption(menuItem, group, option.id, $event)"
+                            class="h-4 w-4 shrink-0 accent-cocoa" />
+                          <span class="truncate">{{ option.name }}</span>
+                        </span>
+                        <span class="shrink-0 text-xs font-semibold text-cocoa/60">
+                          {{ option.price > 0 ? ('+' + (option.price | currency:'INR':'symbol':'1.0-0':'en-IN')) : 'Included' }}
+                        </span>
+                      </label>
+                    }
+                  </div>
+                }
+              </section>
+            }
+          }
+
+          <div class="hidden border-t border-cocoa/10 pt-4 sm:block">
+            <button
+              type="button"
+              (click)="addToCart(menuItem)"
+              [disabled]="!canAddToCart(menuItem)"
+              class="flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-cocoa px-5 py-4 text-sm font-bold text-cream transition hover:bg-espresso disabled:cursor-not-allowed disabled:opacity-45">
+              <svg lucideShoppingBag [size]="18"></svg>
+              Add to cart · {{ totalPrice(menuItem) | currency:'INR':'symbol':'1.0-0':'en-IN' }}
+            </button>
+            <button
+              type="button"
+              (click)="browseMenu()"
+              class="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-cocoa/15 px-5 py-3 text-sm font-semibold text-cocoa transition hover:border-caramel">
+              <svg lucideArrowLeft [size]="17"></svg>
+              Continue browsing menu
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <div class="fixed inset-x-0 bottom-0 z-30 border-t border-cocoa/10 bg-cream/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(58,36,27,.12)] backdrop-blur sm:hidden">
+        <button
+          type="button"
+          (click)="addToCart(menuItem)"
+          [disabled]="!canAddToCart(menuItem)"
+          class="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-cocoa px-4 py-3 text-sm font-extrabold text-cream disabled:cursor-not-allowed disabled:opacity-45">
+          <svg lucideShoppingBag [size]="18"></svg>
+          Add to cart · {{ totalPrice(menuItem) | currency:'INR':'symbol':'1.0-0':'en-IN' }}
+        </button>
+      </div>
+    } @else {
+      <div class="px-4 py-16 text-center">
+        <h1 class="font-display text-2xl font-bold text-espresso">Menu item not found</h1>
+        <button (click)="browseMenu()" class="mt-4 rounded-full bg-cocoa px-5 py-2.5 text-sm font-bold text-cream">
+          Back to menu
+        </button>
+      </div>
+    }
+  </div>
+</main>

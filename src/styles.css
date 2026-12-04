@@ -67,6 +67,7 @@ body {
 
 .app-shell-content {
   position: relative;
+  z-index: 2;
 }
 
 .bakery-motif {

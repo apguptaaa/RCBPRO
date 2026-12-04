@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Cake menu image placeholder">
+  <rect width="640" height="400" fill="#ead9c5"/>
+  <path d="M172 280h296l-22-112H194z" fill="#a86f45"/>
+  <path d="M194 168c0-38 28-68 64-68 24 0 44 12 56 31 12-19 32-31 56-31 36 0 64 30 64 68" fill="#f7f0e5"/>
+  <path d="M320 84v34m-17-17h34" stroke="#a86f45" stroke-linecap="round" stroke-width="8"/>
+  <path d="M198 205h244" stroke="#f7f0e5" stroke-linecap="round" stroke-width="10" opacity=".8"/>
+  <text x="320" y="338" fill="#3a241b" font-family="sans-serif" font-size="21" text-anchor="middle">Fresh from the kitchen</text>
+</svg>

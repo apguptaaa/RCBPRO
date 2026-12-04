@@ -1,7 +1,5 @@
-import { Component, computed, inject } from '@angular/core';
-import { Router } from '@angular/router';
-import { StoreService } from '../../core/services/store.service';
-import { CATEGORY_META } from '../../core/data/catalog.data';
+import { Component, computed, inject, signal } from '@angular/core';
+import { MenuService } from '../../core/services/menu.service';
 
 @Component({
   selector: 'app-categories',
@@ -9,20 +7,30 @@ import { CATEGORY_META } from '../../core/data/catalog.data';
   templateUrl: './categories.component.html'
 })
 export class CategoriesComponent {
-  private readonly store = inject(StoreService);
-  readonly categories = computed(() => this.store.categories());
-  private readonly router = inject(Router);
+  private readonly menu = inject(MenuService);
+  readonly categories = computed(() => {
+    const data = this.menu.data();
+    return data.categories.map(category => ({
+      ...category,
+      image: data.items.find(item => item.category === category.name)?.imageUrl
+        || '/images/menu-placeholder.svg'
+    }));
+  });
+  readonly showAllCategories = signal(false);
+  readonly visibleCategories = computed(() => this.showAllCategories()
+    ? this.categories()
+    : this.categories().slice(0, 6));
 
-  viewAll(): void {
-    void this.router.navigateByUrl('/cakes');
+  toggleCategories(): void {
+    this.showAllCategories.update(showAll => !showAll);
   }
 
-  pick(name: string): void {
-    // Categories with rich subcategory pages go to /category/:name
-    if (CATEGORY_META[name]) {
-      void this.router.navigate(['/category', name]);
-    } else {
-      void this.router.navigate(['/cakes', name]);
-    }
+  pick(categoryId: string): void {
+    this.menu.activeCategory.set(categoryId);
+    this.scrollToMenu();
+  }
+
+  private scrollToMenu(): void {
+    document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' });
   }
 }

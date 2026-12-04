@@ -15,7 +15,7 @@ import { RouterLink } from '@angular/router';
               A neighbourhood bakery for Gwalior celebrations.
             </h1>
             <p class="mt-5 max-w-xl leading-7 text-cocoa/75">
-              At Crumb &amp; Bloom, we believe every celebration deserves a cake made just for the moment.
+              At Royal Cake Bakery, we believe every celebration deserves a cake made just for the moment.
               We bake 100% eggless cakes fresh to order, with thoughtful designs, quality ingredients and
               a personal touch in every box.
             </p>
@@ -31,7 +31,7 @@ import { RouterLink } from '@angular/router';
           <div class="overflow-hidden rounded-[2rem] border-8 border-white/50 shadow-soft">
             <img
               ngSrc="/images/apcake.png"
-              alt="A freshly prepared celebration cake from Crumb & Bloom"
+              alt="A freshly prepared celebration cake from Royal Cake Bakery"
               class="aspect-square w-full object-cover"
               width="900"
               height="900" />

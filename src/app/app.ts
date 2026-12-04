@@ -7,8 +7,10 @@ import { MobileNavComponent } from './overlays/mobile-nav/mobile-nav.component';
 import { CartComponent } from './overlays/cart/cart.component';
 import { QuickViewComponent } from './overlays/quick-view/quick-view.component';
 import { CustomOrderModalComponent } from './overlays/custom-order-modal/custom-order-modal.component';
+import { WhatsAppOrderComponent } from './overlays/whatsapp-order/whatsapp-order.component';
 import { ToastComponent } from './shared/toast/toast.component';
 import { PromoPopupComponent } from './shared/promo-popup/promo-popup.component';
+import { ScrollToTopComponent } from './shared/scroll-to-top/scroll-to-top.component';
 
 @Component({
   selector: 'app-root',
@@ -24,7 +26,9 @@ import { PromoPopupComponent } from './shared/promo-popup/promo-popup.component'
     CartComponent,
     QuickViewComponent,
     CustomOrderModalComponent,
+    WhatsAppOrderComponent,
     ToastComponent,
+    ScrollToTopComponent,
     // Promo popup (shown after 10 s)
     PromoPopupComponent
   ],

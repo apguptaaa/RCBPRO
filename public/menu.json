@@ -1,0 +1,3259 @@
+{
+  "categories": [
+    {
+      "id": "special-hampers",
+      "name": "Special Hampers",
+      "subcategories": [
+        {
+          "id": "special-hampers:special-chocolate-box",
+          "name": "Special Chocolate Box"
+        },
+        {
+          "id": "special-hampers:hampers",
+          "name": "Hampers"
+        }
+      ]
+    },
+    {
+      "id": "bento-cake",
+      "name": "Bento Cake",
+      "subcategories": [
+        {
+          "id": "bento-cake:bento-cakes",
+          "name": "Bento Cakes"
+        },
+        {
+          "id": "bento-cake:meme-bento-cake",
+          "name": "Meme bento cake"
+        }
+      ]
+    },
+    {
+      "id": "heart-pinata-cake",
+      "name": "Heart Pinata Cake",
+      "subcategories": [
+        {
+          "id": "heart-pinata-cake:heart-pinata-cake",
+          "name": "Heart Pinata Cake"
+        }
+      ]
+    },
+    {
+      "id": "regular-cakes",
+      "name": "Regular Cakes",
+      "subcategories": [
+        {
+          "id": "regular-cakes:regular-cakes",
+          "name": "Regular Cakes"
+        }
+      ]
+    },
+    {
+      "id": "designer-cake",
+      "name": "Designer Cake",
+      "subcategories": [
+        {
+          "id": "designer-cake:pinkish-design",
+          "name": "Pinkish Design"
+        }
+      ]
+    },
+    {
+      "id": "anniversary-cake",
+      "name": "Anniversary Cake",
+      "subcategories": [
+        {
+          "id": "anniversary-cake:anniversary-cake",
+          "name": "Anniversary Cake"
+        }
+      ]
+    },
+    {
+      "id": "theme-cakes",
+      "name": "Theme Cakes",
+      "subcategories": [
+        {
+          "id": "theme-cakes:theme-cakes",
+          "name": "Theme Cakes"
+        }
+      ]
+    },
+    {
+      "id": "butterfly-cake",
+      "name": "Butterfly cake",
+      "subcategories": [
+        {
+          "id": "butterfly-cake:butterfly-cake",
+          "name": "Butterfly cake"
+        }
+      ]
+    },
+    {
+      "id": "jar-cakes",
+      "name": "Jar Cakes",
+      "subcategories": [
+        {
+          "id": "jar-cakes:jar-cakes",
+          "name": "Jar Cakes"
+        }
+      ]
+    },
+    {
+      "id": "mother-special-cake",
+      "name": "Mother special cake",
+      "subcategories": [
+        {
+          "id": "mother-special-cake:mother-theme-cake",
+          "name": "Mother theme cake"
+        }
+      ]
+    },
+    {
+      "id": "father-s-day-special",
+      "name": "Father's day special",
+      "subcategories": [
+        {
+          "id": "father-s-day-special:father-special-bento-cake",
+          "name": "Father special bento cake"
+        },
+        {
+          "id": "father-s-day-special:father-s-special-cake",
+          "name": "Father's special cake"
+        }
+      ]
+    },
+    {
+      "id": "cupcakes",
+      "name": "Cupcakes",
+      "subcategories": [
+        {
+          "id": "cupcakes:cupcakes",
+          "name": "Cupcakes"
+        }
+      ]
+    },
+    {
+      "id": "customize-cake",
+      "name": "Customize cake",
+      "subcategories": [
+        {
+          "id": "customize-cake:golden-touch-cake",
+          "name": "Golden touch cake"
+        },
+        {
+          "id": "customize-cake:father-theme-cake",
+          "name": "Father theme cake"
+        }
+      ]
+    },
+    {
+      "id": "golden-balls-and-hearts-chocolate-dutch-cake",
+      "name": "Golden Balls and Hearts Chocolate Dutch Cake",
+      "subcategories": [
+        {
+          "id": "golden-balls-and-hearts-chocolate-dutch-cake:golden-balls-and-hearts-chocolate-dutch-cake",
+          "name": "Golden Balls and Hearts Chocolate Dutch Cake"
+        }
+      ]
+    },
+    {
+      "id": "valentine-day-special-2026-cakes",
+      "name": "Valentine day special 2026 Cakes",
+      "subcategories": [
+        {
+          "id": "valentine-day-special-2026-cakes:special-valentine-designer-cakes",
+          "name": "Special Valentine Designer Cakes"
+        },
+        {
+          "id": "valentine-day-special-2026-cakes:valentine-days-bento-cakes",
+          "name": "Valentine days Bento Cakes"
+        }
+      ]
+    },
+    {
+      "id": "chocolate-box",
+      "name": "Chocolate Box",
+      "subcategories": [
+        {
+          "id": "chocolate-box:delicious-chocolate-box",
+          "name": "Delicious Chocolate Box"
+        }
+      ]
+    },
+    {
+      "id": "christmas-cake",
+      "name": "Christmas Cake",
+      "subcategories": [
+        {
+          "id": "christmas-cake:christmas-cake",
+          "name": "Christmas Cake"
+        }
+      ]
+    },
+    {
+      "id": "beverages",
+      "name": "Beverages",
+      "subcategories": [
+        {
+          "id": "beverages:beverages",
+          "name": "Beverages"
+        }
+      ]
+    },
+    {
+      "id": "cake-with-cupcakes-hampers",
+      "name": "Cake with cupcakes Hampers",
+      "subcategories": [
+        {
+          "id": "cake-with-cupcakes-hampers:cake-with-cupcakes-hampers",
+          "name": "Cake with cupcakes Hampers"
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "catalogueId": "818276199",
+      "name": "Homemade chocolate bites jar",
+      "category": "Special Hampers",
+      "subcategory": "Special Chocolate Box",
+      "description": "Dark chocolate bites, chocolate jar for gifting.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/7c0/e95e6d5274038252fd6cd38b818087c0.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Goods",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1093352053",
+          "name": "9 Piece",
+          "price": 330.0
+        },
+        {
+          "variantId": "1093352054",
+          "name": "12 Piece",
+          "price": 380.0
+        },
+        {
+          "variantId": "1093352055",
+          "name": "16 Piece",
+          "price": 430.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "818276198",
+      "name": "Brownie mini one piece (50g)",
+      "category": "Special Hampers",
+      "subcategory": "Special Chocolate Box",
+      "description": "(Veg Preparation) Brownie mini one piece, small size .\nFresh baked eggless brownie",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/6c0/3d07762a506ab915e225aa48b96a46c0.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Goods",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1090920157",
+          "name": "Brownie mini one piece (50g)",
+          "price": 99.0
+        },
+        {
+          "variantId": "1090920157",
+          "name": "Brownie mini one piece (50g)",
+          "price": 99.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "819580080",
+      "name": "Cake Hamper",
+      "category": "Special Hampers",
+      "subcategory": "Hampers",
+      "description": "(Veg Preparation) 1 Cake jar + 9 chocolates bites jar + 1 brownie mini",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/c92/dbde56005a50d2728af80e05f9ee8c92.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Goods",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1092582955",
+          "name": "Cake Hamper",
+          "price": 670.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "818276195",
+      "name": "Cupcake Hamper",
+      "category": "Special Hampers",
+      "subcategory": "Hampers",
+      "description": "4 cupcakes + 1 brownie + 6 chocolates pcs .Cupcake, you can customize also if you want customization then contact us.",
+      "imageUrl": "/images/menu-placeholder.svg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1090920154",
+          "name": "Cupcake Hamper",
+          "price": 750.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "818276196",
+      "name": "Cupcake Box Hamper (6 Pieces)",
+      "category": "Special Hampers",
+      "subcategory": "Hampers",
+      "description": "(Veg Preparation) If you want to customize them contact us.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/42c/7e115d5069c4b549921630e31fcea42c.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Goods",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1090920155",
+          "name": "Cupcake Box Hamper (6 Pieces)",
+          "price": 490.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "818276197",
+      "name": "Butterscotch Cupcake Box (2 Pieces)",
+      "category": "Special Hampers",
+      "subcategory": "Hampers",
+      "description": "(Veg preparation)",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/f07/6f7b8e77344d61bfff6525bbd44cff07.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1090920156",
+          "name": "Butterscotch Cupcake Box (2 Pieces)",
+          "price": 150.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125153453",
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "745130387",
+      "name": "Happy Rakhi bento Cake (200 g)",
+      "category": "Bento Cake",
+      "subcategory": "Bento Cakes",
+      "description": "Mini size delicious cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/467/24bee1a8963dbf171319625d07da4467.jpg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "996643553",
+          "name": "Happy Rakhi bento Cake (200 g)",
+          "price": 380.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "758944181",
+      "name": "Ribbon Touch Bento Cake with Cupcakes Hamper (300 g)",
+      "category": "Bento Cake",
+      "subcategory": "Bento Cakes",
+      "description": "(Veg preparation) Freshly baked and eggless cake and humper for gift your special one.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/6af/e38113a4f235e3351647148322da76af.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1013726911",
+          "name": "Ribbon Touch Bento Cake with Cupcakes Hamper (300 g)",
+          "price": 450.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "758943807",
+      "name": "Bento Love You Cake (150 g)",
+      "category": "Bento Cake",
+      "subcategory": "Bento Cakes",
+      "description": "(veg preparation) you can customize your bento cake , contact us for customization , Contact number available on our resturant.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/9c5/35d7bd871407776a23db084fd39709c5.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1013726909",
+          "name": "Bento Love You Cake (150 g)",
+          "price": 320.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "742079655",
+      "name": "Bento Pineapple Cake (200 g)",
+      "category": "Bento Cake",
+      "subcategory": "Bento Cakes",
+      "description": "Our bento cake is soft, moist and beautifully frosted, crafted with love and designed for your sweet little celebrations. Ideal for gifting, parties, and treating yourself. Available in a variety of flavors and elegant designs ,you can customize your bento cake , contact us for customization ,Contact number available on our resturant.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/ca0/199757e75e75e4176b0c9e0b8a49dca0.png",
+      "taxPercent": 5.0,
+      "gstType": "Goods",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "992947202",
+          "name": "Bento Pineapple Cake (200 g)",
+          "price": 255.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "743347004",
+      "name": "Cute Woman Bento Cake (150 g)",
+      "category": "Bento Cake",
+      "subcategory": "Bento Cakes",
+      "description": "(Veg preparation) Pure chocolate truffle filling bento cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/4f0/7a5540a58df03cfc43330d8a899624f0.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Goods",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "994516803",
+          "name": "Cute Woman Bento Cake (150 g)",
+          "price": 280.0
+        },
+        {
+          "variantId": "994516803",
+          "name": "Cute Woman Bento Cake (150 g)",
+          "price": 280.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "758944328",
+      "name": "Sweet Couple Bento Cake (200 g)",
+      "category": "Bento Cake",
+      "subcategory": "Bento Cakes",
+      "description": "Sweet couple bento cake, fresh eggless and delicious cake, center topper is non edible. Contact us for make unique design on the cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/5f8/9ecdf6f59129d9bcb51f55264e47f5f8.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1013726912",
+          "name": "Sweet Couple Bento Cake (200 g)",
+          "price": 320.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "758834024",
+      "name": "Black Ribbon Bento Cake (200 g)",
+      "category": "Bento Cake",
+      "subcategory": "Bento Cakes",
+      "description": "(Veg preparation) Made with love and perfect for your sweet little celebrations, our bento cake is moist, soft and exquisitely frosted. Perfect for parties, gifts and self indulgence. offered in a range of tastes and sophisticated styles.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/f57/3e12a8b98866bd68523756c6c2fa6f57.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1013558386",
+          "name": "Black Ribbon Bento Cake (200 g)",
+          "price": 299.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070",
+        "125153453"
+      ]
+    },
+    {
+      "catalogueId": "758943884",
+      "name": "Red Ribbon Bento Cake (200 g)",
+      "category": "Bento Cake",
+      "subcategory": "Bento Cakes",
+      "description": "Red ribbon bento cake, pure eggless and fresh baked.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/293/feed8d7e8f122d92c2799fd5c1619293.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1013726910",
+          "name": "Red Ribbon Bento Cake (200 g)",
+          "price": 299.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "743325741",
+      "name": "Bento Mini Cake with Cupcakes",
+      "category": "Bento Cake",
+      "subcategory": "Bento Cakes",
+      "description": "(Veg preparation) Bento cake with cupcakes. Flavour butterscotch, tasty and delicious.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/709/d44d69eaf5a635145a555abadae72709.png",
+      "taxPercent": 5.0,
+      "gstType": "Goods",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "994495118",
+          "name": "Bento Mini Cake with Cupcakes",
+          "price": 550.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070",
+        "125153453"
+      ]
+    },
+    {
+      "catalogueId": "758834784",
+      "name": "Bento Mini Cake with Cupcakes (300 g)",
+      "category": "Bento Cake",
+      "subcategory": "Bento Cakes",
+      "description": "(Veg preparation) Bento cake with cupcake. tasty and delicious.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/d18/27eaefc94573789299278f90d599ad18.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1013618363",
+          "name": "Bento Mini Cake with Cupcakes (300 g)",
+          "price": 450.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "742322393",
+      "name": "Butterscotch Bento Cake (150 g)",
+      "category": "Bento Cake",
+      "subcategory": "Bento Cakes",
+      "description": "Mini bento butterscotch cake. you can customize your bento cake , contact us for customization , Contact number available on our resturant.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/1e9/fdea412fc1035e9cc5ef5fc573a251e9.png",
+      "taxPercent": 5.0,
+      "gstType": "Goods",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "993272468",
+          "name": "Butterscotch Bento Cake (150 g)",
+          "price": 270.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "743040935",
+      "name": "Chocolate Bento Cake (200 g)",
+      "category": "Bento Cake",
+      "subcategory": "Bento Cakes",
+      "description": "(Veg preparation) Chocolate dutch creamy, pure eggless yummy and super delicious cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/0ef/e807f1e5f63496169af38fddc7da20ef.png",
+      "taxPercent": 5.0,
+      "gstType": "Goods",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "994133655",
+          "name": "Chocolate Bento Cake (200 g)",
+          "price": 299.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "743040776",
+      "name": "Strawberry Bento Cake (200 g)",
+      "category": "Bento Cake",
+      "subcategory": "Bento Cakes",
+      "description": "(Veg preparation) Enjoy layers of soft vanilla sponge, filled with fresh strawberry goodness, and topped with fluffy cream frosting.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/464/217c23c82864e77b19a0ad74dd833464.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Goods",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "994133424",
+          "name": "Strawberry Bento Cake (200 g)",
+          "price": 300.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "743345122",
+      "name": "Oreo Bento Cake (200 g)",
+      "category": "Bento Cake",
+      "subcategory": "Bento Cakes",
+      "description": "(Veg preparation) Yummy and super delicious, homemade fresh baked eggless cake. Chocolate or vanilla, you can customise,for this contact us",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/518/2eb932f585f9cc01229ef225cb503518.png",
+      "taxPercent": 5.0,
+      "gstType": "Goods",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "994514864",
+          "name": "Oreo Bento Cake (200 g)",
+          "price": 320.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "743040862",
+      "name": "Black Forest Bento Cake (200 g)",
+      "category": "Bento Cake",
+      "subcategory": "Bento Cakes",
+      "description": "(Veg preparation) Fresh baked eggless creamy and delicious cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/ca5/2ab1333279bf0f0e4ef01cd6cdf4eca5.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Goods",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "994133542",
+          "name": "Black Forest Bento Cake (200 g)",
+          "price": 330.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "743357995",
+      "name": "Mango Bento Cake (200 g)",
+      "category": "Bento Cake",
+      "subcategory": "Bento Cakes",
+      "description": "Mango flavour bento cake and super yummy and eggless.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/897/8ede7a305566e10d12e635d0235af897.png",
+      "taxPercent": 5.0,
+      "gstType": "Goods",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "994529088",
+          "name": "Mango Bento Cake (200 g)",
+          "price": 289.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "744802515",
+      "name": "Cute Kitty Bento Couple Cake (200 g)",
+      "category": "Bento Cake",
+      "subcategory": "Bento Cakes",
+      "description": "(Veg preparation) Couple cute theme cake, decorated cake with non edible sticker add on the cake, fresh, yummy and delicious cake, choose your flavor in addons.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/553/c33d34617da7a44461f8231ba1e50553.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "996264705",
+          "name": "Cute Kitty Bento Couple Cake (200 g)",
+          "price": 340.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070",
+        "125153453"
+      ]
+    },
+    {
+      "catalogueId": "745472221",
+      "name": "Blueberry Bento Cake (200 g)",
+      "category": "Bento Cake",
+      "subcategory": "Bento Cakes",
+      "description": "Fresh , delicious and eggless cake",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/221/1778d1a081730730bf18929bf3fc6221.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "997103534",
+          "name": "Blueberry Bento Cake (200 g)",
+          "price": 299.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "770072746",
+      "name": "Friends Bento cake (200 g)",
+      "category": "Bento Cake",
+      "subcategory": "Bento Cakes",
+      "description": "(Veg preparation) 2026 Special bento, special and fresh eggless cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/4bb/4b23c09914e72d8586347b5cda2ca4bb.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1027768687",
+          "name": "Friends Bento cake (200 g)",
+          "price": 320.0
+        },
+        {
+          "variantId": "1027768687",
+          "name": "Friends Bento cake (200 g)",
+          "price": 320.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "761294789",
+      "name": "Biscoff Cream Bento cake (200 g)",
+      "category": "Bento Cake",
+      "subcategory": "Bento Cakes",
+      "description": "(Veg preparation) 2026 Special bento, special and fresh eggless cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/13a/8d5daba4d975e0853ab48c013a6d013a.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1016637510",
+          "name": "Biscoff Cream Bento cake (200 g)",
+          "price": 350.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "770072510",
+      "name": "Decent design Bento cake (200 g)",
+      "category": "Bento Cake",
+      "subcategory": "Bento Cakes",
+      "description": "(Veg preparation) 2026 special bento, special and fresh eggless cake",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/d78/527efb7dcc9d37520ea8fcc29ee6cd78.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1027768376",
+          "name": "Decent design Bento cake (200 g)",
+          "price": 350.0
+        },
+        {
+          "variantId": "1027768376",
+          "name": "Decent design Bento cake (200 g)",
+          "price": 350.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "807961438",
+      "name": "Butterfly bento pinkish cake (200 g)",
+      "category": "Bento Cake",
+      "subcategory": "Bento Cakes",
+      "description": "Pure eggless and fresh baked cake , yummy and super delicious",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/92a/c981e0a2f7577b9fb0ddace4cb0d092a.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1077232289",
+          "name": "Butterfly bento pinkish cake (200 g)",
+          "price": 279.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "801818226",
+      "name": "Teri kasam bento cake (200 g )",
+      "category": "Bento Cake",
+      "subcategory": "Meme bento cake",
+      "description": "Fresh and pure eggless cake , mini size cake , if you want to customise your cake then contact us ...",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/961/80d75589065a2e9ddc8f32bbdf57d961.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1069311493",
+          "name": "Teri kasam bento cake (200 g )",
+          "price": 280.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "743844290",
+      "name": "Heart Pinata Cake",
+      "category": "Heart Pinata Cake",
+      "subcategory": "Heart Pinata Cake",
+      "description": "(Veg preparation) Hammer dark chocolate heart pinata cake, A cake with a chocolaty soul, yes that sounds about right. A pinata cake like a heart of chocolate ready to be broken with a hammer has for you inside Oreo biscuit, KitKat, chocolate and golden balls and the most delicious small choco cake. Savour the taste of this explicit cake one bite at a time. Note: Hammer will be given with the cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/552/c6645f837222a7e48d0dae042720f552.png",
+      "taxPercent": 5.0,
+      "gstType": "Goods",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "995130386",
+          "name": "500 g",
+          "price": 820.0
+        },
+        {
+          "variantId": "995130387",
+          "name": "1 kg",
+          "price": 1450.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "748464711",
+      "name": "Doom Shape Chocolate Pinata Cake (450 g)",
+      "category": "Heart Pinata Cake",
+      "subcategory": "Heart Pinata Cake",
+      "description": "Smash into fun with our doom shape chocolate pinata cake. Inside cake flavour add ons.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/1ca/c4801c202f6387ae4faf4da1aff6c1ca.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1000670688",
+          "name": "Doom Shape Chocolate Pinata Cake (450 g)",
+          "price": 710.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "742321839",
+      "name": "Chocolate Dutch Cake",
+      "category": "Regular Cakes",
+      "subcategory": "Regular Cakes",
+      "description": "(Veg preparation) Chocolate dutch creamy and fresh baked cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/e62/bc973585e7c76676764b8c251ad5be62.png",
+      "taxPercent": 5.0,
+      "gstType": "Goods",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1002803524",
+          "name": "500 g",
+          "price": 650.0
+        },
+        {
+          "variantId": "1002803525",
+          "name": "900 g",
+          "price": 980.0
+        },
+        {
+          "variantId": "1002803526",
+          "name": "700 g",
+          "price": 799.0
+        },
+        {
+          "variantId": "1013588268",
+          "name": "450 g",
+          "price": 510.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "744082553",
+      "name": "KitKat Cake",
+      "category": "Regular Cakes",
+      "subcategory": "Regular Cakes",
+      "description": "(Veg preparation) Pure eggless fresh baked cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/e11/79beb06c4352ef67a61b2b203c46ce11.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "995417327",
+          "name": "450 g",
+          "price": 499.0
+        },
+        {
+          "variantId": "995417328",
+          "name": "1 kg",
+          "price": 999.0
+        },
+        {
+          "variantId": "1013588269",
+          "name": "500 g",
+          "price": 599.0
+        },
+        {
+          "variantId": "1013588270",
+          "name": "700 g",
+          "price": 799.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "745130514",
+      "name": "Black Forest Cake (450 g)",
+      "category": "Regular Cakes",
+      "subcategory": "Regular Cakes",
+      "description": "(Veg preparation) Yummy and delicious cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/e7f/80df23766cc1f03287ca8dda3778fe7f.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "996643685",
+          "name": "Black Forest Cake (450 g)",
+          "price": 490.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "742449296",
+      "name": "Pineapple cake (500 grams)",
+      "category": "Regular Cakes",
+      "subcategory": "Regular Cakes",
+      "description": "Yummy, delicious, fresh pineapple creamy cake",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/936/e90efb637312497eb79a74295473f936.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "993425503",
+          "name": "Pineapple cake (500 grams)",
+          "price": 450.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "742155618",
+      "name": "Vanilla Cake",
+      "category": "Regular Cakes",
+      "subcategory": "Regular Cakes",
+      "description": "(Veg preparation) A pure eggless and freshly baked vanilla cake made with soft vanilla sponge layered. Beautifully decorated for a classic and elegant look, this cake delivers the perfect balance of sweetness and freshness ideal for birthdays with anniversaries/any special celebration.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/d68/156403ee3e729a04647975169d214d68.png",
+      "taxPercent": 5.0,
+      "gstType": "Goods",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "993053332",
+          "name": "500 g",
+          "price": 399.0
+        },
+        {
+          "variantId": "993053333",
+          "name": "1 kg",
+          "price": 699.0
+        },
+        {
+          "variantId": "1002441687",
+          "name": "700 g",
+          "price": 499.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "745130225",
+      "name": "White Forest Cake (450 g)",
+      "category": "Regular Cakes",
+      "subcategory": "Regular Cakes",
+      "description": "Delicious and yummy and fresh cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/eaa/ba3b42c55d0a494e8e7856bd74526eaa.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "996643371",
+          "name": "White Forest Cake (450 g)",
+          "price": 480.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "744082655",
+      "name": "Oreo Chocolate Cake",
+      "category": "Regular Cakes",
+      "subcategory": "Regular Cakes",
+      "description": "Yummy and delicious cake, pure eggless and fresh baked cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/068/e4ef4848cdf33dbe56f095df72bad068.png",
+      "taxPercent": 5.0,
+      "gstType": "Goods",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "995417436",
+          "name": "450 g",
+          "price": 499.0
+        },
+        {
+          "variantId": "995417437",
+          "name": "1 kg",
+          "price": 850.0
+        },
+        {
+          "variantId": "1013592287",
+          "name": "500 g",
+          "price": 550.0
+        },
+        {
+          "variantId": "1013592288",
+          "name": "700 g",
+          "price": 750.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "749939863",
+      "name": "ChocoChips Cream Cake",
+      "category": "Regular Cakes",
+      "subcategory": "Regular Cakes",
+      "description": "(Veg preparation) Rich chocolate sponge layered with smooth whipped cream and topped with crunchy choco chips. Pure eggless and freshly baked for every celebration. A creamy, chocolatey delight made with love and premium cocoa.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/21c/bdb3950894cfe7c60fee47d69d9ab21c.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1002444807",
+          "name": "500 g",
+          "price": 520.0
+        },
+        {
+          "variantId": "1002444808",
+          "name": "700 g",
+          "price": 650.0
+        },
+        {
+          "variantId": "1002444809",
+          "name": "1 kg",
+          "price": 850.0
+        },
+        {
+          "variantId": "1013592685",
+          "name": "450 g",
+          "price": 430.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "749940819",
+      "name": "Special Chocolate Cream Cake",
+      "category": "Regular Cakes",
+      "subcategory": "Regular Cakes",
+      "description": "(Veg preparation) Surprise your partner on their special day with a delectable chocolate cake. Order the perfect. Let your loved one savor the rich taste of fresh cocoa, a sweet reflection of your care and affection.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/8ae/c4c941e181cea308509588a5dafe58ae.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1002445963",
+          "name": "450 g",
+          "price": 389.0
+        },
+        {
+          "variantId": "1002445964",
+          "name": "700 g",
+          "price": 699.0
+        },
+        {
+          "variantId": "1002445965",
+          "name": "1 kg",
+          "price": 850.0
+        },
+        {
+          "variantId": "1013592686",
+          "name": "500 g",
+          "price": 450.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "750441886",
+      "name": "Beautiful Side Flower Cream Cake (450 g)",
+      "category": "Designer Cake",
+      "subcategory": "Pinkish Design",
+      "description": "Flower theme cake, delicious and creamy cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/a0b/b40d3a8d574731b3958751072ea15a0b.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1003096163",
+          "name": "Beautiful Side Flower Cream Cake (450 g)",
+          "price": 599.0
+        },
+        {
+          "variantId": "1003096163",
+          "name": "Beautiful Side Flower Cream Cake (450 g)",
+          "price": 599.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125153453",
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "761295394",
+      "name": "Designer father heart cake (450 g)",
+      "category": "Designer Cake",
+      "subcategory": "Pinkish Design",
+      "description": "(Veg preparation) Pure eggless and special cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/5d3/4f151da3c9963d49157da19a64c905d3.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1027787485",
+          "name": "Designer father heart cake (450 g)",
+          "price": 399.0
+        },
+        {
+          "variantId": "1027787485",
+          "name": "Designer father heart cake (450 g)",
+          "price": 399.0
+        },
+        {
+          "variantId": "1027787485",
+          "name": "Designer father heart cake (450 g)",
+          "price": 399.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "742449577",
+      "name": "Designer Anniversary Cake (500 g)",
+      "category": "Anniversary Cake",
+      "subcategory": "Anniversary Cake",
+      "description": "Anniversary designer cake, fondant hearts work and super delicious.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/ac0/eca9226d3c5e2cefe87cda68335d3ac0.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1002443642",
+          "name": "500 g",
+          "price": 499.0
+        },
+        {
+          "variantId": "1002443643",
+          "name": "700 g",
+          "price": 699.0
+        },
+        {
+          "variantId": "1002443644",
+          "name": "1 kg",
+          "price": 950.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125153453",
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "748476330",
+      "name": "Side flower Cake (450 g)",
+      "category": "Anniversary Cake",
+      "subcategory": "Anniversary Cake",
+      "description": "Super fresh and delicious cake amd pure eggless",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/769/6c14de86b8dd48cb51fa54eb714e5769.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1002443949",
+          "name": "500 g",
+          "price": 550.0
+        },
+        {
+          "variantId": "1002443950",
+          "name": "700 g",
+          "price": 750.0
+        },
+        {
+          "variantId": "1002443951",
+          "name": "1 kg",
+          "price": 990.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125153453",
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "758888879",
+      "name": "Simple cute Cake (450 g)",
+      "category": "Anniversary Cake",
+      "subcategory": "Anniversary Cake",
+      "description": "(Veg preparation) Super fresh and delicious cake and pure eggless.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/a50/27269c29f091fd4cbd03fb243fa10a50.jpg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1013634519",
+          "name": "500 g",
+          "price": 550.0
+        },
+        {
+          "variantId": "1013634520",
+          "name": "700 g",
+          "price": 750.0
+        },
+        {
+          "variantId": "1013634521",
+          "name": "1 kg",
+          "price": 990.0
+        },
+        {
+          "variantId": "1013634522",
+          "name": "450 g",
+          "price": 455.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "758888527",
+      "name": "Couple Theme Cake",
+      "category": "Anniversary Cake",
+      "subcategory": "Anniversary Cake",
+      "description": "Super fresh and delicious cake and pure eggless.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/eff/0f9223fe07cbbe8534836f0c1c483eff.jpg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1086704987",
+          "name": "450 g",
+          "price": 499.0
+        },
+        {
+          "variantId": "1086704988",
+          "name": "500 g",
+          "price": 599.0
+        },
+        {
+          "variantId": "1086704989",
+          "name": "700 g",
+          "price": 799.0
+        },
+        {
+          "variantId": "1086704990",
+          "name": "1 kg",
+          "price": 899.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "742153998",
+      "name": "Shinchan Theme Cake",
+      "category": "Theme Cakes",
+      "subcategory": "Theme Cakes",
+      "description": "(Veg preparation) This shinchan butterscotch theme cake is crafted with soft sponge layers, filled and frosted to perfection. it features a non edible paper sticker topper for decoration. Designed with a realistic shinchan theme, perfect for kids and cartoon lovers, this cake is a delightful blend of taste and creativity ideal for birthdays and special celebrations.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/fb4/5b8ffc28fc4cc3f5f427c2d00a7e8fb4.png",
+      "taxPercent": 5.0,
+      "gstType": "Goods",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "993051418",
+          "name": "500 g",
+          "price": 599.0
+        },
+        {
+          "variantId": "993051419",
+          "name": "1 kg",
+          "price": 850.0
+        },
+        {
+          "variantId": "1010775501",
+          "name": "450 g",
+          "price": 499.0
+        },
+        {
+          "variantId": "1010775502",
+          "name": "700 g",
+          "price": 750.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070",
+        "125153453"
+      ]
+    },
+    {
+      "catalogueId": "758888229",
+      "name": "Masha and Bear Theme Cake",
+      "category": "Theme Cakes",
+      "subcategory": "Theme Cakes",
+      "description": "(Veg preparation) This masha and bear butterscotch cake features soft sponge layers, expertly filled and frosted. It includes a non edible paper sticker topper for decoration. With a charming masha and bear theme, it's perfect for kids and fans of the show, making it a delightful choice for birthdays and celebrations.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/ecf/1f1200503b37e49ce44ba1d0f29bdecf.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1013633561",
+          "name": "500 g",
+          "price": 599.0
+        },
+        {
+          "variantId": "1013633562",
+          "name": "1 kg",
+          "price": 850.0
+        },
+        {
+          "variantId": "1013633563",
+          "name": "450 g",
+          "price": 499.0
+        },
+        {
+          "variantId": "1013633564",
+          "name": "700 g",
+          "price": 750.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070",
+        "125153453"
+      ]
+    },
+    {
+      "catalogueId": "758888050",
+      "name": "Elephant Decent Cake",
+      "category": "Theme Cakes",
+      "subcategory": "Theme Cakes",
+      "description": "(Veg preparation) This elephant theme cake is a fun delight, adorned with colorful balls. Perfect for celebrations. Contact us for more info.",
+      "imageUrl": "/images/menu-placeholder.svg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1013633351",
+          "name": "500 g",
+          "price": 599.0
+        },
+        {
+          "variantId": "1013633352",
+          "name": "1 kg",
+          "price": 850.0
+        },
+        {
+          "variantId": "1013633353",
+          "name": "450 g",
+          "price": 499.0
+        },
+        {
+          "variantId": "1013633354",
+          "name": "700 g",
+          "price": 750.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070",
+        "125153453"
+      ]
+    },
+    {
+      "catalogueId": "758887252",
+      "name": "Car Theme Cake",
+      "category": "Theme Cakes",
+      "subcategory": "Theme Cakes",
+      "description": "(Veg preparation) This cake with a car theme is expertly filled, frosted and made with layers of soft sponge. It has a decorative non edible paper sticker topper. This cake is a delightful combination of taste and creativity that is perfect for birthdays and special occasions. It was designed with a realistic car theme, making it ideal for children and cartoon enthusiasts.",
+      "imageUrl": "/images/menu-placeholder.svg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1013632268",
+          "name": "500 g",
+          "price": 659.0
+        },
+        {
+          "variantId": "1013632269",
+          "name": "1 kg",
+          "price": 950.0
+        },
+        {
+          "variantId": "1013632270",
+          "name": "450 g",
+          "price": 550.0
+        },
+        {
+          "variantId": "1013632271",
+          "name": "700 g",
+          "price": 750.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070",
+        "125153453"
+      ]
+    },
+    {
+      "catalogueId": "758887431",
+      "name": "Barbie Theme Cake",
+      "category": "Theme Cakes",
+      "subcategory": "Theme Cakes",
+      "description": "(Veg preparation) This cake with a barbie theme is expertly filled, frosted and made with layers of soft sponge. It features a decorative non edible paper sticker topper. This cake is a delightful blend of flavor and creativity, perfect for birthdays and special occasions. Designed with a realistic Barbie theme, it is ideal for children and fashion enthusiasts.",
+      "imageUrl": "/images/menu-placeholder.svg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1013632505",
+          "name": "500 g",
+          "price": 659.0
+        },
+        {
+          "variantId": "1013632506",
+          "name": "1 kg",
+          "price": 950.0
+        },
+        {
+          "variantId": "1013632507",
+          "name": "450 g",
+          "price": 559.0
+        },
+        {
+          "variantId": "1013632508",
+          "name": "700 g",
+          "price": 750.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070",
+        "125153453"
+      ]
+    },
+    {
+      "catalogueId": "758887119",
+      "name": "Mickey Mouse Theme Cake",
+      "category": "Theme Cakes",
+      "subcategory": "Theme Cakes",
+      "description": "(Veg preparation) This Micky Mouse theme cake is made with fluffy sponge layers, expertly filled and frosted. It includes a non edible paper sticker topper for decoration. Featuring a charming Micky Mouse design, this cake is perfect for children and cartoon enthusiasts, making it a delightful choice for birthdays and special occasions.",
+      "imageUrl": "/images/menu-placeholder.svg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1013632101",
+          "name": "500 g",
+          "price": 599.0
+        },
+        {
+          "variantId": "1013632102",
+          "name": "1 kg",
+          "price": 850.0
+        },
+        {
+          "variantId": "1013632103",
+          "name": "450 g",
+          "price": 499.0
+        },
+        {
+          "variantId": "1013632104",
+          "name": "700 g",
+          "price": 750.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070",
+        "125153453"
+      ]
+    },
+    {
+      "catalogueId": "758886847",
+      "name": "Make Up Theme Cake",
+      "category": "Theme Cakes",
+      "subcategory": "Theme Cakes",
+      "description": "(Veg preparation) This make up theme cake is crafted with soft sponge layers, filled and frosted to perfection. it features a non edible paper sticker topper for decoration. Designed with a realistic shinchan theme, perfect for kids and cartoon lovers, this cake is a delightful blend of taste and creativity ideal for birthdays and special celebrations.",
+      "imageUrl": "/images/menu-placeholder.svg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1013631537",
+          "name": "500 g",
+          "price": 599.0
+        },
+        {
+          "variantId": "1013631538",
+          "name": "1 kg",
+          "price": 850.0
+        },
+        {
+          "variantId": "1013631539",
+          "name": "450 g",
+          "price": 499.0
+        },
+        {
+          "variantId": "1013631540",
+          "name": "700 g",
+          "price": 750.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070",
+        "125153453"
+      ]
+    },
+    {
+      "catalogueId": "742444137",
+      "name": "Doll theme cake",
+      "category": "Theme Cakes",
+      "subcategory": "Theme Cakes",
+      "description": "Creamy and yummy, delicious cake and pure eggless fresh baked cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/e18/f388123e218c8e0a2e68942d7e95ae18.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1002446501",
+          "name": "500 g",
+          "price": 599.0
+        },
+        {
+          "variantId": "1002446502",
+          "name": "700 g",
+          "price": 799.0
+        },
+        {
+          "variantId": "1002446503",
+          "name": "1 kg",
+          "price": 1100.0
+        },
+        {
+          "variantId": "1010775283",
+          "name": "450 g",
+          "price": 499.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125153453",
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "742466349",
+      "name": "Jungle Theme Cake",
+      "category": "Theme Cakes",
+      "subcategory": "Theme Cakes",
+      "description": "Delicious, fresh baked eggless homemade cake all decorative topper is non edible.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/abe/5ca3e7de845346d722382de7e527dabe.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "993446474",
+          "name": "Jungle Theme Cake",
+          "price": 480.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125153453",
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "746909569",
+      "name": "Baby Boss Theme Cake",
+      "category": "Theme Cakes",
+      "subcategory": "Theme Cakes",
+      "description": "Delicious, fresh baked eggless homemade cake. All decorative topper is non edible.",
+      "imageUrl": "/images/menu-placeholder.svg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "998832592",
+          "name": "Baby Boss Theme Cake",
+          "price": 499.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125153453",
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "744803050",
+      "name": "Panda Theme Cake",
+      "category": "Theme Cakes",
+      "subcategory": "Theme Cakes",
+      "description": "Pure Eggless and super yummy and delicious..",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/f4e/619f305abb22f7c64452dc2dd0a03f4e.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1010775591",
+          "name": "450 g",
+          "price": 520.0
+        },
+        {
+          "variantId": "1010775592",
+          "name": "500 g",
+          "price": 620.0
+        },
+        {
+          "variantId": "1010775593",
+          "name": "700 g",
+          "price": 820.0
+        },
+        {
+          "variantId": "1010775594",
+          "name": "1 kg",
+          "price": 1100.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125153453",
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "756531845",
+      "name": "Cricket theme Cake",
+      "category": "Theme Cakes",
+      "subcategory": "Theme Cakes",
+      "description": "(Veg preparation) Ideal for all cricket enthusiasts. This cake adds sporty fun to any celebration because it is designed like a cricket ground with a bat, ball and wickets. Flavorful and freshly baked. WhatsApp us at the restaurant number for any customization.",
+      "imageUrl": "/images/menu-placeholder.svg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1010775822",
+          "name": "450 g",
+          "price": 540.0
+        },
+        {
+          "variantId": "1010775823",
+          "name": "500 g",
+          "price": 650.0
+        },
+        {
+          "variantId": "1010775824",
+          "name": "700 g",
+          "price": 850.0
+        },
+        {
+          "variantId": "1010775825",
+          "name": "1 kg",
+          "price": 1100.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125153453",
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "756532603",
+      "name": "Beer Glass Cream Cake",
+      "category": "Theme Cakes",
+      "subcategory": "Theme Cakes",
+      "description": "(veg preparation) Call us if you would like to customize the beer glass theme cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/8dc/1e59f9c15cf081eadc7068ff40b648dc.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1010776624",
+          "name": "450 g",
+          "price": 690.0
+        },
+        {
+          "variantId": "1010776625",
+          "name": "500 g",
+          "price": 850.0
+        },
+        {
+          "variantId": "1010776626",
+          "name": "700 g",
+          "price": 990.0
+        },
+        {
+          "variantId": "1010776627",
+          "name": "1 kg",
+          "price": 1290.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125153453",
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "756532849",
+      "name": "Miniature Beer Cake (Mini)",
+      "category": "Theme Cakes",
+      "subcategory": "Theme Cakes",
+      "description": "(Veg preparation) Eggless, fresh, and delicious miniature fake beer cake with a fake beer bottle fake beer cake, fresh and delicious with fake beer bottle.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/b4c/c296f694f354d5d2b17735123ca4bb4c.jpg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1010776921",
+          "name": "450 g",
+          "price": 499.0
+        },
+        {
+          "variantId": "1010776922",
+          "name": "500 g",
+          "price": 550.0
+        },
+        {
+          "variantId": "1010776923",
+          "name": "700 g",
+          "price": 750.0
+        },
+        {
+          "variantId": "1010776924",
+          "name": "1 kg",
+          "price": 890.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125153453",
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "742154391",
+      "name": "Cute Butterfly Pinkish Cake",
+      "category": "Butterfly cake",
+      "subcategory": "Butterfly cake",
+      "description": "(Veg preparation) A pure eggless and freshly baked butterfly pineapple cake made with soft, moist pineapple sponge layered with smooth whipped cream. Beautifully decorated with a non edible butterfly topper and non edible decorative balls, this cake adds a touch of elegance and freshness to your celebration. Perfect for birthdays, anniversaries/any special moment that deserves a sweet and tropical delight.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/ee7/b699ab344d1fb8ff2ea914dd4756cee7.png",
+      "taxPercent": 5.0,
+      "gstType": "Goods",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "993051918",
+          "name": "450 g",
+          "price": 499.0
+        },
+        {
+          "variantId": "993051919",
+          "name": "1 kg",
+          "price": 1100.0
+        },
+        {
+          "variantId": "1002441759",
+          "name": "700 g",
+          "price": 850.0
+        },
+        {
+          "variantId": "1009348023",
+          "name": "500 g",
+          "price": 599.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070",
+        "125153453"
+      ]
+    },
+    {
+      "catalogueId": "758860904",
+      "name": "Fluttering Grace Butterfly Cake",
+      "category": "Butterfly cake",
+      "subcategory": "Butterfly cake",
+      "description": "An exquisite eggless delight featuring a moist sponge, elegantly layered with creamy frosting. Adorned with a charming butterfly topper and decorative accents, this cake brings a refreshing touch to any occasion. Ideal for celebrations, it promises a sweet, tropical experience.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/074/1a0b3d3d182a3ebadeb422c0abb21074.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1013601600",
+          "name": "1 kg",
+          "price": 1200.0
+        },
+        {
+          "variantId": "1013601601",
+          "name": "450 g",
+          "price": 559.0
+        },
+        {
+          "variantId": "1013601602",
+          "name": "500 g",
+          "price": 659.0
+        },
+        {
+          "variantId": "1013601603",
+          "name": "700 g",
+          "price": 890.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "758860616",
+      "name": "Decent Side Layer Butterfly Cake",
+      "category": "Butterfly cake",
+      "subcategory": "Butterfly cake",
+      "description": "Delicious eggless butterfly cake with soft sponge and creamy layers. Beautifully decorated with a butterfly and vibrant colors, perfect for any celebration. Great for birthdays and tropical cravings. Contact us for ideas.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/0bf/7931428e962765eb1b22a994dc7610bf.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1013601596",
+          "name": "1 kg",
+          "price": 1100.0
+        },
+        {
+          "variantId": "1013601597",
+          "name": "450 g",
+          "price": 459.0
+        },
+        {
+          "variantId": "1013601598",
+          "name": "500 g",
+          "price": 599.0
+        },
+        {
+          "variantId": "1013601599",
+          "name": "700 g",
+          "price": 850.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "742471368",
+      "name": "Chocolate Jar Cake",
+      "category": "Jar Cakes",
+      "subcategory": "Jar Cakes",
+      "description": "Delicious and yummy jar cake, fresh baked chocolate jar cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/fdf/03e9fa30a109dcee4cc64b5194621fdf.png",
+      "taxPercent": 5.0,
+      "gstType": "Goods",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "993451792",
+          "name": "Chocolate Jar Cake",
+          "price": 230.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "746909336",
+      "name": "Butterscotch Jar Cake",
+      "category": "Jar Cakes",
+      "subcategory": "Jar Cakes",
+      "description": "Delicious and yummy jar cake, fresh baked butterscotch jar cake.",
+      "imageUrl": "/images/menu-placeholder.svg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "998832286",
+          "name": "Butterscotch Jar Cake",
+          "price": 190.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "746909335",
+      "name": "Pineapple Jar Cake",
+      "category": "Jar Cakes",
+      "subcategory": "Jar Cakes",
+      "description": "Delicious and yummy jar cake, fresh baked pineapple jar cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/ba9/b246ba1d2037ca5a1862db4413662ba9.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "998832285",
+          "name": "Pineapple Jar Cake",
+          "price": 190.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "746909530",
+      "name": "Strawberry Jar Cake",
+      "category": "Jar Cakes",
+      "subcategory": "Jar Cakes",
+      "description": "Delicious and yummy jar cake, fresh baked Strawberry jar cake.",
+      "imageUrl": "/images/menu-placeholder.svg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "998832547",
+          "name": "Strawberry Jar Cake",
+          "price": 190.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "742499550",
+      "name": "Black Forest Jar Cake",
+      "category": "Jar Cakes",
+      "subcategory": "Jar Cakes",
+      "description": "Delicious black forest jar cake, fresh and yummy cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/3b3/ce3962483406a6d9bfd3be89028dd3b3.png",
+      "taxPercent": 5.0,
+      "gstType": "Goods",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "993480229",
+          "name": "Black Forest Jar Cake",
+          "price": 210.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "746909531",
+      "name": "Blueberry Jar Cake",
+      "category": "Jar Cakes",
+      "subcategory": "Jar Cakes",
+      "description": "Delicious blueberry jar cake, fresh and yummy cake.",
+      "imageUrl": "/images/menu-placeholder.svg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "998832548",
+          "name": "Blueberry Jar Cake",
+          "price": 210.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "746909532",
+      "name": "Vanilla Jar Cake",
+      "category": "Jar Cakes",
+      "subcategory": "Jar Cakes",
+      "description": "(Veg preparation) Yummy and super delicious, simple vanilla flavour.",
+      "imageUrl": "/images/menu-placeholder.svg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "998832549",
+          "name": "Vanilla Jar Cake",
+          "price": 180.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "788439898",
+      "name": "Mom Bento Cake (150 g)",
+      "category": "Mother special cake",
+      "subcategory": "Mother theme cake",
+      "description": "(Veg preparation) Super fresh and delicious cake. Pure eggless and soft and yummy.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/6a1/5765bed94e3aa86fd1a8f4ddde7f36a1.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1052147070",
+          "name": "Mom Bento Cake (150 g)",
+          "price": 299.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "788439875",
+      "name": "I love you mom Cake (450 g)",
+      "category": "Mother special cake",
+      "subcategory": "Mother theme cake",
+      "description": "(Veg preparation) Super fresh and delicious cake. Pure eggless and soft and yummy.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/832/635e5dca3e592b51d8987af1d1805832.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1052147069",
+          "name": "I love you mom Cake (450 g)",
+          "price": 450.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "788440388",
+      "name": "Mothers Special Designer Cake (450 g)",
+      "category": "Mother special cake",
+      "subcategory": "Mother theme cake",
+      "description": "(Veg preparation) Fresh and delicious cake. Pure eggless and soft and yummy.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/008/1975c04ae13ec6f866e0ffa6ddd75008.jpg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1052147074",
+          "name": "Mothers Special Designer Cake (450 g)",
+          "price": 499.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "788440542",
+      "name": "Beautiful mother's day cake (450 g)",
+      "category": "Mother special cake",
+      "subcategory": "Mother theme cake",
+      "description": "(Veg preparation) Mothers day special fresh and delicious cake. Pure eggless and soft and yummy. If you want to customize your cake then kindly contact us and connect on WhatsApp.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/16e/1ceeff79639f2003ab98164698f4416e.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1052147075",
+          "name": "Beautiful mother's day cake (450 g)",
+          "price": 550.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "745738513",
+      "name": "Designer Mom Topper Fault Line Cake (450 g)",
+      "category": "Mother special cake",
+      "subcategory": "Mother theme cake",
+      "description": "Mom special topper theme cake , non edible topper use in this cake , super yummy and eggless",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/1be/ecb1c9ee6e158b5e3e265810ea1501be.jpg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "997416030",
+          "name": "Designer Mom Topper Fault Line Cake (450 g)",
+          "price": 599.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125153453",
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "758944374",
+      "name": "Simple and Cute Mom Special Cake (450 g)",
+      "category": "Mother special cake",
+      "subcategory": "Mother theme cake",
+      "description": "Make super fresh and delicious cake. Pure eggless and soft and yummy.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/7ca/041f8da16ca55f4de18601115655d7ca.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1013726913",
+          "name": "Simple and Cute Mom Special Cake (450 g)",
+          "price": 390.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "788440155",
+      "name": "Best mom ever bento cake (150 g)",
+      "category": "Mother special cake",
+      "subcategory": "Mother theme cake",
+      "description": "Cute and delicious bento cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/ad8/fc89f1d24541fe1bf96f91e66f896ad8.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1052147071",
+          "name": "Best mom ever bento cake (150 g)",
+          "price": 310.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "788440200",
+      "name": "Moms beauty bento cake (150 g)",
+      "category": "Mother special cake",
+      "subcategory": "Mother theme cake",
+      "description": "(Veg preparation) Mothers day special cute and delicious bento cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/ee0/a470f6271fd276ca3592f67ada98cee0.jpg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1052147072",
+          "name": "Moms beauty bento cake (150 g)",
+          "price": 320.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "788440387",
+      "name": "Mothers day butterfly cake (450 g)",
+      "category": "Mother special cake",
+      "subcategory": "Mother theme cake",
+      "description": "(Veg preparation) Mothers day special Cute and delicious bento cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/c01/4b10f022b39b07900ad8c62546d37c01.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1052147073",
+          "name": "Mothers day butterfly cake (450 g)",
+          "price": 599.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "789477803",
+      "name": "Bento cake for mom (200 g)",
+      "category": "Mother special cake",
+      "subcategory": "Mother theme cake",
+      "description": "Pure eggless and fresh bento cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/ed1/1cb3daa94eb7cc5198579386df486ed1.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1053432329",
+          "name": "Bento cake for mom (200 g)",
+          "price": 300.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "789487676",
+      "name": "Pinkish Bento Cake Mother's Day (200 g)",
+      "category": "Mother special cake",
+      "subcategory": "Mother theme cake",
+      "description": "Pure eggless and fresh baked.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/be0/c58d7873e08d238ee6da66b6175c2be0.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1053442295",
+          "name": "Pinkish Bento Cake Mother's Day (200 g)",
+          "price": 300.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "758834504",
+      "name": "Mom big heart Bento Cake (200 g)",
+      "category": "Mother special cake",
+      "subcategory": "Mother theme cake",
+      "description": "(veg preparation) Our bento cake is soft, moist and beautifully frosted, crafted with love and designed for your sweet little celebrations. Ideal for gifting, parties/treating yourself. Available in a variety of flavors and elegant designs.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/e78/02054320208028fa5cf2a94ad00ace78.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1013558965",
+          "name": "Mom big heart Bento Cake (200 g)",
+          "price": 269.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "761300435",
+      "name": "Moms humper bento cake with cupcake (300 g)",
+      "category": "Mother special cake",
+      "subcategory": "Mother theme cake",
+      "description": "Fresh and eggless baked cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/373/3f9d025642121fd7e2b7f39d65d0d373.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1016636794",
+          "name": "Moms humper bento cake with cupcake (300 g)",
+          "price": 550.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125153453",
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "797420480",
+      "name": "Best husband and Dad bento butterscotch cake (200g)",
+      "category": "Father's day special",
+      "subcategory": "Father special bento cake",
+      "description": "(veg preparation) Pure eggless and fresh cake",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/02b/2da738c900a92011059205ccf963a02b.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1063674151",
+          "name": "Best husband and Dad bento butterscotch cake (200g)",
+          "price": 320.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125153453",
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "797420481",
+      "name": "Happy father's day Bento Cake (200g)",
+      "category": "Father's day special",
+      "subcategory": "Father special bento cake",
+      "description": "(Veg preparation) fresh and pure eggless cake",
+      "imageUrl": "/images/menu-placeholder.svg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1063674152",
+          "name": "Happy father's day Bento Cake (200g)",
+          "price": 330.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070",
+        "125153453"
+      ]
+    },
+    {
+      "catalogueId": "797420695",
+      "name": "Super Dad father's day bento cake (200 g)",
+      "category": "Father's day special",
+      "subcategory": "Father special bento cake",
+      "description": "(veg preparation) It's a pure eggless and fresh baked cake ..\nMini size bento cake",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/02b/2da738c900a92011059205ccf963a02b.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1063674477",
+          "name": "Super Dad father's day bento cake (200 g)",
+          "price": 320.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070",
+        "125153453"
+      ]
+    },
+    {
+      "catalogueId": "745738489",
+      "name": "Blueish Designer Father Theme Cake (450 g)",
+      "category": "Father's day special",
+      "subcategory": "Father's special cake",
+      "description": "Daddy's birthday cake...non-edible topper used and pure eggless and super delicious",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/12f/0a2070336820d3700d32dfa23f3cb12f.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "997416003",
+          "name": "Blueish Designer Father Theme Cake (450 g)",
+          "price": 550.0
+        },
+        {
+          "variantId": "997416003",
+          "name": "Blueish Designer Father Theme Cake (450 g)",
+          "price": 550.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125153453",
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "748475799",
+      "name": "Golden Balls Designer Cake (450 g)",
+      "category": "Father's day special",
+      "subcategory": "Father's special cake",
+      "description": "Pure eggless,Non edible golden balls.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/275/1a248a6e91e2289252af2df614cac275.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1000682273",
+          "name": "Golden Balls Designer Cake (450 g)",
+          "price": 599.0
+        },
+        {
+          "variantId": "1000682273",
+          "name": "Golden Balls Designer Cake (450 g)",
+          "price": 599.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125153453",
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "758872195",
+      "name": "Fan and Balls father's Designer Cake (450 g)",
+      "category": "Father's day special",
+      "subcategory": "Father's special cake",
+      "description": "Best eggless cake and super delicious.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/a32/e9a26366e7802948f1252e4c7e1f2a32.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1017692896",
+          "name": "Fan and Balls father's Designer Cake (450 g)",
+          "price": 550.0
+        },
+        {
+          "variantId": "1017692896",
+          "name": "Fan and Balls father's Designer Cake (450 g)",
+          "price": 550.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "748462948",
+      "name": "Cupcake Box Hamper (4 Pieces)",
+      "category": "Cupcakes",
+      "subcategory": "Cupcakes",
+      "description": "Cupcake, you can customize also if you want customization then contact us.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/676/fd113f501060c2d0eb6a56d0cff45676.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1000668635",
+          "name": "Cupcake Box Hamper (4 Pieces)",
+          "price": 250.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070",
+        "125153453"
+      ]
+    },
+    {
+      "catalogueId": "748462992",
+      "name": "Cupcake Box Humper (6 Pieces)",
+      "category": "Cupcakes",
+      "subcategory": "Cupcakes",
+      "description": "(veg preparation) If you want to customize them contact us.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/096/43f9adcd890e372c7c3c03d415a78096.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1000668722",
+          "name": "Cupcake Box Humper (6 Pieces)",
+          "price": 350.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125153453",
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "748463185",
+      "name": "Butterscotch Cupcake Box (2 Pieces)",
+      "category": "Cupcakes",
+      "subcategory": "Cupcakes",
+      "description": "(Veg preparation)",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/f07/6f7b8e77344d61bfff6525bbd44cff07.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1000669116",
+          "name": "Butterscotch Cupcake Box (2 Pieces)",
+          "price": 150.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125153453",
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "743041162",
+      "name": "Butterscotch cup cake",
+      "category": "Cupcakes",
+      "subcategory": "Cupcakes",
+      "description": "Eggless and buttery taste cupcake.",
+      "imageUrl": "/images/menu-placeholder.svg",
+      "taxPercent": 5.0,
+      "gstType": "Goods",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "994133983",
+          "name": "Butterscotch cup cake",
+          "price": 50.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "743041163",
+      "name": "Chocolate Cupcake",
+      "category": "Cupcakes",
+      "subcategory": "Cupcakes",
+      "description": "(Veg preparation) Creamy chocolate cupcake.",
+      "imageUrl": "/images/menu-placeholder.svg",
+      "taxPercent": 5.0,
+      "gstType": "Goods",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "994133984",
+          "name": "Chocolate Cupcake",
+          "price": 69.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "743041161",
+      "name": "Vanilla Cup cake",
+      "category": "Cupcakes",
+      "subcategory": "Cupcakes",
+      "description": "Creamy and super delicious.",
+      "imageUrl": "/images/menu-placeholder.svg",
+      "taxPercent": 5.0,
+      "gstType": "Goods",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "994133982",
+          "name": "Vanilla Cup cake",
+          "price": 50.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "758833553",
+      "name": "Blueberry Cupcake",
+      "category": "Cupcakes",
+      "subcategory": "Cupcakes",
+      "description": "Blueberry creamy and super delicious.",
+      "imageUrl": "/images/menu-placeholder.svg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1013557795",
+          "name": "Blueberry Cupcake",
+          "price": 70.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "758832850",
+      "name": "Pineapple Cupcake",
+      "category": "Cupcakes",
+      "subcategory": "Cupcakes",
+      "description": "Incredibly delicious and creamy.",
+      "imageUrl": "/images/menu-placeholder.svg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1013557063",
+          "name": "Pineapple Cupcake",
+          "price": 50.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "758832851",
+      "name": "Strawberry Cupcake",
+      "category": "Cupcakes",
+      "subcategory": "Cupcakes",
+      "description": "Strawberry is incredibly tasty and creamy.",
+      "imageUrl": "/images/menu-placeholder.svg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1013561012",
+          "name": "Strawberry Cupcake",
+          "price": 50.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "758832852",
+      "name": "Black Forest Cupcake",
+      "category": "Cupcakes",
+      "subcategory": "Cupcakes",
+      "description": "(veg preparation) Black Forest is incredibly tasty and creamy.",
+      "imageUrl": "/images/menu-placeholder.svg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1013557065",
+          "name": "Black Forest Cupcake",
+          "price": 60.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "743433393",
+      "name": "Mango Cupcake",
+      "category": "Cupcakes",
+      "subcategory": "Cupcakes",
+      "description": "Super fresh and delicious.",
+      "imageUrl": "/images/menu-placeholder.svg",
+      "taxPercent": 5.0,
+      "gstType": "Goods",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "994616872",
+          "name": "Mango Cupcake",
+          "price": 50.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "745738649",
+      "name": "Golden Balls and Heart Chocolate Dutch Cake (450 g)",
+      "category": "Golden Balls and Hearts Chocolate Dutch Cake",
+      "subcategory": "Golden Balls and Hearts Chocolate Dutch Cake",
+      "description": "Golden balls and hearts, its external use only, delicious and fresh eggless cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/6ca/79917f07e0f595bac54959f687eb56ca.jpg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "997416214",
+          "name": "Golden Balls and Heart Chocolate Dutch Cake (450 g)",
+          "price": 650.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "761299326",
+      "name": "Promise day cake (500 g)",
+      "category": "Valentine day special 2026 Cakes",
+      "subcategory": "Special Valentine Designer Cakes",
+      "description": "Fresh an baked eggless cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/8dc/ada042e145dbbaf104fb148441f418dc.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1016635408",
+          "name": "Promise day cake (500 g)",
+          "price": 599.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125153453",
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "761299386",
+      "name": "Special Teddy Cake (500 g)",
+      "category": "Valentine day special 2026 Cakes",
+      "subcategory": "Special Valentine Designer Cakes",
+      "description": "(Veg preparation) Pure and eggless fresh cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/cde/895915628b5621376ea10ba56d1f3cde.jpg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1016635480",
+          "name": "Special Teddy Cake (500 g)",
+          "price": 626.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125153453",
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "761299807",
+      "name": "Beautiful propose cake (450 g)",
+      "category": "Valentine day special 2026 Cakes",
+      "subcategory": "Special Valentine Designer Cakes",
+      "description": "Fresh and pure eggless, designer cake",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/d7c/42868698e9aea3e1491c4cb99afa4d7c.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1016635982",
+          "name": "Beautiful propose cake (450 g)",
+          "price": 499.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125153453",
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "761297610",
+      "name": "Golden decor cake (500 g)",
+      "category": "Valentine day special 2026 Cakes",
+      "subcategory": "Special Valentine Designer Cakes",
+      "description": "(Veg preparation) Pure eggless and fresh baked cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/83d/af63ddd9251b1cf21b8b3f93997a183d.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1016633609",
+          "name": "Golden decor cake (500 g)",
+          "price": 499.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125153453",
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "770072511",
+      "name": "Promise day Bento cake (200 g)",
+      "category": "Valentine day special 2026 Cakes",
+      "subcategory": "Valentine days Bento Cakes",
+      "description": "(Veg preparation) 2026 special bento, special and fresh eggless cake",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/c8a/d75916e1e16845e1ea07cda88e22ec8a.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1027768377",
+          "name": "Promise day Bento cake (200 g)",
+          "price": 320.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "761295004",
+      "name": "Special love bento cake(200 g)",
+      "category": "Valentine day special 2026 Cakes",
+      "subcategory": "Valentine days Bento Cakes",
+      "description": "(Veg preparation) pure eggless and fresh bento cake",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/19a/3f352a08a79245835bf2ca6c62ff919a.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1016637511",
+          "name": "Special love bento cake(200 g)",
+          "price": 399.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "770071799",
+      "name": "Kiss bento cake (200 g)",
+      "category": "Valentine day special 2026 Cakes",
+      "subcategory": "Valentine days Bento Cakes",
+      "description": "(Veg preparation) Fresh and pure eggless cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/765/1181e06c90cdeb89855faf7ebabb3765.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1027767431",
+          "name": "Kiss bento cake (200 g)",
+          "price": 320.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070",
+        "125153453"
+      ]
+    },
+    {
+      "catalogueId": "745739772",
+      "name": "Dark Chocolate (6 Pieces)",
+      "category": "Chocolate Box",
+      "subcategory": "Delicious Chocolate Box",
+      "description": "(Veg Preparation) Homemade dark chocolate and chocolate bites.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/ec1/bfeb5534d666623970709bb70d213ec1.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "997417590",
+          "name": "Dark Chocolate (6 Pieces)",
+          "price": 279.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "745739824",
+      "name": "Cute Chocolate (9 Pieces)",
+      "category": "Chocolate Box",
+      "subcategory": "Delicious Chocolate Box",
+      "description": "Dark chocolate bites, chocolate bag for gifting.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/7c0/e95e6d5274038252fd6cd38b818087c0.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "997417664",
+          "name": "Cute Chocolate (9 Pieces)",
+          "price": 320.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "756533695",
+      "name": "New Year 2026 cake",
+      "category": "Christmas Cake",
+      "subcategory": "Christmas Cake",
+      "description": "(Veg preparation) A delightful festive cake with soft, moist sponge and smooth whipped cream, decorated . Fresh, eggless and perfect to add joy to your celebrations. For any custom requests, please contact the restaurant.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/d6e/436c52c163c1c8a6d032fdf4ff896d6e.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1013634731",
+          "name": "450 g",
+          "price": 450.0
+        },
+        {
+          "variantId": "1013634732",
+          "name": "500 g",
+          "price": 499.0
+        },
+        {
+          "variantId": "1013634733",
+          "name": "700 g",
+          "price": 650.0
+        },
+        {
+          "variantId": "1013634734",
+          "name": "1 kg",
+          "price": 880.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070",
+        "125153453"
+      ]
+    },
+    {
+      "catalogueId": "756533298",
+      "name": "Christmas cute tree cake",
+      "category": "Christmas Cake",
+      "subcategory": "Christmas Cake",
+      "description": "Fresh baked eggless, decent cake",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/991/1c203dc39c1627e3bfa2444304a84991.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1016637512",
+          "name": "1 kg",
+          "price": 960.0
+        },
+        {
+          "variantId": "1016637513",
+          "name": "450 g",
+          "price": 450.0
+        },
+        {
+          "variantId": "1016637514",
+          "name": "500 g",
+          "price": 550.0
+        },
+        {
+          "variantId": "1016637515",
+          "name": "700 g",
+          "price": 750.0
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "758831343",
+      "name": "Tree Cake",
+      "category": "Christmas Cake",
+      "subcategory": "Christmas Cake",
+      "description": "Cute , fresh baked pure eggless cake",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/960/dd4059510ef87b5a6359b0f32a322960.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1013555092",
+          "name": "450 g",
+          "price": 499.0
+        },
+        {
+          "variantId": "1013555093",
+          "name": "500 g",
+          "price": 599.0
+        },
+        {
+          "variantId": "1013555094",
+          "name": "700 g",
+          "price": 799.0
+        },
+        {
+          "variantId": "1013555095",
+          "name": "1 kg",
+          "price": 1100.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125153453",
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "758831909",
+      "name": "Santa Face Theme Cake",
+      "category": "Christmas Cake",
+      "subcategory": "Christmas Cake",
+      "description": "(Veg preparation) Santa face theme cake, fresh and pure eggless cake.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/18d/8d8bed807ba99e9ec0548186a420f18d.png",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1013555818",
+          "name": "450 g",
+          "price": 599.0
+        },
+        {
+          "variantId": "1013555819",
+          "name": "500 g",
+          "price": 699.0
+        },
+        {
+          "variantId": "1013555820",
+          "name": "700 g",
+          "price": 850.0
+        },
+        {
+          "variantId": "1013555821",
+          "name": "1 kg",
+          "price": 1100.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125153453",
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "758960957",
+      "name": "Christmas Cupcake Hamper (250 g)",
+      "category": "Christmas Cake",
+      "subcategory": "Christmas Cake",
+      "description": "Yummy and delicious Christmas special cupcakes. this bakery provide fresh and pure eggless cakes and cupcakes.",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/d72/54e36e5c2ae1ae4d35642b0f76e12d72.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1013737845",
+          "name": "Christmas Cupcake Hamper (250 g)",
+          "price": 499.0
+        }
+      ],
+      "modifierGroupIds": [
+        "125468070"
+      ]
+    },
+    {
+      "catalogueId": "769697166",
+      "name": "Coca-Cola (250 ml)",
+      "category": "Beverages",
+      "subcategory": "Beverages",
+      "description": "Coca-Cola in 250 ml PET",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/64d/0d49ec7d16b0fcc34360895fb671264d.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1027314713",
+          "name": "Coca-Cola (250 ml)",
+          "price": 19.05
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "769697167",
+      "name": "Sting Red (250 ml)",
+      "category": "Beverages",
+      "subcategory": "Beverages",
+      "description": "Sting Red in 250 ml PET",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/dd2/0aad9bb457a9ee4bb4e937da4ec10dd2.jpeg",
+      "taxPercent": 5.0,
+      "gstType": "Services",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1027314714",
+          "name": "Sting Red (250 ml)",
+          "price": 19.05
+        }
+      ],
+      "modifierGroupIds": []
+    },
+    {
+      "catalogueId": "820187017",
+      "name": "Bento cake with 5 cupcakes Humper (500 g)",
+      "category": "Cake with cupcakes Hampers",
+      "subcategory": "Cake with cupcakes Hampers",
+      "description": "(Veg Preparation) Bento cake with 5 cupcakes. Default flavour is butterscotch and if you want to change flavour then contact us for customisation",
+      "imageUrl": "https://b.zmtcdn.com/data/dish_photos/043/7f157141243bf4ab32bcf41812e71043.jpeg",
+      "taxPercent": 0.0,
+      "gstType": "Goods",
+      "foodType": "Veg",
+      "variants": [
+        {
+          "variantId": "1093350758",
+          "name": "Bento cake with 5 cupcakes Humper (500 g)",
+          "price": 555.0
+        }
+      ],
+      "modifierGroupIds": []
+    }
+  ],
+  "modifierGroups": [
+    {
+      "id": "125153453",
+      "name": "Choose Your Flavour",
+      "options": [
+        {
+          "id": "742626499",
+          "name": "Vanilla",
+          "price": 0
+        },
+        {
+          "id": "742626500",
+          "name": "Butterscotch",
+          "price": 0
+        },
+        {
+          "id": "742626501",
+          "name": "Pineapple",
+          "price": 0
+        },
+        {
+          "id": "742626502",
+          "name": "Strawberry",
+          "price": 0
+        },
+        {
+          "id": "751361422",
+          "name": "Mango",
+          "price": 0
+        },
+        {
+          "id": "751361423",
+          "name": "Blueberry",
+          "price": 25.0
+        }
+      ]
+    },
+    {
+      "id": "125468070",
+      "name": "Extras",
+      "options": [
+        {
+          "id": "743844286",
+          "name": "Sparkle Candle (Small)",
+          "price": 29.0
+        },
+        {
+          "id": "743844287",
+          "name": "Sparkle Candle (Large)",
+          "price": 45.0
+        },
+        {
+          "id": "743844288",
+          "name": "Party Bomb",
+          "price": 69.0
+        },
+        {
+          "id": "743844289",
+          "name": "Happy Birthday Tag",
+          "price": 59.0
+        },
+        {
+          "id": "751361410",
+          "name": "1 Number Candle",
+          "price": 25.0
+        },
+        {
+          "id": "751361411",
+          "name": "1 Number Tage",
+          "price": 35.0
+        },
+        {
+          "id": "751361412",
+          "name": "Birthday Sash (For girls)",
+          "price": 65.0
+        },
+        {
+          "id": "751361413",
+          "name": "Happy Birthday Sash",
+          "price": 65.0
+        },
+        {
+          "id": "751361414",
+          "name": "Big Balloon for Birthday",
+          "price": 39.0
+        },
+        {
+          "id": "751361415",
+          "name": "Mini Party Bomb",
+          "price": 35.0
+        },
+        {
+          "id": "751361416",
+          "name": "Mom Candles (Mini)",
+          "price": 20.0
+        },
+        {
+          "id": "751361417",
+          "name": "Girl Crown Silver",
+          "price": 69.0
+        },
+        {
+          "id": "751361418",
+          "name": "Boy Crown",
+          "price": 69.0
+        },
+        {
+          "id": "751361419",
+          "name": "Balloon Packet (20 Pieces)",
+          "price": 68.0
+        },
+        {
+          "id": "751361420",
+          "name": "Tiara Girl",
+          "price": 65.0
+        },
+        {
+          "id": "751361421",
+          "name": "Happy Birthday Banner for Decoration",
+          "price": 89.0
+        }
+      ]
+    }
+  ]
+}
