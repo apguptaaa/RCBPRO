@@ -75,8 +75,32 @@ body {
   animation: christmas-snowfall 12s linear infinite;
 }
 
+.christmas-sleigh {
+  position: fixed;
+  z-index: 21;
+  top: clamp(7rem, 18vh, 12rem);
+  left: 0;
+  width: clamp(11rem, 27vw, 21rem);
+  height: auto;
+  pointer-events: none;
+  animation: christmas-sleigh-pass 24s linear infinite;
+}
+
+.christmas-sleigh-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: rotate(23deg);
+}
+
 .christmas-logo-hat {
+  position: absolute;
+  top: -1.6rem;
+  left: 50%;
   z-index: 1;
+  width: 2rem;
+  height: 1.75rem;
+  transform: translateX(-50%);
 }
 
 .promo-banner-wrap {
@@ -588,6 +612,13 @@ img {
   to { background-position: 0 240px, 100px 360px, -60px 190px; }
 }
 
+@keyframes christmas-sleigh-pass {
+  0% { opacity: 0; transform: translate3d(-110%, 0, 0); }
+  5% { opacity: 1; }
+  50% { transform: translate3d(50vw, 0, 0); }
+  95%, 100% { opacity: 0; transform: translate3d(calc(100vw + 100%), 0, 0); }
+}
+
 .review-slide-from-right {
   animation: review-slide-from-right .45s ease both;
 }
@@ -618,6 +649,10 @@ img {
 
   .christmas-snow {
     animation: none;
+  }
+
+  .christmas-sleigh {
+    display: none;
   }
 
 }

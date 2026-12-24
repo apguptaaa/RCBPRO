@@ -174,7 +174,7 @@ describe('App', () => {
     expect(root.querySelector('app-loader')).toBeNull();
     expect(root.querySelector('.min-h-screen')).not.toBeNull();
     expect(root.querySelector('.christmas-snow')).not.toBeNull();
-    expect(root.querySelector('.christmas-santa')).toBeNull();
+    expect(root.querySelector<HTMLImageElement>('.christmas-sleigh-art')?.getAttribute('src')).toBe('/images/santa1.gif');
     expect(root.querySelector('.christmas-logo-hat')).not.toBeNull();
   });
 
