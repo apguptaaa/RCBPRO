@@ -91,14 +91,25 @@
         </div>
 
         <!-- Rating float card (bottom-left) — always visible -->
-        <div class="hero-blob-secondary absolute -left-1 bottom-2 rounded-2xl border border-white/60 bg-white/90 p-3 shadow-soft backdrop-blur sm:left-0 sm:p-5">
+        <div
+          class="hero-blob-secondary absolute -left-1 bottom-2 rounded-2xl border border-white/60 bg-white/90 p-3 shadow-soft backdrop-blur sm:left-0 sm:p-5"
+          aria-label="Google rating and review summary">
           <div class="flex items-center gap-2 sm:gap-3">
             <div class="grid h-9 w-9 place-items-center rounded-full bg-sand/70 text-cocoa sm:h-11 sm:w-11">
               <svg lucideStar [size]="17"></svg>
             </div>
             <div>
-              <strong class="block text-xs sm:text-sm">4.9 customer rating</strong>
-              <span class="text-[10px] text-cocoa/55 sm:text-xs">From 2,500+ celebrations</span>
+              <strong class="block text-xs sm:text-sm">{{ googleProfile.rating.toFixed(1) }} / 5 Google rating</strong>
+              <span class="block text-[10px] text-cocoa/55 sm:text-xs">
+                Based on {{ animatedGoogleReviewCount() }} Google reviews
+              </span>
+              <a
+                [href]="googleProfile.reviewsUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-1 inline-block text-[10px] font-bold text-caramel underline-offset-2 hover:underline sm:text-xs">
+                Read all Google reviews
+              </a>
             </div>
           </div>
         </div>

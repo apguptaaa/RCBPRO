@@ -1,47 +1,121 @@
-import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
-import { LucideX, LucideGift, LucidePhone } from '@lucide/angular';
-import { StoreService } from '../../core/services/store.service';
+import { Component, OnDestroy, OnInit, inject, signal, computed } from '@angular/core';
+import { LucideX } from '@lucide/angular';
 
-const SESSION_KEY = 'cb_promo_shown';
-const DELAY_MS    = 10_000; // 10 seconds
+const SESSION_KEY = 'rcb_promo_v2';
+const DELAY_MS    = 10_000; // show after 10 seconds
+
+export interface WheelSlice {
+  label: string;
+  code: string;
+  color: string;
+  emoji: string;
+}
+
+const SLICES: WheelSlice[] = [
+  { label: '50% OFF',         code: 'SWEET50',   color: '#3a241b', emoji: '🎂' },
+  { label: 'Free Cupcakes',   code: 'CUPCAKE',   color: '#a86f45', emoji: '🧁' },
+  { label: '20% OFF',         code: 'SAVE20',    color: '#697360', emoji: '🎁' },
+  { label: '30% OFF',         code: 'CAKE30',    color: '#3a241b', emoji: '🍰' },
+  { label: 'Free Chocolate',  code: 'CHOCO',     color: '#a86f45', emoji: '🍫' },
+  { label: '10% OFF',         code: 'SWEET10',   color: '#697360', emoji: '🎉' },
+];
 
 @Component({
   selector: 'app-promo-popup',
   standalone: true,
-  imports: [LucideX, LucideGift, LucidePhone],
+  imports: [LucideX],
   templateUrl: './promo-popup.component.html',
   styles: [`
-    .promo-backdrop { animation: promoIn .35s ease both; }
-    .promo-card     { animation: promoSlide .4s cubic-bezier(.22,.9,.36,1) both; }
-
+    .promo-backdrop {
+      animation: promoIn .35s ease both;
+    }
+    .promo-card {
+      animation: promoSlide .42s cubic-bezier(.22,.9,.36,1) both;
+    }
     @keyframes promoIn {
       from { opacity: 0; }
       to   { opacity: 1; }
     }
     @keyframes promoSlide {
-      from { opacity: 0; transform: translateY(32px) scale(.96); }
-      to   { opacity: 1; transform: translateY(0)    scale(1);   }
+      from { opacity: 0; transform: translateY(40px) scale(.95); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .wheel-container {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      margin: 0 auto;
+    }
+
+    .wheel-canvas {
+      border-radius: 50%;
+      box-shadow: 0 8px 32px rgba(58,36,27,.35);
+      border: 6px solid #fff;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2rem;
+      filter: drop-shadow(0 2px 4px rgba(58,36,27,.4));
+      z-index: 10;
+    }
+
+    .wheel-spin-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: white;
+      border: 3px solid #3a241b;
+      font-size: 0.6rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: #3a241b;
+      cursor: pointer;
+      z-index: 10;
+      transition: transform .2s ease;
+    }
+
+    .wheel-spin-btn:hover:not(:disabled) {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    .wheel-spin-btn:disabled {
+      cursor: not-allowed;
+      opacity: .7;
     }
   `]
 })
 export class PromoPopupComponent implements OnInit, OnDestroy {
-  private readonly store = inject(StoreService);
+  readonly visible   = signal(false);
+  readonly spinning  = signal(false);
+  readonly won       = signal<WheelSlice | null>(null);
+  readonly phone     = signal('');
+  readonly claimed   = signal(false);
+  readonly loading   = signal(false);
+  readonly error     = signal('');
+  readonly rotation  = signal(0);
 
-  readonly visible  = signal(false);
-  readonly phone    = signal('');
-  readonly loading  = signal(false);
-  readonly claimed  = signal(false);
-  readonly error    = signal('');
-
+  readonly slices = SLICES;
+  readonly phoneValid = computed(() => this.phone().trim().length === 10);
   private timer?: ReturnType<typeof setTimeout>;
+  private canvas?: HTMLCanvasElement;
 
   ngOnInit(): void {
-    // Only show once per browser session
     if (sessionStorage.getItem(SESSION_KEY)) return;
-
     this.timer = setTimeout(() => {
       this.visible.set(true);
       sessionStorage.setItem(SESSION_KEY, '1');
+      // Draw wheel after view renders
+      setTimeout(() => this.drawWheel(0), 50);
     }, DELAY_MS);
   }
 
@@ -51,6 +125,96 @@ export class PromoPopupComponent implements OnInit, OnDestroy {
 
   close(): void {
     this.visible.set(false);
+  }
+
+  drawWheel(currentRotation: number): void {
+    const canvas = document.getElementById('promo-wheel') as HTMLCanvasElement | null;
+    if (!canvas) return;
+    this.canvas = canvas;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const size = canvas.width;
+    const center = size / 2;
+    const radius = center - 4;
+    const sliceAngle = (2 * Math.PI) / SLICES.length;
+
+    ctx.clearRect(0, 0, size, size);
+
+    SLICES.forEach((slice, i) => {
+      const startAngle = currentRotation + i * sliceAngle;
+      const endAngle   = startAngle + sliceAngle;
+
+      // Slice
+      ctx.beginPath();
+      ctx.moveTo(center, center);
+      ctx.arc(center, center, radius, startAngle, endAngle);
+      ctx.closePath();
+      ctx.fillStyle = slice.color;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.25)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Text
+      ctx.save();
+      ctx.translate(center, center);
+      ctx.rotate(startAngle + sliceAngle / 2);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#fffaf3';
+      ctx.font = 'bold 11px DM Sans, sans-serif';
+      ctx.fillText(slice.label, radius - 10, 4);
+      ctx.font = '14px serif';
+      ctx.fillText(slice.emoji, radius - 72, 5);
+      ctx.restore();
+    });
+
+    // Center circle
+    ctx.beginPath();
+    ctx.arc(center, center, 28, 0, 2 * Math.PI);
+    ctx.fillStyle = 'white';
+    ctx.fill();
+    ctx.strokeStyle = '#3a241b';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+  }
+
+  spin(): void {
+    if (this.spinning() || this.won()) return;
+    this.spinning.set(true);
+
+    // Pick a random winner
+    const winnerIndex = Math.floor(Math.random() * SLICES.length);
+    const sliceAngle  = (2 * Math.PI) / SLICES.length;
+
+    // Calculate rotation so winner lands at top (pointer at -π/2)
+    const extraSpins    = 5; // full rotations for drama
+    const targetAngle   = -(winnerIndex * sliceAngle + sliceAngle / 2) - Math.PI / 2;
+    const totalRotation = extraSpins * 2 * Math.PI + targetAngle;
+
+    const duration   = 4000;
+    const startTime  = performance.now();
+    const startAngle = this.rotation();
+
+    const ease = (t: number) => 1 - Math.pow(1 - t, 4); // ease-out quart
+
+    const animate = (now: number) => {
+      const elapsed  = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const current  = startAngle + totalRotation * ease(progress);
+
+      this.rotation.set(current);
+      this.drawWheel(current);
+
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        this.spinning.set(false);
+        this.won.set(SLICES[winnerIndex]);
+      }
+    };
+
+    requestAnimationFrame(animate);
   }
 
   onPhoneInput(event: Event): void {
@@ -65,25 +229,17 @@ export class PromoPopupComponent implements OnInit, OnDestroy {
       this.error.set('Please enter a valid 10-digit mobile number.');
       return;
     }
-
     this.loading.set(true);
-    this.error.set('');
-
     try {
-      // Best-effort: POST to backend; silently succeeds even if endpoint not yet implemented
       await fetch('/api/v1/promo/claim', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ phone: ph, offer: 'FLAT50' })
+        body: JSON.stringify({ phone: ph, offer: this.won()?.code })
       });
-    } catch {
-      // Ignore network errors — still show success to user
-    } finally {
+    } catch { /* silent */ } finally {
       this.loading.set(false);
     }
-
     this.claimed.set(true);
-    // Auto-close after 3 seconds
-    setTimeout(() => this.close(), 3000);
+    setTimeout(() => this.close(), 3500);
   }
 }

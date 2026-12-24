@@ -112,7 +112,50 @@ describe('App', () => {
     await TestBed.inject(Router).navigateByUrl('/');
     fixture.detectChanges();
     await fixture.whenStable();
-    expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain('Fresh cakes for');
+
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('h1')?.textContent).toContain('Fresh cakes for');
+    const googleReviews = root.querySelector('[aria-label="Google rating and customer reviews"]')!;
+    expect(googleReviews.querySelector('.google-review-count')?.textContent?.trim()).toBe('174');
+    expect(googleReviews.querySelector('.review-layout')?.classList.contains('flex-col')).toBe(true);
+    expect(googleReviews.querySelectorAll('.customer-review-card')).toHaveLength(1);
+    expect(googleReviews.querySelectorAll('[aria-label^="Show customer review "]')).toHaveLength(9);
+    expect(googleReviews.querySelector('[aria-label="Vertical review carousel controls"]')).not.toBeNull();
+    expect(googleReviews.querySelector('.review-viewport')?.classList.contains('h-[28rem]')).toBe(true);
+    expect(googleReviews.querySelector('.customer-review-card')?.classList.contains('review-slide-in-up')).toBe(true);
+    expect(googleReviews.querySelector('.customer-review-card button')).toBeNull();
+    expect(googleReviews.querySelector('.customer-review-card')?.textContent).toContain('Krishna Kushwah');
+    expect(googleReviews.textContent).not.toContain('Fictional demo content');
+    expect(googleReviews.textContent).not.toContain('Read the original Google reviews');
+    expect([...googleReviews.querySelectorAll('a')].some(link => link.textContent?.trim() === 'Read Google reviews')).toBe(true);
+    expect(apiMock.get).not.toHaveBeenCalledWith('/reviews');
+    googleReviews.querySelector<HTMLButtonElement>('[aria-label="Next customer review"]')?.click();
+    fixture.detectChanges();
+    expect(googleReviews.querySelector('.customer-review-card')?.textContent).toContain('Suraj Tiwari');
+    expect(googleReviews.querySelector('.customer-review-card')?.classList.contains('review-slide-in-up')).toBe(true);
+    googleReviews.querySelector<HTMLButtonElement>('[aria-label="Previous customer review"]')?.click();
+    fixture.detectChanges();
+    expect(googleReviews.querySelector('.customer-review-card')?.classList.contains('review-slide-in-down')).toBe(true);
+    googleReviews.querySelector<HTMLButtonElement>('[aria-label="Show customer review 9"]')?.click();
+    fixture.detectChanges();
+    expect(googleReviews.querySelector('.customer-review-card')?.textContent).toContain('Kratika Parashar');
+    expect(googleReviews.querySelector('.customer-review-card span[aria-hidden="true"]')?.textContent?.trim()).toBe('K');
+    googleReviews.querySelector<HTMLButtonElement>('[aria-label="Next customer review"]')?.click();
+    fixture.detectChanges();
+    expect(googleReviews.querySelector('.customer-review-card')?.textContent).toContain('Krishna Kushwah');
+    googleReviews.querySelector<HTMLButtonElement>('[aria-label="Show customer review 4"]')?.click();
+    fixture.detectChanges();
+    const showMore = googleReviews.querySelector<HTMLButtonElement>('.customer-review-card button');
+    expect(showMore?.textContent?.trim()).toBe('See more');
+    expect(showMore?.getAttribute('aria-expanded')).toBe('false');
+    showMore?.click();
+    fixture.detectChanges();
+    const showLess = googleReviews.querySelector<HTMLButtonElement>('.customer-review-card button');
+    expect(showLess?.textContent?.trim()).toBe('See less');
+    expect(showLess?.getAttribute('aria-expanded')).toBe('true');
+    const newsletter = root.querySelector('app-newsletter')!;
+    const location = root.querySelector('app-store-location')!;
+    expect(newsletter.compareDocumentPosition(location) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it('should render the app without a startup loader', () => {
@@ -124,27 +167,25 @@ describe('App', () => {
     expect(root.querySelector('.min-h-screen')).not.toBeNull();
   });
 
-  it('should replace the promo banner with a five-slide Diwali carousel below the marquee', async () => {
+  it('should show the free-delivery offer below the marquee', async () => {
     const fixture = TestBed.createComponent(App);
     await TestBed.inject(Router).navigateByUrl('/');
     fixture.detectChanges();
     await fixture.whenStable();
 
     const root = fixture.nativeElement as HTMLElement;
-    expect(root.querySelectorAll('.promo-indicator')).toHaveLength(5);
-    expect(root.querySelector('.promo-title')?.textContent).toContain('Diwali ki mithaas');
-    const carousel = root.querySelector('.promo-carousel')!;
+    expect(root.querySelector('.promo-title')?.textContent).toContain('Free delivery on orders ₹999+');
+    expect(root.querySelector('.promo-description')?.textContent).toContain('₹999 or more');
+    expect(root.textContent).not.toContain('Diwali');
+    const banner = root.querySelector('.promo-banner')!;
     const hero = root.querySelector('app-hero')!;
     const marquee = root.querySelector('app-marquee')!;
     const shop = root.querySelector('app-shop')!;
-    expect(hero.compareDocumentPosition(carousel) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(marquee.compareDocumentPosition(carousel) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(carousel.compareDocumentPosition(shop) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(hero.compareDocumentPosition(banner) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(marquee.compareDocumentPosition(banner) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(banner.compareDocumentPosition(shop) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 
-    root.querySelector<HTMLButtonElement>('[aria-label="Next offer"]')?.click();
-    fixture.detectChanges();
-    expect(root.querySelector('.promo-title')?.textContent).toContain('chocolate');
-    expect(root.querySelectorAll('.bakery-texture svg')).toHaveLength(5);
+    expect(root.querySelector('.bakery-texture')).toBeNull();
   });
 
   it('should render a cake detail route without a hash URL', async () => {

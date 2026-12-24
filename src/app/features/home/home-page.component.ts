@@ -8,6 +8,7 @@ import { CustomOrderBannerComponent } from '../custom-order/custom-order-banner.
 import { OccasionsComponent } from '../occasions/occasions.component';
 import { ReviewsComponent } from '../reviews/reviews.component';
 import { NewsletterComponent } from '../newsletter/newsletter.component';
+import { StoreLocationComponent } from '../store-location/store-location.component';
 
 @Component({
   selector: 'app-home-page',
@@ -21,7 +22,8 @@ import { NewsletterComponent } from '../newsletter/newsletter.component';
     CustomOrderBannerComponent,
     OccasionsComponent,
     ReviewsComponent,
-    NewsletterComponent
+    NewsletterComponent,
+    StoreLocationComponent
   ],
   template: `
     <main>
@@ -34,6 +36,7 @@ import { NewsletterComponent } from '../newsletter/newsletter.component';
       <app-occasions />
       <app-reviews />
       <app-newsletter />
+      <app-store-location />
     </main>
   `
 })

@@ -1,14 +1,14 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { LucideArrowLeft, LucideCakeSlice, LucideGift, LucideHeart, LucideTruck } from '@lucide/angular';
+import { LucideArrowLeft, LucideGift, LucideHeart, LucideTruck } from '@lucide/angular';
 import { AdminAuthService } from '../../core/services/admin-auth.service';
 import { StoreService } from '../../core/services/store.service';
 
 @Component({
   selector: 'app-login-page',
   standalone: true,
-  imports: [FormsModule, RouterLink, LucideArrowLeft, LucideCakeSlice, LucideGift, LucideHeart, LucideTruck],
+  imports: [FormsModule, RouterLink, LucideArrowLeft, LucideGift, LucideHeart, LucideTruck],
   templateUrl: './login-page.component.html'
 })
 export class LoginPageComponent {

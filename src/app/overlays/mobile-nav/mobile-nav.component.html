@@ -11,7 +11,13 @@
 
       <!-- Header row -->
       <div class="flex items-center justify-between border-b border-cocoa/10 pb-5">
-        <span class="font-display text-2xl font-bold">Crumb &amp; Bloom</span>
+        <a routerLink="/" (click)="close()" class="flex items-center gap-3">
+          <img
+            src="/images/royal-cake-bakery-logo.png"
+            alt=""
+            class="h-10 w-10 shrink-0 rounded-full bg-white object-contain" />
+          <span class="font-display text-2xl font-bold">Royal Cake Bakery</span>
+        </a>
         <button
           (click)="close()"
           class="rounded-full p-2 hover:bg-sand"

@@ -1,7 +1,7 @@
-import { Component, OnDestroy, OnInit, afterNextRender, computed, inject, signal } from '@angular/core';
+import { Component, OnDestroy, afterNextRender, signal } from '@angular/core';
 import { LucideStar } from '@lucide/angular';
-import { Review } from '../../core/data/review.models';
-import { ReviewDataService } from '../../core/services/review-data.service';
+import { GOOGLE_REVIEWS } from '../../core/data/google-reviews.data';
+import { GOOGLE_BUSINESS_PROFILE } from '../../core/data/google-business-profile.data';
 
 @Component({
   selector: 'app-reviews',
@@ -9,57 +9,45 @@ import { ReviewDataService } from '../../core/services/review-data.service';
   imports: [LucideStar],
   templateUrl: './reviews.component.html'
 })
-export class ReviewsComponent implements OnInit, OnDestroy {
-  private readonly reviewData = inject(ReviewDataService);
+export class ReviewsComponent implements OnDestroy {
   readonly stars = [1, 2, 3, 4, 5];
+  readonly googleProfile = GOOGLE_BUSINESS_PROFILE;
+  readonly reviews = GOOGLE_REVIEWS;
   readonly activeReview = signal(0);
-  readonly reviews = signal<Review[]>([]);
-  readonly loading = signal(true);
-  readonly error = signal('');
-  readonly averageRating = computed(() => {
-    const reviews = this.reviews();
-    return reviews.length
-      ? (reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length).toFixed(1)
-      : '0.0';
-  });
-  readonly averageStars = computed(() => Math.round(Number(this.averageRating())));
-
+  readonly slideDirection = signal<1 | -1>(1);
+  readonly reviewTextExpanded = signal(false);
   private timer?: number;
 
   constructor() {
     afterNextRender(() => this.resume());
   }
 
-  ngOnInit(): void {
-    void this.load();
-  }
-
-  async load(): Promise<void> {
-    this.loading.set(true);
-    this.error.set('');
-    try {
-      this.reviews.set(await this.reviewData.getPublicReviews());
-      this.activeReview.set(0);
-      this.resume();
-    } catch (error) {
-      this.error.set(error instanceof Error ? error.message : 'Customer reviews could not be loaded.');
-    } finally {
-      this.loading.set(false);
-    }
-  }
-
   next(): void {
-    const count = this.reviews().length;
-    if (count > 1) this.activeReview.update(index => (index + 1) % count);
+    this.slideDirection.set(1);
+    this.reviewTextExpanded.set(false);
+    this.activeReview.update(index => (index + 1) % this.reviews.length);
   }
 
   previous(): void {
-    const count = this.reviews().length;
-    if (count > 1) this.activeReview.update(index => (index - 1 + count) % count);
+    this.slideDirection.set(-1);
+    this.reviewTextExpanded.set(false);
+    this.activeReview.update(index => (index - 1 + this.reviews.length) % this.reviews.length);
   }
 
   goTo(index: number): void {
-    this.activeReview.set(index);
+    if (index >= 0 && index < this.reviews.length && index !== this.activeReview()) {
+      this.slideDirection.set(index >= this.activeReview() ? 1 : -1);
+      this.reviewTextExpanded.set(false);
+      this.activeReview.set(index);
+    }
+  }
+
+  shouldShowMore(quote: string): boolean {
+    return quote.length > 200;
+  }
+
+  toggleReviewText(): void {
+    this.reviewTextExpanded.update(expanded => !expanded);
   }
 
   pause(): void {
@@ -71,7 +59,11 @@ export class ReviewsComponent implements OnInit, OnDestroy {
 
   resume(): void {
     this.pause();
-    if (this.reviews().length > 1) this.timer = window.setInterval(() => this.next(), 5500);
+    const prefersReducedMotion = typeof window.matchMedia === 'function'
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReducedMotion && this.reviews.length > 1) {
+      this.timer = window.setInterval(() => this.next(), 5500);
+    }
   }
 
   onFocusOut(event: FocusEvent): void {

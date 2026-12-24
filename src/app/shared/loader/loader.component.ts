@@ -12,12 +12,12 @@ import { Component } from '@angular/core';
 
         <!-- Cake mascot bouncing smoothly -->
         <img
-          src="images/apcake.png"
-          alt="Loading Crumb &amp; Bloom"
+          src="/images/royal-cake-bakery-logo.png"
+          alt="Royal Cake Bakery logo"
           class="lb-cake" />
 
         <!-- Brand -->
-        <p class="lb-brand">Crumb &amp; Bloom</p>
+        <p class="lb-brand">Royal Cake Bakery</p>
 
         <!-- Animated sub-text -->
         <p class="lb-sub">Warming up the oven<span class="lb-dots"></span></p>

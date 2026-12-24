@@ -4,7 +4,6 @@ import { StoreService } from '../../core/services/store.service';
 import { AdminAuthService } from '../../core/services/admin-auth.service';
 import {
   LucideMenu,
-  LucideCakeSlice,
   LucideMapPin,
   LucideUserRound,
   LucideHeart,
@@ -16,7 +15,6 @@ import {
   standalone: true,
   imports: [
     LucideMenu,
-    LucideCakeSlice,
     LucideMapPin,
     LucideUserRound,
     LucideHeart,

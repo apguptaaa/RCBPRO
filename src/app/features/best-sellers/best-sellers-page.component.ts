@@ -44,7 +44,7 @@ import { StoreService } from '../../core/services/store.service';
       <section class="best-sellers-hero relative isolate overflow-hidden px-4 py-8 text-center sm:px-6 sm:py-12">
         <div class="mx-auto max-w-3xl">
           <span class="inline-flex rounded-full border border-caramel/20 bg-white/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[.24em] text-caramel shadow-sm backdrop-blur sm:text-xs">
-            The Crumb &amp; Bloom favourites
+            The Royal Cake Bakery favourites
           </span>
           <h1 class="mt-3 font-display text-4xl font-bold leading-tight tracking-tight text-espresso sm:text-6xl">
             Our best sellers,<br class="hidden sm:block" />
