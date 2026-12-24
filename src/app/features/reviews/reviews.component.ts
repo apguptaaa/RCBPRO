@@ -1,6 +1,6 @@
 import { Component, OnDestroy, afterNextRender, signal } from '@angular/core';
 import { LucideStar } from '@lucide/angular';
-import { GOOGLE_REVIEWS } from '../../core/data/google-reviews.data';
+import { GOOGLE_REVIEWS, type GoogleReview } from '../../core/data/google-reviews.data';
 import { GOOGLE_BUSINESS_PROFILE } from '../../core/data/google-business-profile.data';
 
 @Component({
@@ -20,6 +20,16 @@ export class ReviewsComponent implements OnDestroy {
 
   constructor() {
     afterNextRender(() => this.resume());
+  }
+
+  visibleReviews(): readonly GoogleReview[] {
+    const active = this.activeReview();
+    const total = this.reviews.length;
+    return [
+      this.reviews[(active - 1 + total) % total],
+      this.reviews[active],
+      this.reviews[(active + 1) % total]
+    ];
   }
 
   next(): void {
@@ -43,7 +53,7 @@ export class ReviewsComponent implements OnDestroy {
   }
 
   shouldShowMore(quote: string): boolean {
-    return quote.length > 200;
+    return quote.length > 140;
   }
 
   toggleReviewText(): void {

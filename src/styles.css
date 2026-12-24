@@ -60,6 +60,25 @@ body {
   z-index: 2;
 }
 
+.christmas-snow {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: .7;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, rgba(255, 255, 255, .9) 98%, transparent),
+    radial-gradient(3px 3px at 100px 80px, rgba(255, 255, 255, .75) 98%, transparent),
+    radial-gradient(1.5px 1.5px at 180px 150px, rgba(255, 255, 255, .8) 98%, transparent);
+  background-size: 220px 240px, 320px 360px, 170px 190px;
+  animation: christmas-snowfall 12s linear infinite;
+}
+
+.christmas-logo-hat {
+  z-index: 1;
+}
+
 .promo-banner-wrap {
   position: relative;
   z-index: 2;
@@ -555,22 +574,26 @@ img {
   50% { transform: translateY(-62%) rotate(7deg); }
 }
 
-@keyframes review-slide-in-up {
-  from { opacity: .7; transform: translateY(100%); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes review-slide-from-right {
+  from { opacity: .7; transform: translateX(2rem); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
-@keyframes review-slide-in-down {
-  from { opacity: .7; transform: translateY(-100%); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes review-slide-from-left {
+  from { opacity: .7; transform: translateX(-2rem); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
-.review-slide-in-up {
-  animation: review-slide-in-up .45s ease both;
+@keyframes christmas-snowfall {
+  to { background-position: 0 240px, 100px 360px, -60px 190px; }
 }
 
-.review-slide-in-down {
-  animation: review-slide-in-down .45s ease both;
+.review-slide-from-right {
+  animation: review-slide-from-right .45s ease both;
+}
+
+.review-slide-from-left {
+  animation: review-slide-from-left .45s ease both;
 }
 
 /* ─── Reduced motion ─────────────────────────────────────────────────────── */
@@ -592,6 +615,11 @@ img {
     transform: none;
     transition: none;
   }
+
+  .christmas-snow {
+    animation: none;
+  }
+
 }
 
 @media (max-width: 640px) {

@@ -27,9 +27,9 @@ import { Component } from '@angular/core';
           <h2 class="mt-3 font-display text-2xl font-bold text-espresso">Send us a message</h2>
           <p class="mt-3 text-sm leading-6 text-cocoa/65">Share your occasion, preferred date and any design ideas. We will get back to you by email.</p>
           <a
-            href="mailto:hello@crumbandbloom.in"
+            href="mailto:guptaap783@gmail.com"
             class="mt-6 inline-flex min-h-12 items-center rounded-full border border-cocoa/15 px-6 py-3 text-sm font-bold text-cocoa transition hover:border-caramel hover:text-caramel">
-            Email hello@crumbandbloom.in
+            Email guptaap783@gmail.com
           </a>
         </article>
       </section>
