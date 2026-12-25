@@ -22,19 +22,38 @@
         <!-- Headline -->
         <h1 class="font-display font-bold leading-[1.02] tracking-tight text-espresso
           text-[2.4rem] min-[380px]:text-5xl sm:text-6xl lg:text-[72px]">
-          Fresh cakes for
-          <span class="italic text-caramel"> Gwalior celebrations.</span>
+          Every celebration
+          <span class="italic text-caramel"> deserves a cake.</span>
         </h1>
 
         <!-- Sub-headline -->
         <p class="mt-5 max-w-xl text-sm leading-7 text-cocoa/70 sm:text-base lg:text-lg">
-          100% eggless cakes, freshly made to order and delivered only across Gwalior.
+          Freshly made to order. 100% eggless. Made with love and delivered across Gwalior.
         </p>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href="#shop"
+            class="inline-flex min-h-12 items-center justify-center rounded-xl bg-cocoa px-5 py-3 text-sm font-bold text-cream transition hover:bg-espresso">
+            Shop Now
+          </a>
+          <a
+            routerLink="/customize"
+            class="inline-flex min-h-12 items-center justify-center rounded-xl border border-cocoa/20 bg-white/70 px-5 py-3 text-sm font-bold text-cocoa transition hover:border-caramel hover:text-caramel">
+            Customize Your Cake
+          </a>
+          <button
+            type="button"
+            (click)="store.whatsappOpen.set(true)"
+            class="inline-flex min-h-12 items-center justify-center rounded-xl border border-cocoa/20 bg-white/70 px-5 py-3 text-sm font-bold text-cocoa transition hover:border-caramel hover:text-caramel">
+            Order on WhatsApp
+          </button>
+        </div>
 
         <!-- Search form -->
         <form
           (ngSubmit)="onSubmit($event)"
-          class="mt-7 flex max-w-2xl flex-col rounded-2xl bg-white p-2 shadow-soft sm:flex-row sm:items-center lg:mt-9">
+          class="mt-5 flex max-w-2xl flex-col rounded-2xl bg-white p-2 shadow-soft sm:flex-row sm:items-center lg:mt-7">
           <div class="flex items-center gap-3 border-b border-cocoa/10 px-3 py-3 sm:w-44 sm:border-b-0 sm:border-r sm:py-1">
             <svg lucideMapPin [size]="18" [class]="'shrink-0 text-caramel'"></svg>
             <span class="text-sm font-semibold">Gwalior only</span>
@@ -112,13 +131,6 @@
               </a>
             </div>
           </div>
-        </div>
-
-        <!-- Discount badge (top-right) — always visible -->
-        <div class="absolute -right-1 top-10 rounded-2xl bg-cocoa px-4 py-3 text-cream shadow-soft sm:px-5 sm:py-4">
-          <span class="block text-[10px] uppercase tracking-[.18em] text-cream/65 sm:text-xs">Today only</span>
-          <strong class="font-display text-xl sm:text-2xl">15% off</strong>
-          <span class="block text-[10px] text-cream/70 sm:text-xs">on first orders</span>
         </div>
 
       </div>

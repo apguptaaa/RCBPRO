@@ -7,6 +7,7 @@ import { StoreService } from '../../core/services/store.service';
 const SESSION_KEY = 'rcb_promo_v2';
 const CLAIM_SESSION_KEY = 'rcb_promo_reward_v1';
 const DELAY_MS    = 10_000; // show after 10 seconds
+const PHONE_SAVE_ERROR = 'We could not save your phone number. Please try again.';
 
 export interface WheelSlice {
   label: string;
@@ -293,9 +294,8 @@ export class PromoPopupComponent implements OnInit, OnDestroy {
       }
       this.phoneSaved.set(true);
     } catch (error) {
-      this.claimError.set(error instanceof Error
-        ? error.message
-        : 'The bakery could not save your phone number. Please try again.');
+      console.error('Could not save promo phone number:', error);
+      this.claimError.set(PHONE_SAVE_ERROR);
     } finally {
       this.loading.set(false);
     }

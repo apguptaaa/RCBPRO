@@ -1,5 +1,6 @@
 import { Component, OnDestroy, afterNextRender, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { GOOGLE_BUSINESS_PROFILE } from '../../core/data/google-business-profile.data';
 import { StoreService } from '../../core/services/store.service';
 import {
@@ -15,6 +16,7 @@ import {
   standalone: true,
   imports: [
     FormsModule,
+    RouterLink,
     LucideMapPin,
     LucideSearch,
     LucideCheck,

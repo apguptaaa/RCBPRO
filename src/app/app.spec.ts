@@ -114,7 +114,11 @@ describe('App', () => {
     await fixture.whenStable();
 
     const root = fixture.nativeElement as HTMLElement;
-    expect(root.querySelector('h1')?.textContent).toContain('Fresh cakes for');
+    expect(root.querySelector('h1')?.textContent?.replace(/\s+/g, ' ')).toContain('Every celebration deserves a cake.');
+    expect(root.querySelector('a[href="#shop"]')?.textContent).toContain('Shop Now');
+    expect([...root.querySelectorAll('a[href="/customize"]')].some(link => link.textContent?.includes('Customize Your Cake'))).toBe(true);
+    expect([...root.querySelectorAll('button')].some(button => button.textContent?.includes('Order on WhatsApp'))).toBe(true);
+    expect(root.textContent).not.toContain('15% off');
     const googleReviews = root.querySelector('[aria-label="Google rating and customer reviews"]')!;
     expect(googleReviews.querySelector('.google-review-count')?.textContent?.trim()).toBe('174');
     expect(googleReviews.querySelector('.review-layout')?.classList.contains('flex-col')).toBe(true);
