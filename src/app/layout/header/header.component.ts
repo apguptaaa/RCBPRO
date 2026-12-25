@@ -1,9 +1,8 @@
-import { Component, HostListener, inject, signal } from '@angular/core';
+import { Component, HostListener, inject, input, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { StoreService } from '../../core/services/store.service';
 import { AdminAuthService } from '../../core/services/admin-auth.service';
 import {
-  LucideMenu,
   LucideMapPin,
   LucideUserRound,
   LucideHeart,
@@ -14,7 +13,6 @@ import {
   selector: 'app-header',
   standalone: true,
   imports: [
-    LucideMenu,
     LucideMapPin,
     LucideUserRound,
     LucideHeart,
@@ -27,6 +25,7 @@ import {
 export class HeaderComponent {
   readonly store = inject(StoreService);
   readonly adminAuth = inject(AdminAuthService);
+  readonly christmasSeason = input(false);
   readonly accountMenuOpen = signal(false);
   private readonly router = inject(Router);
 

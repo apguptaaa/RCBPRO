@@ -1,7 +1,11 @@
 import { Component, OnDestroy, OnInit, inject, signal, computed } from '@angular/core';
 import { LucideX } from '@lucide/angular';
+import type { PromoReward } from '../../core/models/promo.model';
+import { ApiClientService } from '../../core/services/api-client.service';
+import { StoreService } from '../../core/services/store.service';
 
 const SESSION_KEY = 'rcb_promo_v2';
+const CLAIM_SESSION_KEY = 'rcb_promo_reward_v1';
 const DELAY_MS    = 10_000; // show after 10 seconds
 
 export interface WheelSlice {
@@ -19,6 +23,19 @@ const SLICES: WheelSlice[] = [
   { label: 'Free Chocolate',  code: 'CHOCO',     color: '#a86f45', emoji: '🍫' },
   { label: '10% OFF',         code: 'SWEET10',   color: '#697360', emoji: '🎉' },
 ];
+
+function isSavedPhone(value: unknown): value is { phone: string } {
+  return typeof value === 'object' && value !== null &&
+    'phone' in value && typeof value.phone === 'string' &&
+    /^\d{10}$/.test(value.phone);
+}
+
+function isPromoReward(value: unknown): value is PromoReward {
+  return typeof value === 'object' && value !== null &&
+    'phone' in value && typeof value.phone === 'string' &&
+    /^\d{10}$/.test(value.phone) &&
+    'offer' in value && typeof value.offer === 'string';
+}
 
 @Component({
   selector: 'app-promo-popup',
@@ -99,17 +116,21 @@ export class PromoPopupComponent implements OnInit, OnDestroy {
   readonly spinning  = signal(false);
   readonly won       = signal<WheelSlice | null>(null);
   readonly phone     = signal('');
-  readonly claimed   = signal(false);
   readonly loading   = signal(false);
+  readonly phoneSaved = signal(false);
   readonly error     = signal('');
+  readonly claimError = signal('');
   readonly rotation  = signal(0);
 
   readonly slices = SLICES;
   readonly phoneValid = computed(() => this.phone().trim().length === 10);
+  readonly store = inject(StoreService);
+  private readonly api = inject(ApiClientService);
   private timer?: ReturnType<typeof setTimeout>;
   private canvas?: HTMLCanvasElement;
 
   ngOnInit(): void {
+    if (this.restoreClaim()) return;
     if (sessionStorage.getItem(SESSION_KEY)) return;
     this.timer = setTimeout(() => {
       this.visible.set(true);
@@ -125,6 +146,32 @@ export class PromoPopupComponent implements OnInit, OnDestroy {
 
   close(): void {
     this.visible.set(false);
+  }
+
+  private restoreClaim(): boolean {
+    const stored = sessionStorage.getItem(CLAIM_SESSION_KEY);
+    if (!stored) return false;
+
+    try {
+      const claim: unknown = JSON.parse(stored);
+      if (!isPromoReward(claim)) {
+        throw new Error('Invalid saved promotion.');
+      }
+      const slice = SLICES.find(item => item.code === claim.offer);
+      if (!slice) {
+        sessionStorage.removeItem(CLAIM_SESSION_KEY);
+        return false;
+      }
+
+      this.won.set(slice);
+      this.phone.set(claim.phone);
+      sessionStorage.setItem(CLAIM_SESSION_KEY, JSON.stringify({ phone: claim.phone, offer: slice.code }));
+      this.visible.set(true);
+      return true;
+    } catch {
+      sessionStorage.removeItem(CLAIM_SESSION_KEY);
+      return false;
+    }
   }
 
   drawWheel(currentRotation: number): void {
@@ -211,6 +258,7 @@ export class PromoPopupComponent implements OnInit, OnDestroy {
       } else {
         this.spinning.set(false);
         this.won.set(SLICES[winnerIndex]);
+        void this.claim();
       }
     };
 
@@ -224,22 +272,37 @@ export class PromoPopupComponent implements OnInit, OnDestroy {
   }
 
   async claim(): Promise<void> {
+    if (this.loading()) return;
     const ph = this.phone().trim();
     if (!ph || ph.length < 10) {
       this.error.set('Please enter a valid 10-digit mobile number.');
       return;
     }
+    const offer = this.won()?.code;
+    if (!offer) return;
+    const localReward: PromoReward = { phone: ph, offer };
+
     this.loading.set(true);
+    this.phoneSaved.set(false);
+    this.claimError.set('');
     try {
-      await fetch('/api/v1/promo/claim', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ phone: ph, offer: this.won()?.code })
-      });
-    } catch { /* silent */ } finally {
+      sessionStorage.setItem(CLAIM_SESSION_KEY, JSON.stringify(localReward));
+      const response = await this.api.post<{ phone: string }>('/promo/claim', { phone: ph });
+      if (!isSavedPhone(response) || response.phone !== ph) {
+        throw new Error('The bakery could not save your phone number. Please try again.');
+      }
+      this.phoneSaved.set(true);
+    } catch (error) {
+      this.claimError.set(error instanceof Error
+        ? error.message
+        : 'The bakery could not save your phone number. Please try again.');
+    } finally {
       this.loading.set(false);
     }
-    this.claimed.set(true);
-    setTimeout(() => this.close(), 3500);
+  }
+
+  orderWithPromo(): void {
+    this.close();
+    this.store.whatsappOpen.set(true);
   }
 }

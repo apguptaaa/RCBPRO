@@ -216,7 +216,7 @@ export class AdminDashboardComponent implements OnInit {
       cake_message: 'Cake message',
       pincode: 'Delivery pincode',
       needed_on: 'Needed on',
-      query: 'Enquiry'
+      query: 'Enquiry',
     };
 
     return Object.entries(details)

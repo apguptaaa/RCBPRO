@@ -124,7 +124,7 @@
 
 @if (showMobileMenu() && !loading() && !loadError()) {
   <nav
-    class="fixed inset-x-0 bottom-0 z-30 border-t border-cocoa/10 bg-cream/95 py-2 pl-3 pr-20 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(58,36,27,.12)] backdrop-blur sm:hidden"
+    class="fixed inset-x-0 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-30 border-t border-cocoa/10 bg-cream/95 py-2 pl-3 pr-20 shadow-[0_-8px_24px_rgba(58,36,27,.12)] backdrop-blur sm:hidden"
     aria-label="Menu categories">
     <div class="hide-scrollbar flex gap-2 overflow-x-auto">
       <button

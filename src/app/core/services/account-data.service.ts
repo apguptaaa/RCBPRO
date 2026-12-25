@@ -45,7 +45,10 @@ export class AccountDataService {
     return this.api.put('/account/favorites', { product_ids: productIds });
   }
 
-  createOrderInquiry(body: unknown): Promise<{ id: string; status: string }> {
+  createOrderInquiry(body: unknown): Promise<{
+    id: string;
+    status: string;
+  }> {
     return this.api.post('/order-inquiries', body);
   }
 

@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
 import { provideRouter, Router } from '@angular/router';
-import { App } from './app';
+import { App, isChristmasSeason } from './app';
 import { routes } from './app.routes';
 import { StoreService } from './core/services/store.service';
 import { AdminAuthService } from './core/services/admin-auth.service';
@@ -173,9 +173,18 @@ describe('App', () => {
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelector('app-loader')).toBeNull();
     expect(root.querySelector('.min-h-screen')).not.toBeNull();
-    expect(root.querySelector('.christmas-snow')).not.toBeNull();
-    expect(root.querySelector<HTMLImageElement>('.christmas-sleigh-art')?.getAttribute('src')).toBe('/images/santa1.gif');
-    expect(root.querySelector('.christmas-logo-hat')).not.toBeNull();
+    expect(root.querySelector('.christmas-snow') !== null).toBe(isChristmasSeason(new Date()));
+    expect(root.querySelector('.christmas-sleigh-art') !== null).toBe(isChristmasSeason(new Date()));
+    expect(root.querySelector('.christmas-logo-hat') !== null).toBe(isChristmasSeason(new Date()));
+  });
+
+  it('shows Christmas effects from December 1 through January 10 inclusive', () => {
+    expect(isChristmasSeason(new Date(2026, 10, 30))).toBe(false);
+    expect(isChristmasSeason(new Date(2026, 11, 1))).toBe(true);
+    expect(isChristmasSeason(new Date(2026, 11, 31))).toBe(true);
+    expect(isChristmasSeason(new Date(2027, 0, 1))).toBe(true);
+    expect(isChristmasSeason(new Date(2027, 0, 10))).toBe(true);
+    expect(isChristmasSeason(new Date(2027, 0, 11))).toBe(false);
   });
 
   it('should show the free-delivery offer below the marquee', async () => {

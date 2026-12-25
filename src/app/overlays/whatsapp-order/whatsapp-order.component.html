@@ -1,6 +1,6 @@
 ﻿<button
   (click)="store.whatsappOpen.set(true)"
-  class="fixed bottom-4 right-4 z-40 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-xl transition hover:-translate-y-1 hover:bg-[#1fb95a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25D366] sm:bottom-7 sm:right-7 sm:h-16 sm:w-16"
+  class="fixed bottom-[calc(9.25rem+env(safe-area-inset-bottom))] right-4 z-40 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-xl transition hover:-translate-y-1 hover:bg-[#1fb95a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25D366] md:bottom-7 md:right-7 md:h-16 md:w-16"
   aria-label="Ask us on WhatsApp"
   title="Ask us on WhatsApp">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-8 w-8 sm:h-9 sm:w-9" aria-hidden="true">
@@ -53,8 +53,12 @@
               name="productId"
               class="w-full rounded-xl border border-cocoa/15 bg-white/70 px-3 py-3 text-sm outline-none focus:border-caramel">
               <option value="">Help me choose</option>
-              @for (product of products(); track product.id) {
-                <option [value]="product.id">{{ product.name }}</option>
+              @for (group of productGroups(); track group.category) {
+                <optgroup [label]="group.category">
+                  @for (product of group.products; track product.id) {
+                    <option [value]="product.id">{{ product.name }}</option>
+                  }
+                </optgroup>
               }
             </select>
           </label>
@@ -92,6 +96,14 @@
               <p class="truncate text-sm font-bold text-espresso">{{ cake.name }}</p>
               <p class="text-xs text-cocoa/55">{{ cake.price | currency:'INR':'symbol':'1.0-0' }} · final price confirmed on WhatsApp</p>
             </div>
+          </div>
+        }
+
+        @if (promoClaim(); as reward) {
+          <div class="rounded-xl border border-caramel/30 bg-sand/40 p-3">
+            <p class="text-[10px] font-bold uppercase tracking-[.16em] text-caramel">Your Spin &amp; Win reward</p>
+            <p class="mt-1 font-display text-lg font-extrabold tracking-wider text-espresso">{{ reward.offer }}</p>
+            <p class="mt-1 text-xs leading-5 text-cocoa/60">Your Spin &amp; Win code will be included in the WhatsApp message.</p>
           </div>
         }
 
@@ -166,11 +178,11 @@
           </textarea>
         </label>
 
-                <button
+        <button
           type="submit"
-          class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-4 text-sm font-bold text-white transition hover:bg-[#1fb95a]">
+          class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-4 text-sm font-bold text-white transition hover:bg-[#1fb95a] disabled:cursor-wait disabled:opacity-60">
           <svg lucideMessageCircle [size]="19"></svg>
-          Continue to WhatsApp
+          {{ promoClaim() ? 'Continue to WhatsApp with reward' : 'Continue to WhatsApp' }}
         </button>
         <p class="text-center text-[11px] leading-5 text-cocoa/50">
           Your message will open in WhatsApp addressed to +91 91311 38005. We’ll confirm price and availability there.

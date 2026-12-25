@@ -1,15 +1,59 @@
+<nav class="mobile-tab-bar" aria-label="Main navigation">
+  <a
+    routerLink="/"
+    routerLinkActive="mobile-tab--active"
+    [routerLinkActiveOptions]="{ exact: true }"
+    ariaCurrentWhenActive="page"
+    class="mobile-tab">
+    <svg viewBox="0 0 24 24" class="mobile-tab-icon" aria-hidden="true">
+      <path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7" />
+    </svg>
+    <span class="mobile-tab-label">Home</span>
+  </a>
+  <a
+    routerLink="/cakes"
+    routerLinkActive="mobile-tab--active"
+    ariaCurrentWhenActive="page"
+    class="mobile-tab">
+    <svg viewBox="0 0 24 24" class="mobile-tab-icon" aria-hidden="true">
+      <path d="M3 15.5h18a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-2a1 1 0 0 1 1-1ZM5 15.5V10a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5.5M9 8V5m6 3V5M8 5a1 1 0 0 0-2 0m12 0a1 1 0 0 0-2 0" />
+    </svg>
+    <span class="mobile-tab-label">Cakes</span>
+  </a>
+  <a
+    routerLink="/best-sellers"
+    routerLinkActive="mobile-tab--active"
+    ariaCurrentWhenActive="page"
+    class="mobile-tab">
+    <svg lucideStar class="mobile-tab-icon" [size]="21"></svg>
+    <span class="mobile-tab-label">Popular</span>
+  </a>
+  <a
+    routerLink="/favorites"
+    routerLinkActive="mobile-tab--active"
+    ariaCurrentWhenActive="page"
+    class="mobile-tab">
+    <svg lucideHeart class="mobile-tab-icon" [size]="21"></svg>
+    <span class="mobile-tab-label">Favourites</span>
+  </a>
+  <button
+    type="button"
+    class="mobile-tab"
+    [attr.aria-expanded]="store.mobileOpen()"
+    aria-label="Open menu"
+    (click)="store.mobileOpen.set(true)">
+    <svg lucideMenu class="mobile-tab-icon" [size]="21"></svg>
+    <span class="mobile-tab-label">Menu</span>
+  </button>
+</nav>
+
 @if (store.mobileOpen()) {
-  <!-- Backdrop -->
   <div
-    class="fixed inset-0 z-50 bg-espresso/25 backdrop-blur-[2px]"
+    class="mobile-menu-backdrop fixed inset-0 z-[60] bg-espresso/25 backdrop-blur-[2px]"
     (mousedown)="close()">
-
-    <!-- Drawer panel — stops propagation so clicks inside don't close -->
     <aside
-      class="h-full w-[86%] max-w-sm bg-cream p-5 shadow-2xl"
+      class="mobile-menu-panel h-full w-[86%] max-w-sm bg-cream p-5 shadow-2xl"
       (mousedown)="$event.stopPropagation()">
-
-      <!-- Header row -->
       <div class="flex items-center justify-between border-b border-cocoa/10 pb-5">
         <a routerLink="/" (click)="close()" class="flex items-center gap-3">
           <img
@@ -26,7 +70,6 @@
         </button>
       </div>
 
-      <!-- Nav links -->
       <nav class="mt-6 space-y-1">
         @for (link of navLinks; track link.label) {
           <a
@@ -45,7 +88,6 @@
         }
       </nav>
 
-      <!-- Help card -->
       <div class="mt-7 rounded-2xl bg-cocoa p-5 text-cream">
         <p class="text-xs uppercase tracking-[.18em] text-cream/55">Need help?</p>
         <p class="mt-2 font-display text-xl font-bold">Talk to a cake expert</p>
