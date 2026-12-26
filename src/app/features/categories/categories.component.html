@@ -1,5 +1,5 @@
-<section id="categories" class="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
-  <div class="rounded-2xl border border-cocoa/10 bg-white/65 px-4 py-4 shadow-soft sm:px-6">
+<section id="categories" class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+  <div>
     <div class="mb-4 flex items-center justify-between gap-4">
       <div>
         <span class="text-[10px] font-bold uppercase tracking-[.2em] text-caramel">Find your favourite</span>
@@ -14,18 +14,18 @@
       }
     </div>
 
-    <div class="grid grid-cols-3 gap-x-1 gap-y-3 sm:grid-cols-4 sm:gap-x-2 lg:grid-cols-7">
+    <div class="grid grid-cols-3 gap-3 sm:gap-5 lg:grid-cols-6">
       @for (cat of visibleCategories(); track cat.id) {
         <button
           (click)="pick(cat.id)"
-          class="group flex min-w-0 flex-col items-center text-center">
-          <div class="h-16 w-16 overflow-hidden rounded-full border-2 border-white bg-sand shadow-card transition duration-300 group-hover:-translate-y-1 group-hover:border-caramel min-[380px]:h-20 min-[380px]:w-20 sm:h-[88px] sm:w-[88px]">
+          class="group flex min-w-0 flex-col items-center rounded-2xl border border-caramel/30 bg-gradient-to-b from-[#fffaf3] to-[#eadbc8] p-2 text-center shadow-card transition duration-300 hover:-translate-y-2 hover:border-caramel hover:from-cocoa hover:to-espresso hover:shadow-[0_20px_36px_rgba(58,36,27,.28)] focus-visible:outline-2 focus-visible:outline-caramel active:scale-95">
+          <div class="aspect-square w-full overflow-hidden rounded-xl border-2 border-white bg-sand">
             <img
               [src]="cat.image"
               [alt]="cat.name"
               class="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
           </div>
-          <span class="mt-2 block w-full text-[10px] font-semibold leading-4 text-cocoa transition group-hover:text-caramel sm:text-xs">
+          <span class="mt-2 block w-full text-[11px] font-bold leading-4 text-espresso transition group-hover:text-cream sm:text-sm">
             {{ cat.name }}
           </span>
         </button>

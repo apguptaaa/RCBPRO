@@ -1,6 +1,7 @@
 import { Component, OnDestroy, afterNextRender, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { CakeSearchService } from '../../core/services/cake-search.service';
 import { GOOGLE_BUSINESS_PROFILE } from '../../core/data/google-business-profile.data';
 import { StoreService } from '../../core/services/store.service';
 import {
@@ -27,6 +28,7 @@ import {
 })
 export class HeroComponent implements OnDestroy {
   readonly store = inject(StoreService);
+  private readonly cakeSearch = inject(CakeSearchService);
   readonly googleProfile = GOOGLE_BUSINESS_PROFILE;
   readonly animatedGoogleReviewCount = signal(0);
   private animationFrame?: number;
@@ -75,8 +77,8 @@ export class HeroComponent implements OnDestroy {
     this.store.search.set(value);
   }
 
-  onSubmit(event: Event): void {
+  async onSubmit(event: Event): Promise<void> {
     event.preventDefault();
-    document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' });
+    await this.cakeSearch.open(this.searchModel);
   }
 }

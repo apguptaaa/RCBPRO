@@ -2,7 +2,7 @@ import { CurrencyPipe } from '@angular/common';
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { MenuItem } from '../../core/models/menu.model';
-import { MenuService } from '../../core/services/menu.service';
+import { MenuService, matchesQuery } from '../../core/services/menu.service';
 
 @Component({
   selector: 'app-shop',
@@ -17,11 +17,14 @@ export class ShopComponent {
   readonly activeCategory = this.menu.activeCategory;
   readonly preview = input(false);
   readonly showMobileMenu = input(false);
+  readonly query = input('');
   readonly loading = signal(true);
   readonly loadError = signal('');
   readonly filteredItems = computed(() => {
     this.menu.data();
-    return this.menu.getItemsByCategory(this.activeCategory());
+    const items = this.menu.getItemsByCategory(this.activeCategory());
+    const query = this.query();
+    return query ? items.filter(item => matchesQuery(item, query)) : items;
   });
   readonly displayedItems = computed(() => this.preview()
     ? this.filteredItems().slice(0, 6)

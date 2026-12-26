@@ -9,6 +9,17 @@ const EMPTY_MENU: MenuData = {
   modifierGroups: [],
 };
 
+/** True when every word of the query appears in the item's name or category. */
+export function matchesQuery(item: MenuItem, query: string): boolean {
+  const text = `${item.name} ${item.category} ${item.subcategory ?? ''}`.toLowerCase();
+  return query
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+    // "cakes" should also find "cake"
+    .every(word => text.includes(word.length > 3 ? word.replace(/s$/, '') : word));
+}
+
 @Injectable({ providedIn: 'root' })
 export class MenuService {
   private readonly http = inject(HttpClient);

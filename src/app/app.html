@@ -1,7 +1,10 @@
 <div class="app-shell">
   <div class="app-shell-content min-h-screen">
     <app-announcement-bar />
-    <app-header [christmasSeason]="christmasSeason()" />
+    <app-header [christmasSeason]="santaSeason()" />
+    @if (newYearSeason()) {
+      <app-new-year />
+    }
     <router-outlet />
     <app-footer />
     <app-mobile-nav />
@@ -17,6 +20,8 @@
   </div>
   @if (christmasSeason()) {
     <div class="christmas-snow" aria-hidden="true"></div>
+  }
+  @if (santaSeason()) {
     <div class="christmas-sleigh" aria-hidden="true">
       <img class="christmas-sleigh-art" src="/images/santa1.gif" alt="" />
     </div>

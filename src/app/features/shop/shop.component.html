@@ -3,7 +3,7 @@
     <div>
       <span class="text-[10px] font-bold uppercase tracking-[.22em] text-caramel sm:text-xs">Fresh from the kitchen</span>
       <h2 class="mt-1 font-display text-3xl font-bold text-espresso sm:text-5xl">
-        {{ preview() ? 'A taste of our menu' : 'Our menu' }}
+        {{ query() ? 'Results for “' + query() + '”' : preview() ? 'A taste of our menu' : 'Our menu' }}
       </h2>
       <p class="mt-2 max-w-2xl text-sm leading-6 text-cocoa/60">
         Choose a treat, customize it your way, and add it to your bag.
@@ -95,7 +95,7 @@
         </div>
       } @else {
         <p id="menu-items" class="mt-8 rounded-3xl border border-dashed border-cocoa/20 bg-cream px-6 py-12 text-center text-sm text-cocoa/60">
-          No menu items are available in this category.
+          {{ query() ? 'No menu items match “' + query() + '”.' : 'No menu items are available in this category.' }}
         </p>
       }
 
