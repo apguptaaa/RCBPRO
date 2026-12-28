@@ -1,8 +1,8 @@
 import { CurrencyPipe } from '@angular/common';
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { MenuItem } from '../../core/models/menu.model';
-import { MenuService } from '../../core/services/menu.service';
+import { MenuItem } from '../core/models/menu.model';
+import { MenuService } from '../core/services/menu.service';
 
 const LIMIT = 8;
 
