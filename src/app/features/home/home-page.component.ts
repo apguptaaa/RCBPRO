@@ -1,6 +1,5 @@
 import { Component, inject } from '@angular/core';
 import { CakeSearchService } from '../../core/services/cake-search.service';
-import { RouterLink } from '@angular/router';
 import { HeroComponent } from '../hero/hero.component';
 import { PromoCarouselComponent } from '../promo-carousel/promo-carousel.component';
 import { MarqueeComponent } from '../marquee/marquee.component';
@@ -13,6 +12,7 @@ import { NewsletterComponent } from '../newsletter/newsletter.component';
 import { StoreLocationComponent } from '../store-location/store-location.component';
 import { NewYearCarouselComponent } from '../../shared/new-year/new-year-carousel.component';
 import { isNewYear2027Season } from '../../app';
+import { TrustStripComponent } from '../../shared/trust-strip.component';
 
 @Component({
   selector: 'app-home-page',
@@ -29,25 +29,11 @@ import { isNewYear2027Season } from '../../app';
     NewsletterComponent,
     StoreLocationComponent,
     NewYearCarouselComponent,
-    RouterLink
+    TrustStripComponent
   ],
   template: `
     <main class="flex flex-col">
       <!-- Phone screens: menu bar, search, banner, categories. Hero is desktop only. -->
-      <!-- 1. Category menu bar -->
-      <nav class="border-b border-cocoa/10 bg-white/80 shadow-sm" aria-label="Cake categories">
-        <div class="hide-scrollbar overflow-x-auto">
-          <ul class="mx-auto flex w-max gap-6 px-4 py-3 text-xs font-bold uppercase text-cocoa">
-            @if (newYearSeason) {
-              <li><a routerLink="/cakes" class="whitespace-nowrap font-extrabold text-red-700 hover:text-caramel">New Year</a></li>
-            }
-            @for (link of categoryLinks; track link.label) {
-              <li><a [routerLink]="link.path" class="whitespace-nowrap hover:text-caramel">{{ link.label }}</a></li>
-            }
-          </ul>
-        </div>
-      </nav>
-
       <!-- Search (phone screens only) -->
       <form
         role="search"
@@ -75,6 +61,8 @@ import { isNewYear2027Season } from '../../app';
       <!-- 4. Category cards -->
       <app-categories />
 
+      <app-trust-strip />
+
       <app-marquee />
       <app-promo-carousel />
       <app-shop [preview]="true" />
@@ -89,16 +77,6 @@ import { isNewYear2027Season } from '../../app';
 export class HomePageComponent {
   private readonly cakeSearch = inject(CakeSearchService);
   readonly newYearSeason = isNewYear2027Season(new Date());
-  readonly categoryLinks = [
-    { label: 'All cakes', path: ['/cakes'] },
-    { label: 'Bento cakes', path: ['/cakes', 'Bento Cake'] },
-    { label: 'Designer', path: ['/cakes', 'Designer Cake'] },
-    { label: 'Anniversary', path: ['/cakes', 'Anniversary Cake'] },
-    { label: 'Theme cakes', path: ['/cakes', 'Theme Cakes'] },
-    { label: 'Cupcakes', path: ['/cakes', 'Cupcakes'] },
-    { label: 'Occasions', path: ['/occasions'] },
-    { label: 'Customize', path: ['/customize'] }
-  ];
 
   search(query: string): void {
     void this.cakeSearch.open(query);

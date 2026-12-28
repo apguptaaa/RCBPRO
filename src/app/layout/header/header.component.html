@@ -25,23 +25,36 @@
       </span>
     </a>
 
-    <!-- Desktop nav links -->
-    <nav class="hidden items-center gap-2 text-xs font-semibold md:flex xl:gap-4 2xl:gap-6 2xl:text-sm" aria-label="Main navigation">
-      <a routerLink="/" routerLinkActive="text-caramel" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page" class="whitespace-nowrap transition hover:text-caramel">Home</a>
-      <a routerLink="/cakes" routerLinkActive="text-caramel" ariaCurrentWhenActive="page" class="whitespace-nowrap transition hover:text-caramel">Cakes</a>
-      <a routerLink="/best-sellers" routerLinkActive="text-caramel" ariaCurrentWhenActive="page" class="whitespace-nowrap transition hover:text-caramel">Best Sellers</a>
-      <a routerLink="/occasions" routerLinkActive="text-caramel" ariaCurrentWhenActive="page" class="whitespace-nowrap transition hover:text-caramel">Occasions</a>
-      <a routerLink="/customize" routerLinkActive="text-caramel" ariaCurrentWhenActive="page" class="whitespace-nowrap transition hover:text-caramel">Customize</a>
-      @if (adminAuth.role() === 'admin' || adminAuth.role() === 'super_admin') {
-        <a routerLink="/admin" routerLinkActive="text-caramel" ariaCurrentWhenActive="page" class="whitespace-nowrap transition hover:text-caramel">Admin panel</a>
-      }
-    </nav>
+    <!-- Search — tablet and desktop -->
+    <form
+      role="search"
+      class="hidden min-w-0 flex-1 items-center rounded-xl border border-caramel/30 bg-white pl-4 md:flex"
+      (submit)="$event.preventDefault(); search(headerSearch.value)">
+      <input
+        #headerSearch
+        type="search"
+        class="w-full min-w-0 bg-transparent py-2.5 text-sm outline-none placeholder:text-cocoa/40"
+        placeholder="Search cakes, brownies, hampers..."
+        aria-label="Search cakes" />
+      <button type="submit" class="p-2.5 text-cocoa hover:text-caramel" aria-label="Search">
+        <svg lucideSearch [size]="19"></svg>
+      </button>
+    </form>
 
-    <!-- Location picker — desktop xl+ -->
-    <div class="hidden items-center gap-2 rounded-full border border-cocoa/10 bg-white/60 px-3 py-2 xl:flex">
-      <svg lucideMapPin [size]="16" [class]="'text-caramel'"></svg>
-      <span class="text-xs font-semibold">Gwalior delivery</span>
+    <!-- Fast delivery animation -->
+    <div class="hidden items-center gap-2 lg:flex">
+      <span class="delivery-road" aria-hidden="true"><span class="delivery-scooter">🛵</span></span>
+      <span class="text-xs font-extrabold leading-tight text-caramel">Fast delivery<br />in Gwalior</span>
     </div>
+
+    <a href="tel:+919131138005" class="hidden items-center gap-1.5 whitespace-nowrap text-xs font-bold text-cocoa hover:text-caramel md:flex">
+      <svg lucidePhone [size]="18"></svg>
+      <span class="hidden xl:inline">Contact us</span>
+      <span class="sr-only xl:hidden">Contact us</span>
+    </a>
+    <a href="https://wa.me/919131138005" target="_blank" rel="noopener noreferrer" class="hidden whitespace-nowrap rounded-full bg-[#1f9d55] px-3 py-2 text-xs font-bold text-white md:block">
+      WhatsApp
+    </a>
 
     <!-- Icon actions -->
     <div class="flex shrink-0 items-center gap-0 sm:gap-2">
@@ -67,6 +80,9 @@
             <p class="mt-1 text-sm leading-5 text-cocoa/60">
               {{ adminAuth.user() ? 'Signed in as ' + adminAuth.user()?.email : 'Sign in to keep track of your orders and favourite cakes.' }}
             </p>
+            @if (adminAuth.role() === 'admin' || adminAuth.role() === 'super_admin') {
+              <a routerLink="/admin" class="mt-3 block text-sm font-bold text-caramel">Admin panel</a>
+            }
             <button
               (click)="adminAuth.user() ? signOut() : openLogin()"
               class="mt-4 w-full rounded-xl bg-cocoa px-4 py-3 text-sm font-bold text-cream transition hover:bg-espresso">
@@ -104,4 +120,32 @@
 
     </div>
   </div>
+
+  <!-- Category menu. Dropdowns open on hover or keyboard focus (tablet and desktop). -->
+  <nav class="border-t border-cocoa/10 bg-white" aria-label="Cake categories">
+    <ul class="hide-scrollbar mx-auto flex max-w-7xl gap-5 overflow-x-auto px-4 text-xs font-bold uppercase text-cocoa md:flex-wrap md:justify-center md:overflow-visible">
+      @if (newYearSeason()) {
+        <li><a routerLink="/cakes" class="block whitespace-nowrap py-3 font-extrabold text-red-700">New Year</a></li>
+      }
+      @for (link of categoryLinks; track link.label) {
+        <li class="group relative">
+          <a
+            [routerLink]="link.path"
+            routerLinkActive="text-caramel"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="block whitespace-nowrap py-3 hover:text-caramel">
+            {{ link.label }}
+          </a>
+          @if (link.category && itemsIn(link.category).length) {
+            <div class="absolute left-1/2 top-full z-50 hidden w-64 -translate-x-1/2 rounded-b-2xl border border-cocoa/10 bg-cream p-2 normal-case shadow-2xl md:group-focus-within:block md:group-hover:block">
+              @for (item of itemsIn(link.category); track item.catalogueId) {
+                <a [routerLink]="['/menu', item.catalogueId]" (click)="blur($event)" class="block rounded-lg px-3 py-2 text-xs font-semibold hover:bg-sand/60">{{ item.name }}</a>
+              }
+              <a [routerLink]="link.path" (click)="blur($event)" class="block px-3 py-2 text-xs font-extrabold text-caramel">View all →</a>
+            </div>
+          }
+        </li>
+      }
+    </ul>
+  </nav>
 </header>

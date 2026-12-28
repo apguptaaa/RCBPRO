@@ -1,19 +1,25 @@
 <main class="min-h-screen bg-cream/70">
   <section class="relative overflow-hidden bg-espresso">
-    <div class="absolute inset-0 bg-[linear-gradient(135deg,#24150f_0%,#3a241b_60%,rgba(168,111,69,.65)_100%)]"></div>
+    <!-- Blurred photo of the selected category -->
+    <img [src]="bannerImage()" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full scale-110 object-cover blur-md" />
+    <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(36,21,15,.88)_0%,rgba(58,36,27,.65)_55%,rgba(36,21,15,.25)_100%)]"></div>
     <div class="relative mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-14 lg:px-8">
       <nav aria-label="Breadcrumb" class="mb-4 flex flex-wrap items-center gap-2 text-xs text-cream/55">
         <a routerLink="/" class="transition hover:text-white">Home</a>
         <span aria-hidden="true">›</span>
-        <span class="font-semibold text-rosebeige">Menu</span>
+        <span class="font-semibold text-rosebeige">{{ categoryName() || 'Menu' }}</span>
       </nav>
       <span class="block text-[10px] font-black uppercase tracking-[.3em] text-rosebeige">Fresh from our kitchen</span>
-      <h1 class="mt-2 font-display text-4xl font-extrabold text-white sm:text-5xl">Our Sweet Collection</h1>
+      <h1 class="mt-2 font-display text-4xl font-extrabold text-white sm:text-5xl">{{ categoryName() || 'Our Sweet Collection' }}</h1>
       <p class="mt-2 text-sm text-cream/65">
         Explore our full menu, choose your favourites, and customise every order.
       </p>
     </div>
   </section>
 
-  <app-shop [showMobileMenu]="true" [query]="query()" />
+  <app-shop [showMobileMenu]="!categoryOnly()" [categoryOnly]="categoryOnly()" [query]="query()" />
+
+  @if (categoryOnly()) {
+    <app-related-cakes [category]="categoryName()" />
+  }
 </main>

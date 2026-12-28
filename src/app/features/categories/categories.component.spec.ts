@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
 import { MenuData } from '../../core/models/menu.model';
 import { MenuService } from '../../core/services/menu.service';
+import { provideRouter } from '@angular/router';
 import { CategoriesComponent } from './categories.component';
 
 const menu: MenuData = {
@@ -34,7 +35,7 @@ describe('CategoriesComponent', () => {
     const activeCategory = signal('All');
     await TestBed.configureTestingModule({
       imports: [CategoriesComponent],
-      providers: [{
+      providers: [provideRouter([{ path: '**', children: [] }]), {
         provide: MenuService,
         useValue: { data: signal(menu), activeCategory }
       }]

@@ -1,6 +1,6 @@
-<section id="shop" class="bg-[#f1e6d7]/75 py-10 sm:py-16" [class.pb-24]="showMobileMenu()">
+<section id="shop" [class]="'bg-[#f1e6d7]/75 ' + (categoryOnly() ? 'py-4 sm:py-8' : 'py-10 sm:py-16')" [class.pb-24]="showMobileMenu()">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div>
+    <div [class.hidden]="categoryOnly()">
       <span class="text-[10px] font-bold uppercase tracking-[.22em] text-caramel sm:text-xs">Fresh from the kitchen</span>
       <h2 class="mt-1 font-display text-3xl font-bold text-espresso sm:text-5xl">
         {{ query() ? 'Results for “' + query() + '”' : preview() ? 'A taste of our menu' : 'Our menu' }}
@@ -20,6 +20,7 @@
         </button>
       </div>
     } @else {
+      @if (!categoryOnly()) {
       <div
         [class]="'hide-scrollbar mt-6 flex gap-2 overflow-x-auto pb-2 sm:mt-8 ' +
           (showMobileMenu() ? 'hidden sm:flex' : '')"
@@ -45,6 +46,7 @@
           </button>
         }
       </div>
+      }
 
       @if (displayedItems().length) {
         <div id="menu-items" class="scroll-mt-24 mt-4 grid grid-cols-1 gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">

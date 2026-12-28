@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { MenuService } from '../../core/services/menu.service';
 
 @Component({
@@ -8,6 +9,7 @@ import { MenuService } from '../../core/services/menu.service';
 })
 export class CategoriesComponent {
   private readonly menu = inject(MenuService);
+  private readonly router = inject(Router);
   readonly categories = computed(() => {
     const data = this.menu.data();
     return data.categories.map(category => ({
@@ -27,10 +29,9 @@ export class CategoriesComponent {
 
   pick(categoryId: string): void {
     this.menu.activeCategory.set(categoryId);
-    this.scrollToMenu();
-  }
-
-  private scrollToMenu(): void {
-    document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' });
+    const category = this.categories().find(item => item.id === categoryId);
+    if (category) {
+      void this.router.navigate(['/cakes', category.name]);
+    }
   }
 }

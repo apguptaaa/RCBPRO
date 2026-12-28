@@ -1,7 +1,7 @@
 <div class="app-shell">
   <div class="app-shell-content min-h-screen">
     <app-announcement-bar />
-    <app-header [christmasSeason]="santaSeason()" />
+    <app-header [christmasSeason]="santaSeason()" [newYearSeason]="newYearSeason()" />
     @if (newYearSeason()) {
       <app-new-year />
     }

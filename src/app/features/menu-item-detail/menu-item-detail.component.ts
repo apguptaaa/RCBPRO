@@ -6,7 +6,11 @@ import { LucideArrowLeft, LucideCheck, LucideChevronDown, LucideHeart, LucideSho
 import { MenuItem, MenuModifierGroup } from '../../core/models/menu.model';
 import { Product } from '../../core/models/product.model';
 import { MenuService } from '../../core/services/menu.service';
+import { RelatedCakesComponent } from '../../shared/related-cakes.component';
+import { TrustStripComponent } from '../../shared/trust-strip.component';
 import { StoreService } from '../../core/services/store.service';
+import { AccountDataService } from '../../core/services/account-data.service';
+import { AdminAuthService } from '../../core/services/admin-auth.service';
 
 @Component({
   selector: 'app-menu-item-detail',
@@ -19,7 +23,9 @@ import { StoreService } from '../../core/services/store.service';
     LucideChevronDown,
     LucideHeart,
     LucideShoppingBag,
-    LucideTruck
+    LucideTruck,
+    RelatedCakesComponent,
+    TrustStripComponent
   ],
   templateUrl: './menu-item-detail.component.html'
 })
@@ -28,6 +34,10 @@ export class MenuItemDetailComponent {
   private readonly router = inject(Router);
   private readonly store = inject(StoreService);
   readonly menu = inject(MenuService);
+  private readonly accountData = inject(AccountDataService);
+  private readonly auth = inject(AdminAuthService);
+  readonly aboutTabs = ['Description', 'Details', 'Care & delivery'];
+  readonly aboutTab = signal('Description');
   private readonly routeParams = toSignal(this.route.paramMap, {
     initialValue: this.route.snapshot.paramMap
   });
@@ -126,15 +136,6 @@ export class MenuItemDetailComponent {
   addToCart(item: MenuItem): void {
     if (!this.canAddToCart(item)) return;
 
-    const variant = item.variants.find(
-      itemVariant => itemVariant.variantId === this.selectedVariantId(item)
-    );
-    const selected = new Set(this.selectedAddonIds()[item.catalogueId] ?? []);
-    const selectedOptions = this.menu.getAddOns(item)
-      .flatMap(group => group.options
-        .filter(option => selected.has(option.id))
-        .map(option => `${group.name}: ${option.name}`));
-    const optionSummary = [variant?.name, ...selectedOptions].filter(Boolean).join(' · ');
     const price = this.totalPrice(item);
     const product: Product = {
       id: Number(item.catalogueId),
@@ -151,7 +152,60 @@ export class MenuItemDetailComponent {
       description: item.description
     };
 
-    this.store.addToCart(product, { variant: optionSummary });
+    this.store.addToCart(product, { variant: this.optionSummary(item) });
+  }
+
+  /** Orders only this cake on WhatsApp, without going through the cart. */
+  buyNow(item: MenuItem): void {
+    if (!this.canAddToCart(item)) return;
+
+    const variant = this.optionSummary(item);
+    const price = this.totalPrice(item);
+    const delivery = price >= 999 ? 0 : 79;
+    const rupees = (amount: number) => `₹${amount.toLocaleString('en-IN')}`;
+    const message = [
+      'Hello! I would like to order:',
+      '',
+      `${item.name} × 1`,
+      variant ? `Options: ${variant}` : '',
+      `Price: ${rupees(price)}`,
+      `Delivery: ${delivery ? rupees(delivery) : 'Free'}`,
+      `Total: ${rupees(price + delivery)}`,
+      '',
+      'Please confirm availability and delivery details.'
+    ].join('\n');
+
+    window.open(`https://wa.me/919131138005?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+
+    // Record the enquiry in the background; a failure must not block the order.
+    this.accountData.createOrderInquiry({
+      kind: 'cart',
+      customer_name: this.auth.user()?.name,
+      details: {
+        items: [{
+          product_id: Number(item.catalogueId),
+          name: item.name,
+          quantity: 1,
+          variant,
+          unit_price: price
+        }],
+        subtotal: price,
+        delivery,
+        total: price + delivery
+      }
+    }).catch(() => undefined);
+  }
+
+  private optionSummary(item: MenuItem): string {
+    const variant = item.variants.find(
+      itemVariant => itemVariant.variantId === this.selectedVariantId(item)
+    );
+    const selected = new Set(this.selectedAddonIds()[item.catalogueId] ?? []);
+    const selectedOptions = this.menu.getAddOns(item)
+      .flatMap(group => group.options
+        .filter(option => selected.has(option.id))
+        .map(option => `${group.name}: ${option.name}`));
+    return [variant?.name, ...selectedOptions].filter(Boolean).join(' · ');
   }
 
   browseMenu(): void {

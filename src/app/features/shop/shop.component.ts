@@ -18,6 +18,8 @@ export class ShopComponent {
   readonly preview = input(false);
   readonly showMobileMenu = input(false);
   readonly query = input('');
+  /** True on a single category page: no heading or category tabs, just the cakes. */
+  readonly categoryOnly = input(false);
   readonly loading = signal(true);
   readonly loadError = signal('');
   readonly filteredItems = computed(() => {
