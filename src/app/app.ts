@@ -13,6 +13,7 @@ import { PromoPopupComponent } from './shared/promo-popup/promo-popup.component'
 import { ScrollToTopComponent } from './shared/scroll-to-top/scroll-to-top.component';
 import { NewYearComponent } from './shared/new-year/new-year.component';
 import { CakeHelperComponent } from './shared/cake-helper.component';
+import { PwaPromptComponent } from './shared/pwa-prompt/pwa-prompt.component';
 
 export function isChristmasSeason(date: Date): boolean {
   return date.getMonth() === 11 || (date.getMonth() === 0 && date.getDate() <= 29);
@@ -47,6 +48,7 @@ export function isNewYear2027Season(date: Date): boolean {
     ScrollToTopComponent,
     NewYearComponent,
     CakeHelperComponent,
+    PwaPromptComponent,
     // Promo popup (shown after 10 s)
     PromoPopupComponent
   ],
