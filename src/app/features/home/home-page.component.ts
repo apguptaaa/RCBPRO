@@ -56,11 +56,11 @@ import { MobileHomeComponent } from './mobile-home.component';
         </div>
       }
 
-      <!-- 3. Hero (desktop only) -->
-      <app-hero class="hidden md:block" />
-
-      <!-- 4. Category cards -->
+      <!-- 3. Category cards -->
       <app-categories class="hidden md:block" />
+
+      <!-- 4. Hero (desktop only) -->
+      <app-hero class="hidden md:block" />
 
       <!-- App-style sections: the top strip and banners are phone only, the rest shows everywhere -->
       <app-mobile-home class="block md:pb-14" />

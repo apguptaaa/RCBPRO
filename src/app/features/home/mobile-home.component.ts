@@ -13,19 +13,8 @@ const PLACEHOLDER = '/images/cake-main.png';
   standalone: true,
   imports: [CurrencyPipe, RouterLink, NewYearCarouselComponent],
   template: `
-    <!-- Round category strip -->
-    <nav class="hide-scrollbar flex gap-3 overflow-x-auto px-4 py-3 md:hidden" aria-label="Browse categories">
-      @for (category of categories(); track category.name) {
-        <a [routerLink]="['/cakes', category.name]" class="w-[4.5rem] shrink-0 text-center">
-          <img [src]="category.image" alt="" loading="lazy"
-            class="h-[4.5rem] w-[4.5rem] rounded-2xl border border-caramel/25 bg-white object-cover shadow-card" />
-          <span class="mt-1 line-clamp-2 block text-[11px] font-semibold leading-4 text-espresso">{{ category.name }}</span>
-        </a>
-      }
-    </nav>
-
     <!-- Banner: the three-photo carousel during New Year -->
-    <div class="md:hidden">
+    <div class="mt-3 md:hidden">
     @if (newYear) {
       <app-new-year-carousel />
     } @else {
@@ -41,8 +30,19 @@ const PLACEHOLDER = '/images/cake-main.png';
 
     </div>
 
+    <!-- Round category strip -->
+    <nav class="hide-scrollbar flex gap-3 overflow-x-auto px-4 pt-4 pb-2 md:hidden" aria-label="Browse categories">
+      @for (category of categories(); track category.name) {
+        <a [routerLink]="['/cakes', category.name]" class="w-[4.5rem] shrink-0 text-center">
+          <img [src]="category.image" alt="" loading="lazy"
+            class="h-[4.5rem] w-[4.5rem] rounded-2xl border border-caramel/25 bg-white object-cover shadow-card" />
+          <span class="mt-1 line-clamp-2 block text-[11px] font-semibold leading-4 text-espresso">{{ category.name }}</span>
+        </a>
+      }
+    </nav>
+
     <!-- Promo cards (phones only) -->
-    <div class="hide-scrollbar flex gap-3 overflow-x-auto px-4 pt-4 md:hidden">
+    <div class="hide-scrollbar flex gap-3 overflow-x-auto px-4 pt-2 md:hidden">
       @for (promo of promos(); track promo.category) {
         <a [routerLink]="['/cakes', promo.category]" class="flex h-20 w-44 shrink-0 items-center justify-between gap-2 overflow-hidden rounded-xl border border-caramel/25 bg-white pl-3 shadow-card">
           <span class="text-[11px] leading-4 text-cocoa/70">{{ promo.line }}<strong class="block text-sm text-caramel">{{ promo.title }}</strong></span>
