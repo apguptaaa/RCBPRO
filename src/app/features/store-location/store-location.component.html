@@ -11,7 +11,46 @@
     </div>
 
     <div class="grid overflow-hidden rounded-3xl border border-cocoa/10 bg-white shadow-soft md:grid-cols-[.8fr_1.2fr]">
-      <div class="flex flex-col items-start justify-center p-6 sm:p-9">
+      <!-- Phones: the address as a cake-box tag with dripping icing -->
+      <div class="bg-cream md:hidden">
+        <div class="relative bg-cocoa px-6 pb-3 pt-6 text-center text-cream">
+          <p class="text-3xl" aria-hidden="true">🎂</p>
+          <h3 class="mt-1 font-display text-2xl font-bold">Royal Cake Bakery</h3>
+          <p class="mt-1 text-xs text-cream/75">Come, smell the fresh baking</p>
+          <svg class="absolute inset-x-0 top-full h-7 w-full text-cocoa" viewBox="0 0 360 28" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+            <path d="M0 0H360V8C348 8 348 22 336 22S324 8 306 8 294 28 280 28 268 8 246 8 236 18 224 18 212 8 188 8 176 26 162 26 150 8 126 8 116 16 104 16 92 8 70 8 60 24 46 24 34 8 0 8Z" />
+          </svg>
+        </div>
+
+        <div class="px-5 pb-5 pt-10">
+          <address class="rounded-2xl border-2 border-dashed border-caramel/50 bg-white p-4 text-center not-italic">
+            <span class="mx-auto -mt-8 mb-2 grid h-9 w-9 place-items-center rounded-full bg-caramel text-white ring-4 ring-cream">
+              <svg lucideMapPin [size]="18"></svg>
+            </span>
+            <strong class="block font-display text-lg leading-6 text-espresso">Near Bija Sen Mata Mandir</strong>
+            <span class="mt-1 block text-sm leading-6 text-cocoa/70">
+              Khallashipura, Shinde Ki Chhawani<br />
+              Gwalior, Madhya Pradesh 474012
+            </span>
+          </address>
+
+          <div class="mt-4 grid grid-cols-2 gap-3">
+            <a href="tel:+919131138005" class="flex items-center justify-center gap-2 rounded-full border border-cocoa/20 bg-white py-3 text-sm font-bold text-cocoa">
+              <svg lucidePhone [size]="17"></svg>
+              Call us
+            </a>
+            <a
+              href="https://maps.google.com/?q=near+by+bija+sen+mata+mandir%2C+Khallashipura%2C+Shinde+Ki+Chhawani%2C+Gwalior%2C+Madhya+Pradesh+474012"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-center rounded-full bg-cocoa py-3 text-sm font-bold text-cream">
+              Get directions
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hidden flex-col items-start justify-center p-6 sm:p-9 md:flex">
         <div class="grid h-12 w-12 place-items-center rounded-full bg-sand/70 text-cocoa">
           <svg lucideMapPin [size]="22"></svg>
         </div>

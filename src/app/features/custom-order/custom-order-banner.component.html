@@ -1,26 +1,29 @@
-<section class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-  <div class="grid overflow-hidden rounded-[2rem] bg-cocoa text-cream shadow-soft lg:grid-cols-2">
+<section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
+  <div class="grid min-h-48 grid-cols-[40%_1fr] overflow-hidden rounded-2xl bg-cocoa text-cream shadow-soft sm:rounded-[2rem] lg:grid-cols-2">
 
     <!-- Photo -->
-    <div class="min-h-[420px] overflow-hidden">
+    <div class="relative overflow-hidden lg:min-h-[420px]">
+      <!-- Put your generated picture at public/images/custom-cake.png; until then cake-main.png shows. -->
       <img
-        src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=90"
-        alt="Chocolate drip cake with fresh berries"
-        class="h-full w-full object-cover" />
+        #photo
+        src="/images/custom-cake.png"
+        (error)="photo.src = '/images/cake-main.png'"
+        alt="Freshly made custom cake"
+        class="absolute inset-0 h-full w-full object-cover" />
     </div>
 
     <!-- Copy -->
-    <div class="grain flex items-center p-7 sm:p-12 lg:p-16">
+    <div class="grain flex min-w-0 items-center p-3.5 sm:p-8 lg:p-16">
       <div>
-        <span class="text-xs font-bold uppercase tracking-[.22em] text-rosebeige">Made fresh to order in Gwalior</span>
-        <h2 class="mt-3 font-display text-4xl font-bold leading-tight sm:text-5xl">
+        <span class="text-[clamp(8px,2.4vw,11px)] font-bold uppercase tracking-wide text-rosebeige sm:text-xs sm:tracking-[.22em]">Made fresh to order in Gwalior</span>
+        <h2 class="mt-1 font-display text-[clamp(0.95rem,4.8vw,1.5rem)] font-bold leading-tight sm:mt-3 sm:text-3xl lg:text-5xl">
           A 100% eggless cake, made just for your celebration.
         </h2>
-        <p class="mt-5 max-w-xl leading-7 text-cream/70">
+        <p class="mt-5 hidden max-w-xl leading-7 text-cream/70 sm:block">
           Choose your flavour, size, colour palette, message and theme. We freshly prepare every custom cake to order and deliver across Gwalior.
         </p>
 
-        <div class="mt-7 grid gap-3 sm:grid-cols-2">
+        <div class="mt-7 hidden gap-3 sm:grid sm:grid-cols-2">
           @for (item of features; track item) {
             <div class="flex items-center gap-2 text-sm font-semibold">
               <span class="grid h-6 w-6 place-items-center rounded-full bg-cream/10">
@@ -33,9 +36,8 @@
 
         <button
           (click)="store.customOpen.set(true)"
-          class="mt-9 inline-flex items-center gap-2 rounded-full bg-cream px-6 py-3.5 text-sm font-bold text-cocoa transition hover:bg-sand">
-          Start customizing
-          <svg lucideArrowRight [size]="17"></svg>
+          class="mt-3 inline-flex rounded-full bg-cream px-4 py-2 font-bold text-cocoa transition hover:bg-sand sm:mt-9 sm:px-6 sm:py-3.5">
+          <span class="whitespace-nowrap text-xs leading-4 sm:text-sm">Start customizing</span>
         </button>
       </div>
     </div>

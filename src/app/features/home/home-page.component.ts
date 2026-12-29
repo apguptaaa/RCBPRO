@@ -1,5 +1,5 @@
-import { Component, inject } from '@angular/core';
-import { CakeSearchService } from '../../core/services/cake-search.service';
+import { Component, signal } from '@angular/core';
+import { SearchSuggestComponent } from '../../shared/search-suggest.component';
 import { HeroComponent } from '../hero/hero.component';
 import { PromoCarouselComponent } from '../promo-carousel/promo-carousel.component';
 import { MarqueeComponent } from '../marquee/marquee.component';
@@ -13,6 +13,7 @@ import { StoreLocationComponent } from '../store-location/store-location.compone
 import { NewYearCarouselComponent } from '../../shared/new-year/new-year-carousel.component';
 import { isNewYear2027Season } from '../../app';
 import { TrustStripComponent } from '../../shared/trust-strip.component';
+import { MobileHomeComponent } from './mobile-home.component';
 
 @Component({
   selector: 'app-home-page',
@@ -29,28 +30,28 @@ import { TrustStripComponent } from '../../shared/trust-strip.component';
     NewsletterComponent,
     StoreLocationComponent,
     NewYearCarouselComponent,
-    TrustStripComponent
+    TrustStripComponent,
+    MobileHomeComponent,
+    SearchSuggestComponent
   ],
   template: `
     <main class="flex flex-col">
       <!-- Phone screens: menu bar, search, banner, categories. Hero is desktop only. -->
-      <!-- Search (phone screens only) -->
-      <form
-        role="search"
-        class="mx-4 mt-3 flex items-center gap-2 rounded-2xl border border-caramel/30 bg-white p-1.5 pl-4 shadow-card md:hidden"
-        (submit)="$event.preventDefault(); search(searchInput.value)">
-        <input
-          #searchInput
-          type="search"
-          class="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-cocoa/40"
-          placeholder="Search cakes..."
-          aria-label="Search cakes" />
-        <button type="submit" class="rounded-xl bg-cocoa px-4 py-2.5 text-xs font-bold text-cream">Search</button>
-      </form>
+      <!-- Search (phone screens only): opens the suggestion screen -->
+      <button
+        type="button"
+        (click)="searchOpen.set(true)"
+        class="mx-4 mt-3 flex items-center justify-between rounded-2xl border border-caramel/30 bg-white p-1.5 pl-4 shadow-card md:hidden">
+        <span class="text-sm text-cocoa/50">Search cakes...</span>
+        <span class="rounded-xl bg-cocoa px-4 py-2.5 text-xs font-bold text-cream">Search</span>
+      </button>
+      @if (searchOpen()) {
+        <app-search-suggest (closed)="searchOpen.set(false)" />
+      }
 
       <!-- 2. Big banner -->
       @if (newYearSeason) {
-        <div class="max-md:mt-3">
+        <div class="hidden md:block">
           <app-new-year-carousel />
         </div>
       }
@@ -59,7 +60,10 @@ import { TrustStripComponent } from '../../shared/trust-strip.component';
       <app-hero class="hidden md:block" />
 
       <!-- 4. Category cards -->
-      <app-categories />
+      <app-categories class="hidden md:block" />
+
+      <!-- App-style sections: the top strip and banners are phone only, the rest shows everywhere -->
+      <app-mobile-home class="block md:pb-14" />
 
       <app-trust-strip />
 
@@ -75,10 +79,6 @@ import { TrustStripComponent } from '../../shared/trust-strip.component';
   `
 })
 export class HomePageComponent {
-  private readonly cakeSearch = inject(CakeSearchService);
+  readonly searchOpen = signal(false);
   readonly newYearSeason = isNewYear2027Season(new Date());
-
-  search(query: string): void {
-    void this.cakeSearch.open(query);
-  }
 }

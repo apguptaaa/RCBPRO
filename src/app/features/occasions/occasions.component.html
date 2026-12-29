@@ -6,11 +6,18 @@
       <h2 class="mt-2 font-display text-4xl font-bold text-espresso sm:text-5xl">Shop by occasion</h2>
     </div>
 
-    <div class="mt-10 grid gap-5 md:grid-cols-3">
+    <!-- Swipeable carousel on phones, three-column grid from md up -->
+    <div
+      #track
+      (scroll)="onScroll(track)"
+      (pointerdown)="pause()"
+      (touchstart)="pause()"
+      (touchend)="pause()"
+      class="hide-scrollbar relative -mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
       @for (occasion of occasions; track occasion.title; let i = $index) {
         <button
           (click)="pick(i)"
-          class="group relative min-h-[410px] overflow-hidden rounded-[1.7rem] text-left shadow-card">
+          class="group relative min-h-[410px] w-[82%] shrink-0 snap-center overflow-hidden rounded-[1.7rem] text-left shadow-card md:w-auto">
           <img
             [src]="occasion.image"
             [alt]="occasion.title"
@@ -24,6 +31,19 @@
               <svg lucideArrowRight [size]="17" [class]="'transition group-hover:translate-x-1'"></svg>
             </span>
           </div>
+        </button>
+      }
+    </div>
+
+    <!-- Dots (phones only) -->
+    <div class="mt-4 flex justify-center gap-2 md:hidden">
+      @for (occasion of occasions; track occasion.title; let i = $index) {
+        <button
+          type="button"
+          (click)="pause(); goTo(track, i)"
+          [attr.aria-label]="'Show ' + occasion.title"
+          [attr.aria-current]="active() === i"
+          [class]="'h-2 rounded-full transition-all ' + (active() === i ? 'w-6 bg-caramel' : 'w-2 bg-cocoa/25')">
         </button>
       }
     </div>

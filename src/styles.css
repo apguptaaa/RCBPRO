@@ -784,6 +784,16 @@ img {
   animation: mobile-drawer-enter .24s cubic-bezier(.16, 1, .3, 1) both;
 }
 
+/* Height of the floating buttons (WhatsApp, chat, scroll to top) on phones. */
+:root {
+  --fab-base: 5.25rem;
+}
+
+/* Lift them above the Add to cart / Buy now bar on a cake's page. */
+body:has(.buy-bar) {
+  --fab-base: 11rem;
+}
+
 .app-shell-content {
   padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
 }

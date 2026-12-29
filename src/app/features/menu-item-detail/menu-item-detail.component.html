@@ -277,11 +277,11 @@
         </div>
       </section>
 
-      <app-trust-strip />
-
       <app-related-cakes [category]="menuItem.category" [itemId]="menuItem.catalogueId" heading="Similar cakes" />
 
-      <div class="fixed inset-x-0 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-30 border-t border-cocoa/10 bg-cream/95 px-4 pt-3 pb-3 shadow-[0_-8px_24px_rgba(58,36,27,.12)] backdrop-blur sm:hidden">
+      <app-detail-extras [item]="menuItem" />
+
+      <div class="buy-bar fixed inset-x-0 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-30 border-t border-cocoa/10 bg-cream/95 px-4 pt-3 pb-3 shadow-[0_-8px_24px_rgba(58,36,27,.12)] backdrop-blur sm:hidden">
         @if (!canAddToCart(menuItem)) {
           <p class="mb-2 text-center text-xs font-bold text-red-700">Select a flavour to continue.</p>
         }

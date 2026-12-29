@@ -1,5 +1,6 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, signal } from '@angular/core';
+import { CakeFilterComponent, CakeFilters, CakeSort, NO_FILTERS, filterAndSort } from './cake-filter.component';
 import { Router } from '@angular/router';
 import { MenuItem } from '../../core/models/menu.model';
 import { MenuService, matchesQuery } from '../../core/services/menu.service';
@@ -7,7 +8,7 @@ import { MenuService, matchesQuery } from '../../core/services/menu.service';
 @Component({
   selector: 'app-shop',
   standalone: true,
-  imports: [CurrencyPipe],
+  imports: [CurrencyPipe, CakeFilterComponent],
   templateUrl: './shop.component.html'
 })
 export class ShopComponent {
@@ -28,14 +29,27 @@ export class ShopComponent {
     const query = this.query();
     return query ? items.filter(item => matchesQuery(item, query)) : items;
   });
+  readonly filters = signal<CakeFilters>(NO_FILTERS);
+  readonly sort = signal<CakeSort>('recommended');
+  readonly hasAddOns = (item: MenuItem) => this.menu.getAddOns(item).length > 0;
+  /** The category and search results after the visitor's Sort and Filter choices. */
+  readonly matchingItems = computed(() => this.preview()
+    ? this.filteredItems()
+    : filterAndSort(this.filteredItems(), this.filters(), this.sort(), this.hasAddOns));
   readonly displayedItems = computed(() => this.preview()
     ? this.filteredItems().slice(0, 6)
-    : this.filteredItems());
+    : this.matchingItems());
   readonly visibleCategories = computed(() => this.preview()
     ? this.categories().slice(0, 6)
     : this.categories());
 
   constructor() {
+    // Choices made for one category or search don't carry over to the next.
+    effect(() => {
+      this.activeCategory();
+      this.query();
+      this.filters.set(NO_FILTERS);
+    });
     this.loadMenu();
   }
 

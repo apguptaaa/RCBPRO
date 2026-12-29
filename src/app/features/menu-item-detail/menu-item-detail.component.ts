@@ -7,7 +7,7 @@ import { MenuItem, MenuModifierGroup } from '../../core/models/menu.model';
 import { Product } from '../../core/models/product.model';
 import { MenuService } from '../../core/services/menu.service';
 import { RelatedCakesComponent } from '../../shared/related-cakes.component';
-import { TrustStripComponent } from '../../shared/trust-strip.component';
+import { DetailExtrasComponent } from './detail-extras.component';
 import { StoreService } from '../../core/services/store.service';
 import { AccountDataService } from '../../core/services/account-data.service';
 import { AdminAuthService } from '../../core/services/admin-auth.service';
@@ -25,7 +25,7 @@ import { AdminAuthService } from '../../core/services/admin-auth.service';
     LucideShoppingBag,
     LucideTruck,
     RelatedCakesComponent,
-    TrustStripComponent
+    DetailExtrasComponent
   ],
   templateUrl: './menu-item-detail.component.html'
 })

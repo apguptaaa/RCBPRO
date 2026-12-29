@@ -1,8 +1,13 @@
 import { Component, HostListener, inject, input, signal } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Location } from '@angular/common';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { filter, map } from 'rxjs';
 import { StoreService } from '../../core/services/store.service';
 import { AdminAuthService } from '../../core/services/admin-auth.service';
 import {
+  LucideArrowLeft,
+  LucideMenu,
   LucidePhone,
   LucideSearch,
   LucideUserRound,
@@ -16,6 +21,8 @@ import { CakeSearchService } from '../../core/services/cake-search.service';
   selector: 'app-header',
   standalone: true,
   imports: [
+    LucideArrowLeft,
+    LucideMenu,
     LucidePhone,
     LucideSearch,
     LucideUserRound,
@@ -89,6 +96,26 @@ export class HeaderComponent {
   }
   readonly accountMenuOpen = signal(false);
   private readonly router = inject(Router);
+  private readonly location = inject(Location);
+
+  /** The back arrow shows on every page except the home page. */
+  readonly showBack = toSignal(
+    this.router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+      map(event => event.urlAfterRedirects.split(/[?#]/)[0] !== '/')
+    ),
+    { initialValue: false }
+  );
+
+  goBack(): void {
+    // navigationId is 1 when this page was opened directly, so there is no in-app page to return to.
+    const state = this.location.getState() as { navigationId?: number } | null;
+    if ((state?.navigationId ?? 1) > 1) {
+      this.location.back();
+    } else {
+      void this.router.navigateByUrl('/');
+    }
+  }
 
   @HostListener('document:click')
   closeAccountMenu(): void {

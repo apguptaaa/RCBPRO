@@ -48,8 +48,15 @@
       </div>
       }
 
+      @if (!preview() && filteredItems().length) {
+        <!-- Not sticky or z-indexed: that would trap the popup underneath the header. -->
+        <div class="mt-4">
+          <app-cake-filter [items]="filteredItems()" [hasAddOns]="hasAddOns" [(filters)]="filters" [(sort)]="sort" />
+        </div>
+      }
+
       @if (displayedItems().length) {
-        <div id="menu-items" class="scroll-mt-24 mt-4 grid grid-cols-1 gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
+        <div id="menu-items" class="scroll-mt-24 mt-4 grid grid-cols-2 gap-x-3 gap-y-5 sm:mt-6 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
           @for (item of displayedItems(); track item.catalogueId) {
             <article
               role="link"
@@ -58,46 +65,30 @@
               (click)="openItem(item)"
               (keydown.enter)="openItem(item)"
               (keydown.space)="$event.preventDefault(); openItem(item)"
-              class="group cursor-pointer overflow-hidden rounded-2xl border border-cocoa/10 bg-cream shadow-sm transition hover:-translate-y-0.5 hover:border-caramel/40 hover:shadow-card sm:rounded-3xl">
-              <div class="flex min-h-36 flex-row-reverse sm:block">
-                <div class="h-32 w-32 shrink-0 overflow-hidden bg-sand sm:h-auto sm:w-full sm:aspect-[1.65/1]">
-                  <img
-                    [src]="item.imageUrl"
-                    [alt]="item.name"
-                    class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                    loading="lazy" />
-                </div>
-                <div class="flex min-w-0 flex-1 flex-col p-3 sm:p-4">
-                  <p class="text-[9px] font-bold uppercase tracking-[.12em] text-caramel sm:text-[10px]">
-                    {{ item.category }}@if (item.subcategory) { <span> · {{ item.subcategory }}</span> }
-                  </p>
-                  <h3 class="mt-1 line-clamp-2 font-display text-base font-bold leading-tight text-espresso sm:text-lg">
-                    {{ item.name }}
-                  </h3>
-                  @if (item.description) {
-                    <p class="mt-1 line-clamp-2 text-xs leading-5 text-cocoa/60 sm:text-sm">{{ item.description }}</p>
-                  }
-                  <div class="mt-auto flex items-end justify-between gap-2 pt-3">
-                    <div class="min-w-0">
-                      <p class="text-[10px] text-cocoa/50">From</p>
-                      <strong class="text-sm text-cocoa sm:text-base">
-                        {{ lowestPrice(item) | currency:'INR':'symbol':'1.0-0':'en-IN' }}
-                      </strong>
-                    </div>
-                    <span
-                      aria-hidden="true"
-                      class="shrink-0 rounded-full border border-caramel/40 bg-white px-3 py-2 text-[10px] font-extrabold uppercase tracking-wider text-caramel transition group-hover:bg-caramel group-hover:text-white sm:px-4 sm:text-xs">
-                      View options
-                    </span>
-                  </div>
-                </div>
+              class="group flex min-w-0 cursor-pointer flex-col overflow-hidden rounded-2xl border border-cocoa/10 bg-cream shadow-sm transition hover:-translate-y-1 hover:border-caramel/40 hover:shadow-card">
+              <div class="aspect-square w-full overflow-hidden bg-sand">
+                <img
+                  [src]="item.imageUrl"
+                  [alt]="item.name"
+                  class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  loading="lazy" />
+              </div>
+              <div class="flex flex-1 flex-col p-2.5 sm:p-4">
+                <h3 class="line-clamp-2 text-xs font-semibold leading-4 text-espresso sm:text-base sm:leading-5">
+                  {{ item.name }}
+                </h3>
+                <p class="mt-1 truncate text-[10px] font-bold uppercase tracking-wide text-caramel">{{ item.category }}</p>
+                <p class="mt-auto pt-2 text-[10px] text-cocoa/50">
+                  From
+                  <strong class="text-base text-cocoa">{{ lowestPrice(item) | currency:'INR':'symbol':'1.0-0':'en-IN' }}</strong>
+                </p>
               </div>
             </article>
           }
         </div>
       } @else {
         <p id="menu-items" class="mt-8 rounded-3xl border border-dashed border-cocoa/20 bg-cream px-6 py-12 text-center text-sm text-cocoa/60">
-          {{ query() ? 'No menu items match “' + query() + '”.' : 'No menu items are available in this category.' }}
+          {{ filteredItems().length ? 'No cakes match these filters. Open Filter and tap Reset all.' : query() ? 'No menu items match “' + query() + '”.' : 'No menu items are available in this category.' }}
         </p>
       }
 

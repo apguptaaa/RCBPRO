@@ -1,11 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { StoreService } from '../../core/services/store.service';
-import { LucideCheck, LucideArrowRight } from '@lucide/angular';
+import { LucideCheck } from '@lucide/angular';
 
 @Component({
   selector: 'app-custom-order-banner',
   standalone: true,
-  imports: [LucideCheck, LucideArrowRight],
+  imports: [LucideCheck],
   templateUrl: './custom-order-banner.component.html'
 })
 export class CustomOrderBannerComponent {

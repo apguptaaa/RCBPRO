@@ -1,6 +1,26 @@
 <header class="sticky top-0 z-40 border-b border-cocoa/10 bg-cream/95 backdrop-blur-xl">
   <div class="mx-auto flex h-16 max-w-7xl items-center gap-0 px-3 sm:h-20 sm:gap-5 md:gap-3 xl:gap-5 sm:px-6 lg:px-8">
 
+    <!-- Back button (every page except home) -->
+    @if (showBack()) {
+      <button
+        type="button"
+        (click)="goBack()"
+        class="-ml-1 shrink-0 rounded-full p-1.5 text-espresso hover:bg-sand/60"
+        aria-label="Go back">
+        <svg lucideArrowLeft [size]="23"></svg>
+      </button>
+    }
+
+    <!-- Menu button (phone screens) -->
+    <button
+      type="button"
+      (click)="store.mobileOpen.set(true)"
+      class="-ml-1 mr-1 shrink-0 rounded-full p-1.5 hover:bg-sand/60 md:hidden"
+      aria-label="Open menu">
+      <svg lucideMenu [size]="23"></svg>
+    </button>
+
     <!-- Logo -->
     <a routerLink="/" class="mr-auto flex min-w-0 flex-1 items-center gap-1.5 sm:flex-none sm:gap-2 lg:mr-4">
       <span class="relative shrink-0">
@@ -122,7 +142,7 @@
   </div>
 
   <!-- Category menu. Dropdowns open on hover or keyboard focus (tablet and desktop). -->
-  <nav class="border-t border-cocoa/10 bg-white" aria-label="Cake categories">
+  <nav class="hidden border-t border-cocoa/10 bg-white md:block" aria-label="Cake categories">
     <ul class="hide-scrollbar mx-auto flex max-w-7xl gap-5 overflow-x-auto px-4 text-xs font-bold uppercase text-cocoa md:flex-wrap md:justify-center md:overflow-visible">
       @if (newYearSeason()) {
         <li><a routerLink="/cakes" class="block whitespace-nowrap py-3 font-extrabold text-red-700">New Year</a></li>
