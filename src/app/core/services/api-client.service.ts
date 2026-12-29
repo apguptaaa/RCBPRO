@@ -44,6 +44,16 @@ export class ApiClientService {
     return this.request<void>(path, 'DELETE');
   }
 
+  async postFormData<T>(path: string, formData: FormData): Promise<T> {
+    const token = this.getToken();
+    const response = await fetch(`${API_BASE}${path}`, {
+      method: 'POST',
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+      body: formData
+    });
+    return this.parseResponse<T>(response);
+  }
+
   private async request<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
     const token = this.getToken();
     const response = await fetch(`${API_BASE}${path}`, {
@@ -54,6 +64,10 @@ export class ApiClientService {
       },
       ...(body === undefined ? {} : { body: JSON.stringify(body) })
     });
+    return this.parseResponse<T>(response);
+  }
+
+  private async parseResponse<T>(response: Response): Promise<T> {
     const responseText = response.status === 204 ? '' : await response.text();
     let responseBody: ApiErrorBody | null = null;
     if (responseText) {

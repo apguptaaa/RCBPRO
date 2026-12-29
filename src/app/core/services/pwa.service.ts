@@ -31,7 +31,9 @@ export class PwaService {
   readonly updateAvailable = signal(false);
   readonly canPromptInstall = computed(() => Boolean(this.deferredPrompt()));
   readonly showIosHint = computed(() => this.isIos && !this.installed() && !this.canPromptInstall());
-  readonly showInstallBanner = computed(() => !this.installed() && !this.dismissed());
+  readonly showInstallBanner = computed(
+    () => !this.installed() && !this.dismissed() && (this.canPromptInstall() || this.showIosHint())
+  );
   readonly showUpdateBanner = computed(() => this.updateAvailable() && !this.updateDismissed());
 
   constructor() {

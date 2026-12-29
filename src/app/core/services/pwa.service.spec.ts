@@ -31,12 +31,12 @@ describe('PwaService', () => {
     expect(window.__rcbInstallPrompt).toBeNull();
   });
 
-  it('shows the install notification even before beforeinstallprompt fires', () => {
+  it('hides the install button until beforeinstallprompt is available', () => {
     TestBed.configureTestingModule({ providers: [PwaService] });
     const service = TestBed.inject(PwaService);
 
     expect(service.canPromptInstall()).toBe(false);
-    expect(service.showInstallBanner()).toBe(true);
+    expect(service.showInstallBanner()).toBe(false);
   });
 
   it('captures beforeinstallprompt and installs on user acceptance', async () => {

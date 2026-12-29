@@ -14,6 +14,7 @@ import { AdminReview, ReviewDraft } from '../../core/data/review.models';
 import { ReviewDataService } from '../../core/services/review-data.service';
 import { TrashEntry, TrashEntityType } from '../../core/data/trash.models';
 import { DEFAULT_FLAVOURS } from '../../core/data/catalog.data';
+import { formatBytes } from '../../core/utils/image-optimizer';
 
 type AdminSection = 'products' | 'categories' | 'addons' | 'banners' | 'orders' | 'reviews' | 'trash';
 
@@ -576,8 +577,8 @@ export class AdminDashboardComponent implements OnInit {
       input.value = '';
       return;
     }
-    if (file.size > 5 * 1024 * 1024) {
-      this.error.set('Image must be 5 MB or smaller.');
+    if (file.size > 15 * 1024 * 1024) {
+      this.error.set('Image must be 15 MB or smaller.');
       input.value = '';
       return;
     }
@@ -585,14 +586,20 @@ export class AdminDashboardComponent implements OnInit {
     this.error.set('');
     this.saving.set(true);
     try {
-      const image = await this.data.uploadImage(file);
-      if (target === 'product') this.productDraft.image = image;
-      if (target === 'category') this.categoryDraft.image = image;
-      if (target === 'subcategory') this.subcategoryDraft.image = image;
-      if (target === 'addon') this.addonDraft.image = image;
-      if (target === 'banner') this.bannerDraft.image = image;
-      if (target === 'review') this.reviewDraft.avatar = image;
-      this.store.toast.set('Image ready. Save the form to upload it.');
+      const result = await this.data.uploadImage(file, target);
+      if (target === 'product') this.productDraft.image = result.url;
+      if (target === 'category') this.categoryDraft.image = result.url;
+      if (target === 'subcategory') this.subcategoryDraft.image = result.url;
+      if (target === 'addon') this.addonDraft.image = result.url;
+      if (target === 'banner') this.bannerDraft.image = result.url;
+      if (target === 'review') this.reviewDraft.avatar = result.url;
+      const savedPct = result.originalBytes > result.optimizedBytes
+        ? Math.round((1 - result.optimizedBytes / result.originalBytes) * 100)
+        : 0;
+      const detail = savedPct > 0
+        ? `Image optimized & uploaded: ${formatBytes(result.originalBytes)} → ${formatBytes(result.optimizedBytes)} (${savedPct}% smaller).`
+        : `Image uploaded (${formatBytes(result.optimizedBytes)}).`;
+      this.store.toast.set(detail);
     } catch (error) {
       this.error.set(this.errorMessage(error));
     } finally {

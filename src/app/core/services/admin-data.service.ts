@@ -5,6 +5,18 @@ import {
 } from '../data/admin-catalog.models';
 import { ApiClientService } from './api-client.service';
 import { TrashEntry, TrashEntityType } from '../data/trash.models';
+import {
+  IMAGE_MAX_DIMENSIONS,
+  ImageUploadTarget,
+  optimizeImageForUpload
+} from '../utils/image-optimizer';
+
+export interface UploadedImageResult {
+  url: string;
+  originalBytes: number;
+  optimizedBytes: number;
+  format: string;
+}
 
 export interface CatalogData {
   products: AdminProduct[];
@@ -88,40 +100,28 @@ export class AdminDataService {
     return this.api.delete(`/admin/banners/${encodeURIComponent(id)}`);
   }
 
-  async uploadImage(file: File): Promise<string> {
-    const dataUrl = await this.readImage(file);
-    return this.compressImage(dataUrl);
-  }
-
-  private readImage(file: File): Promise<string> {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => typeof reader.result === 'string'
-        ? resolve(reader.result)
-        : reject(new Error('The image could not be read.'));
-      reader.onerror = () => reject(new Error('The image could not be read.'));
-      reader.readAsDataURL(file);
+  async uploadImage(file: File, target: ImageUploadTarget = 'product'): Promise<UploadedImageResult> {
+    const optimized = await optimizeImageForUpload(file, {
+      maxDimension: IMAGE_MAX_DIMENSIONS[target]
     });
-  }
+    if (optimized.file.size > 5 * 1024 * 1024) {
+      throw new Error('Optimized image must be 5 MB or smaller.');
+    }
 
-  private compressImage(dataUrl: string): Promise<string> {
-    return new Promise((resolve, reject) => {
-      const image = new Image();
-      image.onload = () => {
-        const scale = Math.min(1, 1200 / Math.max(image.naturalWidth, image.naturalHeight));
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
-        canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
-        const context = canvas.getContext('2d');
-        if (!context) {
-          reject(new Error('Image processing is unavailable in this browser.'));
-          return;
-        }
-        context.drawImage(image, 0, 0, canvas.width, canvas.height);
-        resolve(canvas.toDataURL('image/jpeg', 0.78));
-      };
-      image.onerror = () => reject(new Error('The selected file is not a valid image.'));
-      image.src = dataUrl;
-    });
+    const formData = new FormData();
+    formData.append('image', optimized.file);
+    const response = await this.api.postFormData<{
+      url: string;
+      publicId: string;
+      format: string;
+      bytes: number;
+    }>('/admin/uploads/image', formData);
+
+    return {
+      url: response.url,
+      originalBytes: optimized.originalBytes,
+      optimizedBytes: Math.min(optimized.optimizedBytes, response.bytes || optimized.optimizedBytes),
+      format: response.format || optimized.format
+    };
   }
 }
