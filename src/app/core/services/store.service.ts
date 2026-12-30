@@ -47,6 +47,12 @@ export class StoreService {
   readonly catalogError = signal('');
   /** Only what the admin panel saved, without the built-in sample data. */
   readonly adminCategories = signal<{ name: string; image: string }[]>([]);
+  /** Admin panel data used by the menu pages. */
+  readonly adminCatalog = signal<{
+    categories: string[];
+    subcategories: { name: string; parent: string }[];
+    products: Product[];
+  }>({ categories: [], subcategories: [], products: [] });
 
   // ── Overlay state ────────────────────────────────────────────────────────
   readonly mobileOpen = signal(false);
@@ -157,6 +163,14 @@ export class StoreService {
       }
       this.categories.set([...categoriesByName.values()]);
       this.adminCategories.set(categories.map(({ name, image }) => ({ name, image })));
+      this.adminCatalog.set({
+        categories: categories.map(category => category.name),
+        subcategories: subcategories.flatMap(sub => {
+          const parent = categories.find(category => category.id === sub.categoryId);
+          return parent ? [{ name: sub.name, parent: parent.name }] : [];
+        }),
+        products: apiProducts
+      });
       this.addons.set(addons);
       this.banners.set(banners);
       this.catalogError.set('');

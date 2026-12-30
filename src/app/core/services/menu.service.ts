@@ -1,7 +1,8 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { MenuCategory, MenuData, MenuItem, MenuModifierGroup } from '../models/menu.model';
+import { StoreService } from './store.service';
 
 const EMPTY_MENU: MenuData = {
   categories: [],
@@ -24,13 +25,55 @@ export function matchesQuery(item: MenuItem, query: string): boolean {
 export class MenuService {
   private readonly http = inject(HttpClient);
   private loading?: Promise<void>;
-  readonly data = signal<MenuData>(EMPTY_MENU);
+  private readonly store = inject(StoreService);
+  private readonly fileMenu = signal<MenuData>(EMPTY_MENU);
+  /** menu.json plus whatever was added in the admin panel. */
+  readonly data = computed<MenuData>(() => {
+    const menu = this.fileMenu();
+    if (!menu.categories.length) return menu;
+    const admin = this.store.adminCatalog();
+    const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+
+    const categories = [...menu.categories];
+    for (const name of admin.categories) {
+      if (categories.some(category => same(category.name, name))) continue;
+      categories.push({
+        id: name,
+        name,
+        subcategories: admin.subcategories
+          .filter(sub => same(sub.parent, name))
+          .map(sub => ({ id: sub.name, name: sub.name }))
+      });
+    }
+
+    const added: MenuItem[] = admin.products
+      .filter(product => !menu.items.some(item => same(item.name, product.name)))
+      .map(product => {
+        const sub = admin.subcategories.find(item => same(item.name, product.category));
+        const category = sub?.parent ?? product.category;
+        return {
+          catalogueId: `db-${product.id}`,
+          name: product.name,
+          category: categories.find(item => same(item.name, category))?.name ?? category,
+          subcategory: sub?.name ?? product.subcategory ?? '',
+          description: product.description,
+          imageUrl: product.image,
+          taxPercent: 0,
+          gstType: '',
+          foodType: product.veg ? 'Veg' : '',
+          variants: [{ variantId: `db-${product.id}`, name: 'Regular', price: product.price }],
+          modifierGroupIds: []
+        };
+      });
+
+    return { ...menu, categories, items: [...menu.items, ...added] };
+  });
   readonly activeCategory = signal('All');
 
   load(): Promise<void> {
     if (!this.loading) {
       this.loading = firstValueFrom(this.http.get<MenuData>('/menu.json'))
-        .then(menu => this.data.set(menu))
+        .then(menu => this.fileMenu.set(menu))
         .catch(error => {
           this.loading = undefined;
           throw error;
