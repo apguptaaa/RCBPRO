@@ -36,6 +36,9 @@
           [class]="section() === 'reviews' ? 'flex items-center gap-2 rounded-xl bg-cocoa px-3 py-3 text-left text-xs font-bold text-white shadow-sm sm:text-sm' : 'flex items-center gap-2 rounded-xl px-3 py-3 text-left text-xs font-semibold text-cocoa hover:bg-sand sm:text-sm'">
           <svg lucideStar [size]="18"></svg><span>Reviews</span>
         </button>
+        <button (click)="openSection('content')" [class]="section() === 'content' ? 'flex items-center gap-2 rounded-xl bg-cocoa px-3 py-3 text-left text-xs font-bold text-white sm:text-sm' : 'flex items-center gap-2 rounded-xl px-3 py-3 text-left text-xs font-semibold text-cocoa hover:bg-sand sm:text-sm'">
+          <svg lucidePencil [size]="18"></svg><span>Page text</span>
+        </button>
         <button (click)="openSection('trash')" [attr.aria-current]="section() === 'trash' ? 'page' : null"
           [class]="section() === 'trash' ? 'flex items-center gap-2 rounded-xl bg-cocoa px-3 py-3 text-left text-xs font-bold text-white shadow-sm sm:text-sm' : 'flex items-center gap-2 rounded-xl px-3 py-3 text-left text-xs font-semibold text-cocoa hover:bg-sand sm:text-sm'">
           <svg lucideTrash2 [size]="18"></svg><span>Trash</span>
@@ -65,8 +68,10 @@
       <p class="mt-4 rounded-xl border border-red-300 bg-red-50 p-3 text-sm text-red-800" role="alert">{{ error() }}</p>
     }
     @if (loading()) {
-      <div class="mt-8 rounded-2xl bg-white/70 p-10 text-center text-sm text-cocoa/60">Loading dashboard data…</div>
+      <app-shimmer />
     } @else {
+      @if (section() === 'content') { <app-content-editor /> }
+
       @if (section() === 'reviews') {
         <div class="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(300px,.7fr)]">
           <section class="rounded-2xl border border-cocoa/10 bg-white/70 p-4 shadow-soft sm:p-5">
@@ -117,16 +122,21 @@
                 @for (rating of [5, 4, 3, 2, 1]; track rating) { <option [ngValue]="rating">{{ rating }} / 5</option> }
               </select>
             </label>
-            <label class="block text-xs font-bold text-cocoa">Avatar URL
-              <input [(ngModel)]="reviewDraft.avatar" name="reviewAvatar" maxlength="7000000" class="admin-field" />
-            </label>
-            <label class="block text-xs font-bold text-cocoa">Upload avatar
-              <input (change)="uploadImage($event, 'review')" type="file" accept="image/*" class="admin-field file:mr-3 file:rounded-lg file:border-0 file:bg-sand file:px-3 file:py-1.5" />
+            <label class="block text-xs font-bold text-cocoa">Review avatar
+              <span class="mt-1 flex items-center gap-2">
+                <input (change)="selectImage($event, 'review')" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="admin-field min-w-0 flex-1 file:mr-3 file:rounded-lg file:border-0 file:bg-sand file:px-3 file:py-1.5" />
+                <button type="button" (click)="showImagePreview(imagePreviewSource('review', reviewDraft.avatar), reviewDraft.name || 'Review avatar preview')" [disabled]="!imagePreviewSource('review', reviewDraft.avatar)" aria-label="Preview review avatar" title="Preview image" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-cocoa/15 text-cocoa transition hover:bg-sand/50 disabled:cursor-not-allowed disabled:opacity-40">
+                  <svg lucideEye [size]="18"></svg>
+                </button>
+              </span>
+              <span class="mt-1 block text-xs font-normal text-cocoa/55">
+                {{ selectedImageName('review') ? 'Selected: ' + selectedImageName('review') + ' · compresses and uploads on save.' : 'Optional. Select a file to replace the current avatar.' }}
+              </span>
             </label>
             <label class="flex items-center gap-2 text-sm font-semibold text-cocoa"><input [(ngModel)]="reviewDraft.active" name="reviewActive" type="checkbox" class="h-4 w-4 accent-cocoa" /> Published</label>
             <div class="flex gap-2">
               <button [disabled]="saving()" class="flex-1 rounded-xl bg-cocoa px-4 py-3 text-sm font-bold text-cream disabled:opacity-50">Save review</button>
-              <button type="button" (click)="reviewDraft = emptyReview()" class="rounded-xl border border-cocoa/15 px-4 py-3 text-sm font-semibold text-cocoa">Clear</button>
+              <button type="button" (click)="clearReviewDraft()" class="rounded-xl border border-cocoa/15 px-4 py-3 text-sm font-semibold text-cocoa">Clear</button>
             </div>
           </form>
         </div>
@@ -348,15 +358,15 @@
                   </label>
                 </div>
                 <aside class="space-y-4">
-                  <label class="block text-xs font-bold text-cocoa">Image URL
-                    <input [(ngModel)]="productDraft.image" name="productImage" type="text" required placeholder="Paste an image URL or upload below" class="admin-field" />
-                  </label>
-                  <label class="block text-xs font-bold text-cocoa">Upload image
+                  <label class="block text-xs font-bold text-cocoa">Product image
                     <span class="mt-1 flex items-center gap-2">
-                      <input (change)="uploadImage($event, 'product')" type="file" accept="image/*" class="admin-field min-w-0 flex-1 file:mr-3 file:rounded-lg file:border-0 file:bg-sand file:px-3 file:py-1.5" />
-                      <button type="button" (click)="showImagePreview(productDraft.image, productDraft.name || 'Cake image preview')" [disabled]="!productDraft.image" aria-label="Preview cake image" title="Preview image" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-cocoa/15 text-cocoa transition hover:bg-sand/50 disabled:cursor-not-allowed disabled:opacity-40">
+                      <input (change)="selectImage($event, 'product')" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="admin-field min-w-0 flex-1 file:mr-3 file:rounded-lg file:border-0 file:bg-sand file:px-3 file:py-1.5" />
+                      <button type="button" (click)="showImagePreview(imagePreviewSource('product', productDraft.image), productDraft.name || 'Cake image preview')" [disabled]="!imagePreviewSource('product', productDraft.image)" aria-label="Preview cake image" title="Preview image" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-cocoa/15 text-cocoa transition hover:bg-sand/50 disabled:cursor-not-allowed disabled:opacity-40">
                         <svg lucideEye [size]="18"></svg>
                       </button>
+                    </span>
+                    <span class="mt-1 block text-xs font-normal text-cocoa/55">
+                      {{ selectedImageName('product') ? 'Selected: ' + selectedImageName('product') + ' · compresses and uploads on save.' : productDraft.image ? 'Choose a file to replace the current image, or keep it as-is.' : 'Choose an image. It will be compressed and uploaded when you save.' }}
                     </span>
                   </label>
                 </aside>
@@ -439,15 +449,15 @@
                   </label>
                 </div>
                 <aside class="space-y-4">
-                  <label class="block text-xs font-bold text-cocoa">Image URL
-                    <input [(ngModel)]="categoryDraft.image" name="categoryImage" type="text" required placeholder="Paste an image URL or upload below" class="admin-field" />
-                  </label>
-                  <label class="block text-xs font-bold text-cocoa">Upload image
+                  <label class="block text-xs font-bold text-cocoa">Category image
                     <span class="mt-1 flex items-center gap-2">
-                      <input (change)="uploadImage($event, 'category')" type="file" accept="image/*" class="admin-field min-w-0 flex-1 file:mr-3 file:rounded-lg file:border-0 file:bg-sand file:px-3 file:py-1.5" />
-                      <button type="button" (click)="showImagePreview(categoryDraft.image, categoryDraft.name || 'Category image preview')" [disabled]="!categoryDraft.image" aria-label="Preview category image" title="Preview image" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-cocoa/15 text-cocoa transition hover:bg-sand/50 disabled:cursor-not-allowed disabled:opacity-40">
+                      <input (change)="selectImage($event, 'category')" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="admin-field min-w-0 flex-1 file:mr-3 file:rounded-lg file:border-0 file:bg-sand file:px-3 file:py-1.5" />
+                      <button type="button" (click)="showImagePreview(imagePreviewSource('category', categoryDraft.image), categoryDraft.name || 'Category image preview')" [disabled]="!imagePreviewSource('category', categoryDraft.image)" aria-label="Preview category image" title="Preview image" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-cocoa/15 text-cocoa transition hover:bg-sand/50 disabled:cursor-not-allowed disabled:opacity-40">
                         <svg lucideEye [size]="18"></svg>
                       </button>
+                    </span>
+                    <span class="mt-1 block text-xs font-normal text-cocoa/55">
+                      {{ selectedImageName('category') ? 'Selected: ' + selectedImageName('category') + ' · compresses and uploads on save.' : categoryDraft.image ? 'Choose a file to replace the current image, or keep it as-is.' : 'Choose an image. It will be compressed and uploaded when you save.' }}
                     </span>
                   </label>
                 </aside>
@@ -493,15 +503,15 @@
                   </label>
                 </div>
                 <aside class="space-y-4">
-                  <label class="block text-xs font-bold text-cocoa">Image URL <span class="font-normal text-cocoa/50">(optional)</span>
-                    <input [(ngModel)]="subcategoryDraft.image" name="subcategoryImage" type="text" placeholder="Uses parent image if blank" class="admin-field" />
-                  </label>
-                  <label class="block text-xs font-bold text-cocoa">Upload image
+                  <label class="block text-xs font-bold text-cocoa">Subcategory image <span class="font-normal text-cocoa/50">(optional)</span>
                     <span class="mt-1 flex items-center gap-2">
-                      <input (change)="uploadImage($event, 'subcategory')" type="file" accept="image/*" class="admin-field min-w-0 flex-1 file:mr-3 file:rounded-lg file:border-0 file:bg-sand file:px-3 file:py-1.5" />
-                      <button type="button" (click)="showImagePreview(subcategoryDraft.image || categories().find(item => item.id === subcategoryDraft.categoryId)?.image, subcategoryDraft.name || 'Subcategory image preview')" [disabled]="!subcategoryDraft.image && !categories().find(item => item.id === subcategoryDraft.categoryId)?.image" aria-label="Preview subcategory image" title="Preview image" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-cocoa/15 text-cocoa transition hover:bg-sand/50 disabled:cursor-not-allowed disabled:opacity-40">
+                      <input (change)="selectImage($event, 'subcategory')" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="admin-field min-w-0 flex-1 file:mr-3 file:rounded-lg file:border-0 file:bg-sand file:px-3 file:py-1.5" />
+                      <button type="button" (click)="showImagePreview(imagePreviewSource('subcategory', subcategoryDraft.image || categories().find(item => item.id === subcategoryDraft.categoryId)?.image), subcategoryDraft.name || 'Subcategory image preview')" [disabled]="!imagePreviewSource('subcategory', subcategoryDraft.image || categories().find(item => item.id === subcategoryDraft.categoryId)?.image)" aria-label="Preview subcategory image" title="Preview image" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-cocoa/15 text-cocoa transition hover:bg-sand/50 disabled:cursor-not-allowed disabled:opacity-40">
                         <svg lucideEye [size]="18"></svg>
                       </button>
+                    </span>
+                    <span class="mt-1 block text-xs font-normal text-cocoa/55">
+                      {{ selectedImageName('subcategory') ? 'Selected: ' + selectedImageName('subcategory') + ' · compresses and uploads on save.' : 'Select a file to replace the parent image, or leave blank to use it.' }}
                     </span>
                   </label>
                 </aside>
@@ -614,15 +624,15 @@
                   </label>
                 </div>
                 <aside class="space-y-4">
-                  <label class="block text-xs font-bold text-cocoa">Image URL <span class="font-normal text-cocoa/50">(optional)</span>
-                    <input [(ngModel)]="addonDraft.image" name="addonImage" type="text" placeholder="Paste an image URL or upload below" class="admin-field" />
-                  </label>
-                  <label class="block text-xs font-bold text-cocoa">Upload image
+                  <label class="block text-xs font-bold text-cocoa">Add-on image <span class="font-normal text-cocoa/50">(optional)</span>
                     <span class="mt-1 flex items-center gap-2">
-                      <input (change)="uploadImage($event, 'addon')" type="file" accept="image/*" class="admin-field min-w-0 flex-1 file:mr-3 file:rounded-lg file:border-0 file:bg-sand file:px-3 file:py-1.5" />
-                      <button type="button" (click)="showImagePreview(addonDraft.image, addonDraft.name || 'Add-on image preview')" [disabled]="!addonDraft.image" aria-label="Preview add-on image" title="Preview image" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-cocoa/15 text-cocoa transition hover:bg-sand/50 disabled:cursor-not-allowed disabled:opacity-40">
+                      <input (change)="selectImage($event, 'addon')" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="admin-field min-w-0 flex-1 file:mr-3 file:rounded-lg file:border-0 file:bg-sand file:px-3 file:py-1.5" />
+                      <button type="button" (click)="showImagePreview(imagePreviewSource('addon', addonDraft.image), addonDraft.name || 'Add-on image preview')" [disabled]="!imagePreviewSource('addon', addonDraft.image)" aria-label="Preview add-on image" title="Preview image" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-cocoa/15 text-cocoa transition hover:bg-sand/50 disabled:cursor-not-allowed disabled:opacity-40">
                         <svg lucideEye [size]="18"></svg>
                       </button>
+                    </span>
+                    <span class="mt-1 block text-xs font-normal text-cocoa/55">
+                      {{ selectedImageName('addon') ? 'Selected: ' + selectedImageName('addon') + ' · compresses and uploads on save.' : 'Select a file to replace the current image, or leave blank.' }}
                     </span>
                   </label>
                 </aside>
@@ -701,15 +711,15 @@
                   </label>
                 </div>
                 <aside class="space-y-4">
-                  <label class="block text-xs font-bold text-cocoa">Image URL
-                    <input [(ngModel)]="bannerDraft.image" name="bannerImage" type="text" required placeholder="Paste an image URL or upload below" class="admin-field" />
-                  </label>
-                  <label class="block text-xs font-bold text-cocoa">Upload image
+                  <label class="block text-xs font-bold text-cocoa">Banner image
                     <span class="mt-1 flex items-center gap-2">
-                      <input (change)="uploadImage($event, 'banner')" type="file" accept="image/*" class="admin-field min-w-0 flex-1 file:mr-3 file:rounded-lg file:border-0 file:bg-sand file:px-3 file:py-1.5" />
-                      <button type="button" (click)="showImagePreview(bannerDraft.image, bannerDraft.title || 'Banner image preview')" [disabled]="!bannerDraft.image" aria-label="Preview banner image" title="Preview image" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-cocoa/15 text-cocoa transition hover:bg-sand/50 disabled:cursor-not-allowed disabled:opacity-40">
+                      <input (change)="selectImage($event, 'banner')" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="admin-field min-w-0 flex-1 file:mr-3 file:rounded-lg file:border-0 file:bg-sand file:px-3 file:py-1.5" />
+                      <button type="button" (click)="showImagePreview(imagePreviewSource('banner', bannerDraft.image), bannerDraft.title || 'Banner image preview')" [disabled]="!imagePreviewSource('banner', bannerDraft.image)" aria-label="Preview banner image" title="Preview image" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-cocoa/15 text-cocoa transition hover:bg-sand/50 disabled:cursor-not-allowed disabled:opacity-40">
                         <svg lucideEye [size]="18"></svg>
                       </button>
+                    </span>
+                    <span class="mt-1 block text-xs font-normal text-cocoa/55">
+                      {{ selectedImageName('banner') ? 'Selected: ' + selectedImageName('banner') + ' · compresses and uploads on save.' : bannerDraft.image ? 'Choose a file to replace the current image, or keep it as-is.' : 'Choose an image. It will be compressed and uploaded when you save.' }}
                     </span>
                   </label>
                 </aside>
@@ -775,6 +785,7 @@
           <button type="button" (click)="openSection('banners')" [class]="section() === 'banners' ? 'flex items-center gap-3 rounded-xl bg-cocoa px-3 py-3 text-left text-sm font-bold text-white' : 'flex items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-cocoa transition hover:bg-sand/50'"><svg lucideImage [size]="18"></svg>Banners</button>
           <button type="button" (click)="openSection('orders')" [class]="section() === 'orders' ? 'flex items-center gap-3 rounded-xl bg-cocoa px-3 py-3 text-left text-sm font-bold text-white' : 'flex items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-cocoa transition hover:bg-sand/50'"><svg lucideClipboardList [size]="18"></svg>Requests</button>
           <button type="button" (click)="openSection('reviews')" [class]="section() === 'reviews' ? 'flex items-center gap-3 rounded-xl bg-cocoa px-3 py-3 text-left text-sm font-bold text-white' : 'flex items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-cocoa transition hover:bg-sand/50'"><svg lucideStar [size]="18"></svg>Reviews</button>
+          <button type="button" (click)="openSection('content')" [class]="section() === 'content' ? 'flex items-center gap-3 rounded-xl bg-cocoa px-3 py-3 text-left text-sm font-bold text-white' : 'flex items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-cocoa'"><svg lucidePencil [size]="18"></svg>Page text</button>
           <button type="button" (click)="openSection('trash')" [class]="section() === 'trash' ? 'flex items-center gap-3 rounded-xl bg-cocoa px-3 py-3 text-left text-sm font-bold text-white' : 'flex items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-cocoa transition hover:bg-sand/50'"><svg lucideTrash2 [size]="18"></svg>Trash</button>
         </nav>
       </div>

@@ -16,26 +16,26 @@
         <!-- Eyebrow badge -->
         <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-cocoa/15 bg-white/45 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.18em] text-cocoa backdrop-blur sm:px-4 sm:py-2 sm:text-xs">
           <span class="h-1.5 w-1.5 rounded-full bg-caramel sm:h-2 sm:w-2"></span>
-          Gwalior's fresh, eggless cake studio
+          {{ content.t('home.badge') }}
         </div>
 
         <!-- Headline -->
         <h1 class="font-display font-bold leading-[1.02] tracking-tight text-espresso
           text-[2.4rem] min-[380px]:text-5xl sm:text-6xl lg:text-[72px]">
-          Every celebration
-          <span class="italic text-caramel"> deserves a cake.</span>
+          {{ content.t('home.title') }}
+          <span class="italic text-caramel"> {{ content.t('home.titleAccent') }}</span>
         </h1>
 
         <!-- Sub-headline -->
         <p class="mt-5 max-w-xl text-sm leading-7 text-cocoa/70 sm:text-base lg:text-lg">
-          Freshly made to order. 100% eggless. Made with love and delivered across Gwalior.
+          {{ content.t('home.subtitle') }}
         </p>
 
         <div class="mt-6 flex flex-wrap gap-3">
           <a
             href="#shop"
             class="inline-flex min-h-12 items-center justify-center rounded-xl bg-cocoa px-5 py-3 text-sm font-bold text-cream transition hover:bg-espresso">
-            Shop Now
+            {{ content.t('home.button') }}
           </a>
           <!-- <a
             routerLink="/customize"
@@ -56,7 +56,7 @@
           class="mt-5 flex max-w-2xl flex-col rounded-2xl bg-white p-2 shadow-soft sm:flex-row sm:items-center lg:mt-7">
           <div class="flex items-center gap-3 border-b border-cocoa/10 px-3 py-3 sm:w-44 sm:border-b-0 sm:border-r sm:py-1">
             <svg lucideMapPin [size]="18" [class]="'shrink-0 text-caramel'"></svg>
-            <span class="text-sm font-semibold">Gwalior only</span>
+            <span class="text-sm font-semibold">{{ content.t('home.location') }}</span>
           </div>
           <div class="flex flex-1 items-center gap-3 px-3 py-3">
             <svg lucideSearch [size]="18" [class]="'shrink-0 text-cocoa/45'"></svg>

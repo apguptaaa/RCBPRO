@@ -29,6 +29,19 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-  <app-root></app-root>
+  <app-root>
+    <!-- Shown on every refresh until the app starts, then Angular replaces it -->
+    <div class="boot" role="status" aria-label="Loading">
+      <i style="height:56px"></i><i style="height:180px"></i>
+      <div><i></i><i></i><i></i></div>
+      <div><i></i><i></i><i></i></div>
+    </div>
+    <style>
+      .boot { display:grid; gap:12px; padding:16px; max-width:1200px; margin:auto; }
+      .boot div { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+      .boot i { display:block; height:110px; border-radius:16px; background:linear-gradient(90deg,#efe6da 25%,#faf6f0 50%,#efe6da 75%); background-size:200% 100%; animation:boot 1.3s linear infinite; }
+      @keyframes boot { from { background-position:200% 0; } to { background-position:-200% 0; } }
+    </style>
+  </app-root>
 </body>
 </html>

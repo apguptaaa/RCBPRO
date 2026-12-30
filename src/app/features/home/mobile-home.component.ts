@@ -3,6 +3,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MenuItem } from '../../core/models/menu.model';
 import { MenuService } from '../../core/services/menu.service';
+import { StoreService } from '../../core/services/store.service';
 import { NewYearCarouselComponent } from '../../shared/new-year/new-year-carousel.component';
 
 const PLACEHOLDER = '/images/cake-main.png';
@@ -13,9 +14,25 @@ const PLACEHOLDER = '/images/cake-main.png';
   standalone: true,
   imports: [CurrencyPipe, RouterLink, NewYearCarouselComponent],
   template: `
+    <!-- Banners from the admin panel (phone and desktop) -->
+    @if (store.banners().length) {
+      <div class="hide-scrollbar mx-auto flex max-w-7xl snap-x snap-mandatory gap-3 overflow-x-auto px-4 pt-3">
+        @for (banner of store.banners(); track banner.id) {
+          <a [href]="banner.link || '/cakes'" class="relative block h-40 w-full shrink-0 snap-center overflow-hidden rounded-2xl bg-espresso shadow-card md:h-72">
+            <img [src]="banner.image" [alt]="banner.title" class="h-full w-full object-cover" />
+            <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-4 text-white">
+              <strong class="block font-display text-lg leading-tight md:text-3xl">{{ banner.title }}</strong>
+              <span class="block text-xs md:text-sm">{{ banner.subtitle }}</span>
+            </span>
+          </a>
+        }
+      </div>
+    }
+
     <!-- Banner: the three-photo carousel during New Year -->
     <div class="mt-3 md:hidden">
-    @if (newYear) {
+    @if (store.banners().length) {
+    } @else if (newYear) {
       <app-new-year-carousel />
     } @else {
       <a routerLink="/cakes" class="mx-4 flex h-36 items-center justify-between gap-2 overflow-hidden rounded-2xl bg-gradient-to-r from-[#24150f] to-[#75402a] pl-4 text-cream shadow-card">
@@ -104,6 +121,7 @@ const PLACEHOLDER = '/images/cake-main.png';
 })
 export class MobileHomeComponent {
   private readonly menu = inject(MenuService);
+  readonly store = inject(StoreService);
   /** Same window as the New Year greeting: until January 30, 2027. */
   readonly newYear = new Date() < new Date(2027, 0, 31);
   readonly selectedTab = signal('');
@@ -111,7 +129,7 @@ export class MobileHomeComponent {
   readonly categories = computed(() =>
     this.menu.data().categories.map(category => ({
       name: category.name,
-      image: this.imageFor(category.name)
+      image: this.adminImage(category.name) || this.imageFor(category.name)
     })));
 
   readonly promos = computed(() => [
@@ -143,6 +161,10 @@ export class MobileHomeComponent {
 
   lowestPrice(item: MenuItem): number {
     return item.variants.length ? Math.min(...item.variants.map(variant => variant.price)) : 0;
+  }
+
+  private adminImage(name: string): string | undefined {
+    return this.store.adminCategories().find(item => item.name.toLowerCase() === name.toLowerCase())?.image;
   }
 
   private imageFor(category: string, index = 0): string {

@@ -78,6 +78,11 @@ export class ApiClientService {
       }
     }
 
+    if (response.status >= 500) {
+      console.error('API server error:', response.status, response.url, responseBody);
+      throw new Error('Something went wrong. Your change may not be saved. Please try again.');
+    }
+
     if (!response.ok) {
       const details = responseBody?.details?.map((item) => `${item.field}: ${item.message}`).join(' ');
       throw new Error(details || responseBody?.error || responseBody?.message || `Request failed (HTTP ${response.status}).`);
