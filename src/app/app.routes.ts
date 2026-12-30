@@ -43,6 +43,11 @@ export const routes: Routes = [
     title: 'Customer Reviews | Royal Cake Bakery'
   },
   {
+    path: 'spin',
+    loadComponent: () => import('./features/spin/spin-page.component').then(module => module.SpinPageComponent),
+    title: 'Spin & Win | Royal Cake Bakery'
+  },
+  {
     path: 'support',
     loadComponent: () => import('./features/support/support-page.component').then(module => module.SupportPageComponent),
     title: 'Help & Support | Royal Cake Bakery'

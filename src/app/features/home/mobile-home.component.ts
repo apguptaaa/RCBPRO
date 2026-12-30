@@ -5,6 +5,8 @@ import { MenuItem } from '../../core/models/menu.model';
 import { MenuService } from '../../core/services/menu.service';
 import { StoreService } from '../../core/services/store.service';
 import { NewYearCarouselComponent } from '../../shared/new-year/new-year-carousel.component';
+import { readLayout, readPromos } from '../../core/data/home-layout';
+import { ContentService } from '../../core/services/content.service';
 
 const PLACEHOLDER = '/images/cake-main.png';
 
@@ -13,10 +15,11 @@ const PLACEHOLDER = '/images/cake-main.png';
   selector: 'app-mobile-home',
   standalone: true,
   imports: [CurrencyPipe, RouterLink, NewYearCarouselComponent],
+  styles: ':host { display: flex; flex-direction: column; } :host > * { width: 100%; }',
   template: `
     <!-- Banners from the admin panel (phone and desktop) -->
     @if (store.banners().length) {
-      <div class="hide-scrollbar mx-auto flex max-w-7xl snap-x snap-mandatory gap-3 overflow-x-auto px-4 pt-3">
+      <div [style.order]="order('banner')" class="hide-scrollbar mx-auto flex max-w-7xl snap-x snap-mandatory gap-3 overflow-x-auto px-4 pt-3">
         @for (banner of store.banners(); track banner.id) {
           <a [href]="banner.link || '/cakes'" class="relative block h-40 w-full shrink-0 snap-center overflow-hidden rounded-2xl bg-espresso shadow-card md:h-72">
             <img [src]="banner.image" [alt]="banner.title" class="h-full w-full object-cover" />
@@ -30,7 +33,7 @@ const PLACEHOLDER = '/images/cake-main.png';
     }
 
     <!-- Banner: the three-photo carousel during New Year -->
-    <div class="mt-3 md:hidden">
+    <div [style.order]="order('banner')" class="mt-3 md:hidden">
     @if (store.banners().length) {
     } @else if (newYear) {
       <app-new-year-carousel />
@@ -48,7 +51,7 @@ const PLACEHOLDER = '/images/cake-main.png';
     </div>
 
     <!-- Round category strip -->
-    <nav class="hide-scrollbar flex gap-3 overflow-x-auto px-4 pt-4 pb-2 md:hidden" aria-label="Browse categories">
+    <nav [style.order]="order('categories')" class="hide-scrollbar flex gap-3 overflow-x-auto px-4 pt-4 pb-2 md:hidden" aria-label="Browse categories">
       @for (category of categories(); track category.name) {
         <a [routerLink]="['/cakes', category.name]" class="w-[4.5rem] shrink-0 text-center">
           <img [src]="category.image" alt="" loading="lazy"
@@ -59,8 +62,8 @@ const PLACEHOLDER = '/images/cake-main.png';
     </nav>
 
     <!-- Promo cards (phones only) -->
-    <div class="hide-scrollbar flex gap-3 overflow-x-auto px-4 pt-2 md:hidden">
-      @for (promo of promos(); track promo.category) {
+    <div [style.order]="order('promos')" class="hide-scrollbar flex gap-3 overflow-x-auto px-4 pt-2 md:hidden">
+      @for (promo of promos(); track $index) {
         <a [routerLink]="['/cakes', promo.category]" class="flex h-20 w-44 shrink-0 items-center justify-between gap-2 overflow-hidden rounded-xl border border-caramel/25 bg-white pl-3 shadow-card">
           <span class="text-[11px] leading-4 text-cocoa/70">{{ promo.line }}<strong class="block text-sm text-caramel">{{ promo.title }}</strong></span>
           <img [src]="promo.image" alt="" loading="lazy" class="h-full w-20 shrink-0 object-cover" />
@@ -69,7 +72,7 @@ const PLACEHOLDER = '/images/cake-main.png';
     </div>
 
     <!-- Most loved -->
-    <section class="mx-auto max-w-7xl px-4 pt-6 sm:px-6 md:pt-14 lg:px-8" aria-label="Most loved">
+    <section [style.order]="order('loved')" class="mx-auto max-w-7xl px-4 pt-6 sm:px-6 md:pt-14 lg:px-8" aria-label="Most loved">
       <h2 class="font-display text-lg font-bold text-espresso md:text-center md:text-4xl">Most Loved Treats</h2>
       <div class="mt-3 grid grid-cols-3 gap-3 md:mt-8 md:grid-cols-6 md:gap-5">
         @for (category of categories().slice(0, 6); track category.name) {
@@ -82,7 +85,7 @@ const PLACEHOLDER = '/images/cake-main.png';
     </section>
 
     <!-- Gifts for everyone -->
-    <section class="mx-auto max-w-7xl px-4 pt-6 sm:px-6 md:pt-14 lg:px-8" aria-label="Gifts for everyone">
+    <section [style.order]="order('gifts')" class="mx-auto max-w-7xl px-4 pt-6 sm:px-6 md:pt-14 lg:px-8" aria-label="Gifts for everyone">
       <h2 class="font-display text-lg font-bold text-espresso md:text-center md:text-4xl">Gifts for Everyone</h2>
       <div class="hide-scrollbar mt-3 grid grid-flow-col grid-rows-2 gap-3 overflow-x-auto md:mt-8 md:grid-flow-row md:grid-cols-4 md:grid-rows-none md:gap-5" style="grid-auto-columns: 7.5rem">
         @for (person of people; track person.label) {
@@ -96,7 +99,7 @@ const PLACEHOLDER = '/images/cake-main.png';
     </section>
 
     <!-- Bestsellers with category tabs -->
-    <section class="mx-auto max-w-7xl pt-6 sm:px-2 md:pt-14 lg:px-4" aria-label="Shop by bestsellers">
+    <section [style.order]="order('bestsellers')" class="mx-auto max-w-7xl pt-6 sm:px-2 md:pt-14 lg:px-4" aria-label="Shop by bestsellers">
       <h2 class="px-4 font-display text-lg font-bold text-espresso md:text-center md:text-4xl">Shop by Bestsellers</h2>
       <div class="hide-scrollbar mt-3 flex gap-5 overflow-x-auto border-b border-cocoa/10 px-4 md:mt-8 md:justify-center md:gap-10">
         @for (tab of tabs(); track tab.name) {
@@ -132,11 +135,15 @@ export class MobileHomeComponent {
       image: this.adminImage(category.name) || this.imageFor(category.name)
     })));
 
-  readonly promos = computed(() => [
-    { line: 'Small & sweet', title: 'Bento Cakes', category: 'Bento Cake' },
-    { line: 'Made for you', title: 'Designer', category: 'Designer Cake' },
-    { line: 'Gift-ready', title: 'Hampers', category: 'Special Hampers' }
-  ].map(promo => ({ ...promo, image: this.imageFor(promo.category) })));
+  private readonly content = inject(ContentService);
+  private readonly layout = computed(() => readLayout(this.content.t('home.layout')));
+
+  order(section: string): number {
+    return this.layout().indexOf(section);
+  }
+
+  readonly promos = computed(() => readPromos(this.content.t('home.promos'))
+    .map(promo => ({ ...promo, image: promo.image || this.imageFor(promo.category) })));
 
   /** Which category each person opens; change these to suit the bakery. */
   readonly people = [

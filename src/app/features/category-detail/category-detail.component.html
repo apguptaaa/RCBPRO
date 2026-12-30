@@ -297,11 +297,15 @@
                           <span class="ml-1.5 text-xs line-through" style="color:rgba(58,36,27,.35);">{{ product.oldPrice | formatPrice }}</span>
                         }
                       </div>
-                      <button (click)="store.addToCart(product)"
-                        class="grid h-9 w-9 shrink-0 place-items-center rounded-xl transition-all duration-200 hover:scale-105"
-                        style="background:#3a241b;color:#fffaf3;">
-                        <svg lucideShoppingBag [size]="16"></svg>
-                      </button>
+                      @if (product.in_stock === false) {
+                        <span class="shrink-0 text-[10px] font-bold uppercase text-red-700">Out of stock</span>
+                      } @else {
+                        <button (click)="store.addToCart(product)"
+                          class="grid h-9 w-9 shrink-0 place-items-center rounded-xl transition-all duration-200 hover:scale-105"
+                          style="background:#3a241b;color:#fffaf3;">
+                          <svg lucideShoppingBag [size]="16"></svg>
+                        </button>
+                      }
                     </div>
                   </div>
                 </article>

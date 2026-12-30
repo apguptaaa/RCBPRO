@@ -66,18 +66,23 @@
               (keydown.enter)="openItem(item)"
               (keydown.space)="$event.preventDefault(); openItem(item)"
               class="group flex min-w-0 cursor-pointer flex-col overflow-hidden rounded-2xl border border-cocoa/10 bg-cream shadow-sm transition hover:-translate-y-1 hover:border-caramel/40 hover:shadow-card">
-              <div class="aspect-square w-full overflow-hidden bg-sand">
+              <div class="relative aspect-square w-full overflow-hidden bg-sand">
                 <img
                   [src]="item.imageUrl"
                   [alt]="item.name"
                   class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  [class.grayscale]="item.inStock === false"
                   loading="lazy" />
+                @if (item.inStock === false) {
+                  <span class="absolute left-2 top-2 rounded-full bg-cocoa px-2.5 py-1 text-[10px] font-bold uppercase text-cream">Out of stock</span>
+                }
               </div>
               <div class="flex flex-1 flex-col p-2.5 sm:p-4">
                 <h3 class="line-clamp-2 text-xs font-semibold leading-4 text-espresso sm:text-base sm:leading-5">
                   {{ item.name }}
                 </h3>
                 <p class="mt-1 truncate text-[10px] font-bold uppercase tracking-wide text-caramel">{{ item.category }}</p>
+                @if (item.badge) { <p class="mt-1 truncate text-[10px] font-bold text-cocoa">{{ item.badge }}</p> }
                 <p class="mt-auto pt-2 text-[10px] text-cocoa/50">
                   From
                   <strong class="text-base text-cocoa">{{ lowestPrice(item) | currency:'INR':'symbol':'1.0-0':'en-IN' }}</strong>

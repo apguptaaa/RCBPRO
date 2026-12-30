@@ -1,7 +1,8 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { LucideCakeSlice, LucideImage, LucideLogOut, LucideTags, LucideTrash2, LucideClipboardList, LucideStar, LucidePencil, LucideEye } from '@lucide/angular';
+import { LucideCakeSlice, LucideImage, LucideLogOut, LucideTags, LucideTrash2, LucideClipboardList, LucideStar, LucidePencil, LucideEye, LucideCopy, LucideGift, LucideMenu, LucideX } from '@lucide/angular';
 import {
   AdminAddon, AdminBanner, AdminCategory, AdminProduct, AdminSubcategory,
   AddonDraft, BannerDraft, CategoryDraft, ProductDraft, SubcategoryDraft
@@ -16,9 +17,13 @@ import { TrashEntry, TrashEntityType } from '../../core/data/trash.models';
 import { DEFAULT_FLAVOURS } from '../../core/data/catalog.data';
 import { formatBytes, ImageUploadTarget } from '../../core/utils/image-optimizer';
 import { ContentEditorComponent } from './content-editor.component';
+import { GiftEditorComponent } from './gift-editor.component';
 import { ShimmerComponent } from '../../shared/shimmer.component';
+import { CatalogImportComponent } from './catalog-import.component';
+import { MenuEditorComponent } from './menu-editor.component';
+import { HomeEditorComponent } from './home-editor.component';
 
-type AdminSection = 'products' | 'categories' | 'addons' | 'banners' | 'orders' | 'reviews' | 'content' | 'trash';
+type AdminSection = 'home' | 'menu' | 'live' | 'products' | 'categories' | 'addons' | 'banners' | 'orders' | 'reviews' | 'gifts' | 'content' | 'trash';
 
 interface PendingDelete {
   type: TrashEntityType;
@@ -43,7 +48,7 @@ interface InquiryFieldView {
 @Component({
   selector: 'app-admin-dashboard',
   standalone: true,
-  imports: [ShimmerComponent, ContentEditorComponent, FormsModule, CurrencyPipe, DatePipe, LucideCakeSlice, LucideImage, LucideLogOut, LucideTags, LucideTrash2, LucideClipboardList, LucideStar, LucidePencil, LucideEye],
+  imports: [HomeEditorComponent, MenuEditorComponent, CatalogImportComponent, ShimmerComponent, ContentEditorComponent, GiftEditorComponent, RouterLink, FormsModule, CurrencyPipe, DatePipe, LucideCakeSlice, LucideImage, LucideLogOut, LucideTags, LucideTrash2, LucideClipboardList, LucideStar, LucidePencil, LucideEye, LucideCopy, LucideGift, LucideMenu, LucideX],
   templateUrl: './admin-dashboard.component.html'
 })
 export class AdminDashboardComponent implements OnInit {
@@ -52,7 +57,37 @@ export class AdminDashboardComponent implements OnInit {
   private readonly accountData = inject(AccountDataService);
   private readonly reviewData = inject(ReviewDataService);
   readonly store = inject(StoreService);
-  readonly section = signal<AdminSection>('products');
+  readonly section = signal<AdminSection>('live');
+  /** Where to go back to after closing a form opened from Live view or Menu editor. */
+  private readonly returnTo = signal<AdminSection | null>(null);
+
+  constructor() {
+    // When that form closes, go back to Live view.
+    effect(() => {
+      const formOpen = this.productFormOpen() || this.categoryFormOpen() ||
+        this.subcategoryFormOpen() || this.bannerFormOpen();
+      const back = this.returnTo();
+      if (back && !formOpen) {
+        this.returnTo.set(null);
+        this.section.set(back);
+      }
+    });
+  }
+
+  fromLive(section: AdminSection): void {
+    this.section.set(section);
+    this.returnTo.set('live');
+  }
+
+  fromHome(): void {
+    this.section.set('banners');
+    this.returnTo.set('home');
+  }
+
+  fromMenu(section: AdminSection): void {
+    this.section.set(section);
+    this.returnTo.set('menu');
+  }
   readonly mobileMenuOpen = signal(false);
   readonly productFormOpen = signal(false);
   readonly imagePreviewOpen = signal(false);
@@ -111,6 +146,7 @@ export class AdminDashboardComponent implements OnInit {
 
   async openSection(section: AdminSection): Promise<void> {
     this.clearPendingImages();
+    this.returnTo.set(null);
     this.section.set(section);
     this.mobileMenuOpen.set(false);
     this.productFormOpen.set(false);
@@ -265,6 +301,21 @@ export class AdminDashboardComponent implements OnInit {
     }, 'Review saved.');
   }
 
+  /** Reloads lists without the shimmer, so the import result stays on screen. */
+  async refreshAfterImport(): Promise<void> {
+    try {
+      const catalog = await this.data.getAdminCatalog();
+      this.products.set(catalog.products);
+      this.categories.set(catalog.categories);
+      this.subcategories.set(catalog.subcategories);
+      this.addons.set(catalog.addons);
+      this.banners.set(catalog.banners);
+      await this.store.refreshCatalog();
+    } catch (error) {
+      this.error.set(this.errorMessage(error));
+    }
+  }
+
   async load(): Promise<boolean> {
     this.loading.set(true);
     this.error.set('');
@@ -287,10 +338,38 @@ export class AdminDashboardComponent implements OnInit {
   editProduct(product: AdminProduct): void {
     this.clearPendingImage('product');
     this.section.set('products');
-    this.productDraft = { ...product };
+    // A cake without variants starts from the price it has now.
+    const variants = product.weight_options?.length
+      ? product.weight_options
+      : product.unit_type === 'count'
+        ? [6, 12, 24].map(count => ({ name: `${count} cupcakes`, price: Math.round(product.price * count / 6) }))
+        : [{ name: '500 g', price: product.price }];
+    this.productDraft = { ...product, weight_options: variants.map(option => ({ ...option })) };
     this.productFlavoursInput = (product.flavours?.length ? product.flavours : DEFAULT_FLAVOURS).join(', ');
     this.productFormOpen.set(true);
     this.store.toast.set(`Editing ${product.name}`);
+  }
+
+  /** Opens a new cake filled in from an existing one. Its title must be changed before saving. */
+  duplicateProduct(product: AdminProduct): void {
+    this.editProduct(product);
+    const { id: _id, ...copy } = this.productDraft;
+    this.productDraft = { ...copy, rating: 5, reviews: 0 };
+    this.error.set('');
+    this.store.toast.set('Copy created. Change the title, then save.');
+  }
+
+  async toggleStock(product: AdminProduct): Promise<void> {
+    const inStock = product.in_stock === false;
+    await this.runSave(async () => {
+      await this.data.saveProduct({
+        ...product,
+        subcategory: product.subcategory || '',
+        flavours: product.flavours?.length ? product.flavours : [...DEFAULT_FLAVOURS],
+        in_stock: inStock
+      });
+      await this.refreshAfterImport();
+    }, `${product.name} is now ${inStock ? 'in stock' : 'out of stock'}.`);
   }
 
   addProduct(): void {
@@ -322,16 +401,51 @@ export class AdminDashboardComponent implements OnInit {
     this.previewImage.set('');
   }
 
+  readonly tagOptions = ['Recommended', 'Hot seller', 'Limited'];
+
+  /** Tags are saved in the badge field, separated by commas. */
+  tags(): string[] {
+    return (this.productDraft.badge ?? '').split(',').map(tag => tag.trim()).filter(Boolean);
+  }
+
+  toggleTag(tag: string): void {
+    const tags = this.tags();
+    this.productDraft.badge = (tags.includes(tag) ? tags.filter(t => t !== tag) : [...tags, tag]).join(', ');
+  }
+
+  addWeightOption(): void {
+    this.productDraft.weight_options = [...(this.productDraft.weight_options ?? []), { name: '', price: 0 }];
+  }
+
+  removeWeightOption(index: number): void {
+    this.productDraft.weight_options = (this.productDraft.weight_options ?? []).filter((_, i) => i !== index);
+  }
+
   async saveProduct(): Promise<void> {
     await this.runSave(async () => {
+      const variants = (this.productDraft.weight_options ?? [])
+        .map(option => ({ name: option.name.trim(), price: Number(option.price) }));
+      if (!variants.length || variants.some(option => !option.name || !(option.price > 0))) {
+        throw new Error('Every variant needs a weight and a price.');
+      }
+      if (new Set(variants.map(option => option.name.toLowerCase())).size !== variants.length) {
+        throw new Error('Each variant can be added only once.');
+      }
+      const title = this.productDraft.name.trim().toLowerCase();
+      const sameTitle = (product: AdminProduct) => product.name.trim().toLowerCase() === title;
+      const keepsTitle = this.products().some(product => product.id === this.productDraft.id && sameTitle(product));
+      if (!keepsTitle && this.products().some(product => product.id !== this.productDraft.id && sameTitle(product))) {
+        throw new Error('A cake with this title already exists. Change the title.');
+      }
       const image = await this.uploadPendingImage('product', this.productDraft.image, true);
       await this.data.saveProduct({
         ...this.productDraft,
         image,
         subcategory: this.productDraft.subcategory || '',
         flavours: this.productFlavoursInput.split(',').map(flavour => flavour.trim()).filter(Boolean),
-        old_price: Number(this.productDraft.old_price),
-        price: Number(this.productDraft.price)
+        weight_options: variants,
+        old_price: 0,
+        price: Math.min(...variants.map(option => option.price))
       });
       this.productDraft = this.emptyProduct();
       this.productFlavoursInput = DEFAULT_FLAVOURS.join(', ');
@@ -727,6 +841,8 @@ export class AdminDashboardComponent implements OnInit {
       active: true,
       flavours: [...DEFAULT_FLAVOURS],
       unit_type: 'weight',
+      weight_options: [{ name: '', price: 0 }],
+      in_stock: true,
       subcategory: ''
     };
   }

@@ -45,10 +45,12 @@
               </h2>
               <div class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
                 <strong class="text-lg text-cocoa">{{ product.price | formatPrice }}</strong>
-                <span class="text-xs text-cocoa/40 line-through">{{ product.oldPrice | formatPrice }}</span>
-                <span class="text-[10px] font-bold text-sage">
-                  {{ 100 - (product.price / product.oldPrice * 100) | number:'1.0-0' }}% off
-                </span>
+                @if (product.oldPrice > product.price) {
+                  <span class="text-xs text-cocoa/40 line-through">{{ product.oldPrice | formatPrice }}</span>
+                  <span class="text-[10px] font-bold text-sage">
+                    {{ 100 - (product.price / product.oldPrice * 100) | number:'1.0-0' }}% off
+                  </span>
+                }
               </div>
               <p class="mt-1 text-[11px] text-cocoa/50">{{ product.reviews }} reviews</p>
             </div>

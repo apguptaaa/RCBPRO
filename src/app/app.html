@@ -23,11 +23,11 @@
       <app-cake-helper />
       <app-scroll-to-top />
     }
-    @if (auth.role() === 'admin' || auth.role() === 'super_admin') {
-      <a [routerLink]="onAdminPage() ? '/' : '/admin'"
+    @if ((auth.role() === 'admin' || auth.role() === 'super_admin') && !onAdminPage()) {
+      <a routerLink="/admin"
         class="fixed left-3 z-[60] flex min-h-11 items-center rounded-full border border-[#f2b84b] bg-cocoa px-4 text-xs font-bold text-cream shadow-card"
-        [style.bottom]="'calc(' + (onAdminPage() ? '1.5rem' : '5.5rem') + ' + env(safe-area-inset-bottom))'">
-        ⇄ {{ onAdminPage() ? 'View website' : 'Admin panel' }}
+        [style.bottom]="'calc(5.5rem + env(safe-area-inset-bottom))'">
+        ⇄ Admin panel
       </a>
     }
   </div>
