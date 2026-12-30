@@ -12,6 +12,15 @@
         </div>
       </div>
       <nav class="admin-sidebar-sections grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-1" aria-label="Admin sections">
+        <button (click)="openSection('home')" [class]="section() === 'home' ? 'flex items-center gap-2 rounded-xl bg-cocoa px-3 py-3 text-left text-xs font-bold text-white sm:text-sm' : 'flex items-center gap-2 rounded-xl px-3 py-3 text-left text-xs font-semibold text-cocoa hover:bg-sand sm:text-sm'">
+          <svg lucideImage [size]="18"></svg><span>Home page</span>
+        </button>
+        <button (click)="openSection('menu')" [class]="section() === 'menu' ? 'flex items-center gap-2 rounded-xl bg-cocoa px-3 py-3 text-left text-xs font-bold text-white sm:text-sm' : 'flex items-center gap-2 rounded-xl px-3 py-3 text-left text-xs font-semibold text-cocoa hover:bg-sand sm:text-sm'">
+          <svg lucideClipboardList [size]="18"></svg><span>Menu editor</span>
+        </button>
+        <button (click)="openSection('live')" [class]="section() === 'live' ? 'flex items-center gap-2 rounded-xl bg-cocoa px-3 py-3 text-left text-xs font-bold text-white sm:text-sm' : 'flex items-center gap-2 rounded-xl px-3 py-3 text-left text-xs font-semibold text-cocoa hover:bg-sand sm:text-sm'">
+          <svg lucideEye [size]="18"></svg><span>Live view</span>
+        </button>
         <button (click)="openSection('products')" [attr.aria-current]="section() === 'products' ? 'page' : null"
           [class]="section() === 'products' ? 'flex items-center gap-2 rounded-xl bg-cocoa px-3 py-3 text-left text-xs font-bold text-white shadow-sm sm:text-sm' : 'flex items-center gap-2 rounded-xl px-3 py-3 text-left text-xs font-semibold text-cocoa hover:bg-sand sm:text-sm'">
           <svg lucideCakeSlice [size]="18"></svg><span>Products</span>
@@ -36,6 +45,13 @@
           [class]="section() === 'reviews' ? 'flex items-center gap-2 rounded-xl bg-cocoa px-3 py-3 text-left text-xs font-bold text-white shadow-sm sm:text-sm' : 'flex items-center gap-2 rounded-xl px-3 py-3 text-left text-xs font-semibold text-cocoa hover:bg-sand sm:text-sm'">
           <svg lucideStar [size]="18"></svg><span>Reviews</span>
         </button>
+        <button (click)="openSection('gifts')" [attr.aria-current]="section() === 'gifts' ? 'page' : null"
+          [class]="section() === 'gifts' ? 'flex items-center gap-2 rounded-xl bg-cocoa px-3 py-3 text-left text-xs font-bold text-white shadow-sm sm:text-sm' : 'flex items-center gap-2 rounded-xl px-3 py-3 text-left text-xs font-semibold text-cocoa hover:bg-sand sm:text-sm'">
+          <svg lucideGift [size]="18"></svg><span>Gifts</span>
+        </button>
+        <button (click)="openSection('content')" [class]="section() === 'content' ? 'flex items-center gap-2 rounded-xl bg-cocoa px-3 py-3 text-left text-xs font-bold text-white sm:text-sm' : 'flex items-center gap-2 rounded-xl px-3 py-3 text-left text-xs font-semibold text-cocoa hover:bg-sand sm:text-sm'">
+          <svg lucidePencil [size]="18"></svg><span>Page text</span>
+        </button>
         <button (click)="openSection('trash')" [attr.aria-current]="section() === 'trash' ? 'page' : null"
           [class]="section() === 'trash' ? 'flex items-center gap-2 rounded-xl bg-cocoa px-3 py-3 text-left text-xs font-bold text-white shadow-sm sm:text-sm' : 'flex items-center gap-2 rounded-xl px-3 py-3 text-left text-xs font-semibold text-cocoa hover:bg-sand sm:text-sm'">
           <svg lucideTrash2 [size]="18"></svg><span>Trash</span>
@@ -51,11 +67,12 @@
     </aside>
 
     <div class="min-w-0 flex-1">
-    <header class="flex flex-col justify-between gap-3 rounded-2xl border border-cocoa/10 bg-white p-4 shadow-soft sm:flex-row sm:items-center sm:p-6">
+    <header [class.lg:hidden]="section() === 'menu'" class="flex flex-col justify-between gap-3 rounded-2xl border border-cocoa/10 bg-white p-4 shadow-soft sm:flex-row sm:items-center sm:p-6">
       <div>
         <span class="text-[10px] font-bold uppercase tracking-[.2em] text-caramel">Crumb &amp; Bloom control panel</span>
         <h1 class="mt-1 font-display text-2xl font-bold text-espresso sm:text-3xl">Admin dashboard</h1>
         <p class="mt-1 break-all text-xs text-cocoa lg:hidden">{{ auth.user()?.email }} · administrator</p>
+        <a routerLink="/" class="mt-3 inline-flex min-h-10 items-center gap-2 rounded-xl bg-cocoa px-4 text-xs font-bold text-cream transition hover:bg-espresso">⇄ View website</a>
       </div>
       <button (click)="signOut()" class="flex items-center justify-center gap-2 self-start rounded-xl border border-cocoa/20 bg-white px-4 py-2.5 text-sm font-bold text-cocoa transition hover:bg-sand lg:hidden">
         <svg lucideLogOut [size]="17"></svg> Sign out
@@ -65,8 +82,106 @@
       <p class="mt-4 rounded-xl border border-red-300 bg-red-50 p-3 text-sm text-red-800" role="alert">{{ error() }}</p>
     }
     @if (loading()) {
-      <div class="mt-8 rounded-2xl bg-white/70 p-10 text-center text-sm text-cocoa/60">Loading dashboard data…</div>
+      <app-shimmer />
     } @else {
+      @if (section() === 'live') {
+        <div class="mx-auto mt-4 max-w-3xl space-y-6 rounded-2xl bg-cream p-3 shadow-soft sm:p-5">
+          <app-catalog-import (done)="refreshAfterImport()" />
+          <section>
+            <div class="flex items-center justify-between">
+              <h2 class="font-display text-lg font-bold text-espresso">Banners</h2>
+              <button type="button" (click)="fromLive('banners'); addBanner()" class="min-h-10 rounded-full bg-cocoa px-4 text-xs font-bold text-cream">+ Banner</button>
+            </div>
+            <div class="mt-2 flex snap-x gap-3 overflow-x-auto pb-1">
+              @for (banner of banners(); track banner.id) {
+                <article class="relative h-36 w-full shrink-0 snap-center overflow-hidden rounded-2xl bg-sand sm:h-52">
+                  <img [src]="banner.image" [alt]="banner.title" class="h-full w-full object-cover" [class.opacity-40]="!banner.active" />
+                  <div class="absolute right-2 top-2 flex gap-2">
+                    <button type="button" (click)="fromLive('banners'); editBanner(banner)" [attr.aria-label]="'Edit ' + banner.title" class="grid h-10 w-10 place-items-center rounded-full bg-white text-cocoa shadow"><svg lucidePencil [size]="16"></svg></button>
+                    <button type="button" (click)="deleteBanner(banner.id, banner.title)" [attr.aria-label]="'Delete ' + banner.title" class="grid h-10 w-10 place-items-center rounded-full bg-white text-red-700 shadow"><svg lucideTrash2 [size]="16"></svg></button>
+                  </div>
+                </article>
+              } @empty {
+                <p class="text-sm text-cocoa/60">No banners yet.</p>
+              }
+            </div>
+          </section>
+
+          <section>
+            <h2 class="font-display text-lg font-bold text-espresso">Categories</h2>
+            <div class="mt-2 flex gap-3 overflow-x-auto pb-1">
+              @for (category of categories(); track category.id) {
+                <article class="w-24 shrink-0 text-center">
+                  <img [src]="category.image" [alt]="category.name" class="aspect-square w-full rounded-2xl bg-sand object-cover" [class.opacity-40]="!category.active" />
+                  <p class="mt-1 truncate text-xs font-bold text-espresso">{{ category.name }}</p>
+                  <div class="mt-1 flex justify-center gap-1">
+                    <button type="button" (click)="fromLive('categories'); editCategory(category)" [attr.aria-label]="'Edit ' + category.name" class="grid h-9 w-9 place-items-center rounded-full bg-white text-cocoa"><svg lucidePencil [size]="15"></svg></button>
+                    <button type="button" (click)="deleteCategory(category.id, category.name)" [attr.aria-label]="'Delete ' + category.name" class="grid h-9 w-9 place-items-center rounded-full bg-white text-red-700"><svg lucideTrash2 [size]="15"></svg></button>
+                  </div>
+                </article>
+              }
+              <button type="button" (click)="fromLive('categories'); addCategory()" class="grid h-24 w-24 shrink-0 place-items-center rounded-2xl border-2 border-dashed border-cocoa/30 text-xs font-bold text-cocoa">+ Category</button>
+            </div>
+          </section>
+
+          @for (category of categories(); track category.id) {
+            <section>
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-display text-lg font-bold text-espresso">{{ category.name }}</h2>
+                <button type="button" (click)="fromLive('categories'); addSubcategory(); subcategoryDraft.categoryId = category.id" class="min-h-10 shrink-0 rounded-full border border-cocoa/20 bg-white px-3 text-xs font-bold text-cocoa">+ Subcategory</button>
+              </div>
+              <div class="mt-2 flex flex-wrap gap-2">
+                @for (sub of subcategories(); track sub.id) {
+                  @if (sub.categoryId === category.id) {
+                    <span class="flex items-center rounded-full bg-white pl-3 text-xs font-bold text-cocoa">{{ sub.name }}
+                      <button type="button" (click)="fromLive('categories'); editSubcategory(sub)" [attr.aria-label]="'Edit ' + sub.name" class="grid h-9 w-9 place-items-center"><svg lucidePencil [size]="14"></svg></button>
+                      <button type="button" (click)="deleteSubcategory(sub.id, sub.name)" [attr.aria-label]="'Delete ' + sub.name" class="grid h-9 w-9 place-items-center text-red-700"><svg lucideTrash2 [size]="14"></svg></button>
+                    </span>
+                  }
+                }
+              </div>
+              <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                @for (product of products(); track product.id) {
+                  @if (product.category === category.name) {
+                    <article class="overflow-hidden rounded-2xl bg-white">
+                      <img [src]="product.image" [alt]="product.name" class="aspect-square w-full bg-sand object-cover" [class.opacity-40]="!product.active" />
+                      <div class="p-2">
+                        <p class="truncate text-xs font-bold text-espresso">{{ product.name }}</p>
+                        <p class="text-xs text-cocoa">{{ product.price | currency:'INR':'symbol':'1.0-0' }}</p>
+                        <button type="button" role="switch" (click)="toggleStock(product)" [disabled]="saving()" [attr.aria-checked]="product.in_stock !== false" [attr.aria-label]="'In stock: ' + product.name" [class]="'mt-1 min-h-8 w-full rounded-full text-[11px] font-bold disabled:opacity-50 ' + (product.in_stock !== false ? 'bg-sage text-white' : 'bg-red-100 text-red-700')">{{ product.in_stock !== false ? 'In stock' : 'Out of stock' }}</button>
+                        <div class="mt-1 flex justify-end gap-1">
+                          <button type="button" (click)="fromLive('products'); duplicateProduct(product)" [attr.aria-label]="'Duplicate ' + product.name" class="grid h-9 w-9 place-items-center rounded-full bg-cream text-cocoa"><svg lucideCopy [size]="15"></svg></button>
+                          <button type="button" (click)="fromLive('products'); editProduct(product)" [attr.aria-label]="'Edit ' + product.name" class="grid h-9 w-9 place-items-center rounded-full bg-cream text-cocoa"><svg lucidePencil [size]="15"></svg></button>
+                          <button type="button" (click)="deleteProduct(product.id, product.name)" [attr.aria-label]="'Delete ' + product.name" class="grid h-9 w-9 place-items-center rounded-full bg-cream text-red-700"><svg lucideTrash2 [size]="15"></svg></button>
+                        </div>
+                      </div>
+                    </article>
+                  }
+                }
+                <button type="button" (click)="fromLive('products'); addProduct(); productDraft.category = category.name" class="grid min-h-32 place-items-center rounded-2xl border-2 border-dashed border-cocoa/30 text-xs font-bold text-cocoa">+ Add cake</button>
+              </div>
+            </section>
+          }
+        </div>
+      }
+
+      @if (section() === 'home') {
+        <app-home-editor [banners]="banners()" [categories]="categories()" (changed)="refreshAfterImport()"
+          (addBanner)="fromHome(); addBanner()" (editBanner)="fromHome(); editBanner($event)" />
+      }
+
+      @if (section() === 'menu') {
+        <app-menu-editor [categories]="categories()" [subcategories]="subcategories()" [products]="products()" [addons]="addons()" [busy]="saving()"
+          (addCategory)="fromMenu('categories'); addCategory()" (editCategory)="fromMenu('categories'); editCategory($event)"
+          (addItem)="fromMenu('products'); addProduct(); productDraft.category = $event" (editItem)="fromMenu('products'); editProduct($event)"
+          (copyItem)="fromMenu('products'); duplicateProduct($event)" (removeItem)="deleteProduct($event.id, $event.name)"
+          (stock)="toggleStock($event)" (removeAddon)="deleteAddon($event.id, $event.name)" (changed)="refreshAfterImport()" />
+      }
+
+      @if (section() === 'content') { <app-content-editor /> }
+
+      @if (section() === 'gifts') { <app-gift-editor /> }
+
       @if (section() === 'reviews') {
         <div class="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(300px,.7fr)]">
           <section class="rounded-2xl border border-cocoa/10 bg-white/70 p-4 shadow-soft sm:p-5">
@@ -117,16 +232,21 @@
                 @for (rating of [5, 4, 3, 2, 1]; track rating) { <option [ngValue]="rating">{{ rating }} / 5</option> }
               </select>
             </label>
-            <label class="block text-xs font-bold text-cocoa">Avatar URL
-              <input [(ngModel)]="reviewDraft.avatar" name="reviewAvatar" maxlength="7000000" class="admin-field" />
-            </label>
-            <label class="block text-xs font-bold text-cocoa">Upload avatar
-              <input (change)="uploadImage($event, 'review')" type="file" accept="image/*" class="admin-field file:mr-3 file:rounded-lg file:border-0 file:bg-sand file:px-3 file:py-1.5" />
+            <label class="block text-xs font-bold text-cocoa">Review avatar
+              <span class="mt-1 flex items-center gap-2">
+                <input (change)="selectImage($event, 'review')" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="admin-field min-w-0 flex-1 file:mr-3 file:rounded-lg file:border-0 file:bg-sand file:px-3 file:py-1.5" />
+                <button type="button" (click)="showImagePreview(imagePreviewSource('review', reviewDraft.avatar), reviewDraft.name || 'Review avatar preview')" [disabled]="!imagePreviewSource('review', reviewDraft.avatar)" aria-label="Preview review avatar" title="Preview image" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-cocoa/15 text-cocoa transition hover:bg-sand/50 disabled:cursor-not-allowed disabled:opacity-40">
+                  <svg lucideEye [size]="18"></svg>
+                </button>
+              </span>
+              <span class="mt-1 block text-xs font-normal text-cocoa/55">
+                {{ selectedImageName('review') ? 'Selected: ' + selectedImageName('review') + ' · compresses and uploads on save.' : 'Optional. Select a file to replace the current avatar.' }}
+              </span>
             </label>
             <label class="flex items-center gap-2 text-sm font-semibold text-cocoa"><input [(ngModel)]="reviewDraft.active" name="reviewActive" type="checkbox" class="h-4 w-4 accent-cocoa" /> Published</label>
             <div class="flex gap-2">
               <button [disabled]="saving()" class="flex-1 rounded-xl bg-cocoa px-4 py-3 text-sm font-bold text-cream disabled:opacity-50">Save review</button>
-              <button type="button" (click)="reviewDraft = emptyReview()" class="rounded-xl border border-cocoa/15 px-4 py-3 text-sm font-semibold text-cocoa">Clear</button>
+              <button type="button" (click)="clearReviewDraft()" class="rounded-xl border border-cocoa/15 px-4 py-3 text-sm font-semibold text-cocoa">Clear</button>
             </div>
           </form>
         </div>
@@ -281,7 +401,7 @@
 
       @if (section() === 'products') {
         @if (productFormOpen()) {
-          <div class="mt-5 w-full">
+          <div class="mt-5 w-full max-md:fixed max-md:inset-0 max-md:z-[90] max-md:m-0 max-md:overflow-y-auto max-md:bg-cream">
             <form (ngSubmit)="saveProduct()" class="overflow-hidden rounded-2xl border border-cocoa/10 bg-white/90 shadow-soft">
               <div class="flex items-center gap-4 border-b border-cocoa/10 bg-white/70 px-4 py-5 sm:px-7">
                 <button type="button" (click)="closeProductForm()" aria-label="Back to cakes" title="Back to cakes" class="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-cocoa/15 text-lg font-bold text-cocoa transition hover:bg-sand/50">
@@ -307,12 +427,6 @@
                         }
                       </select>
                     </label>
-                    <label class="block text-xs font-bold text-cocoa">Selling format
-                      <select [(ngModel)]="productDraft.unit_type" name="productUnitType" required class="admin-field">
-                        <option value="weight">Cake by weight</option>
-                        <option value="count">Cupcakes by count</option>
-                      </select>
-                    </label>
                     @if (subcategoriesForProduct().length) {
                       <label class="block text-xs font-bold text-cocoa">Subcategory <span class="font-normal text-cocoa/50">(optional)</span>
                         <select [(ngModel)]="productDraft.subcategory" name="productSubcategory" class="admin-field">
@@ -324,20 +438,44 @@
                       </label>
                     }
                   </div>
-                  <div class="grid grid-cols-2 gap-4">
-                    <label class="block text-xs font-bold text-cocoa">{{ productDraft.unit_type === 'count' ? 'Price per 6 cupcakes (₹)' : 'Price per 500 g (₹)' }}
-                      <input [(ngModel)]="productDraft.price" name="productPrice" type="number" min="0" step="1" required class="admin-field" />
-                    </label>
-                    <label class="block text-xs font-bold text-cocoa">{{ productDraft.unit_type === 'count' ? 'Compare-at price per 6 cupcakes (₹)' : 'Compare-at price per 500 g (₹)' }} <span class="font-normal text-cocoa/50">(optional)</span>
-                      <input [(ngModel)]="productDraft.old_price" name="productOldPrice" type="number" min="0" step="1" class="admin-field" />
-                    </label>
-                  </div>
+                  <fieldset class="rounded-xl border border-cocoa/10 bg-cream/60 p-3">
+                    <legend class="px-1 text-xs font-bold text-cocoa">Variants</legend>
+                    <p class="text-xs text-cocoa/55">Type each weight or size, such as 200 g or 1 kg, with its price.</p>
+                    @for (option of productDraft.weight_options; track option) {
+                      <div class="mt-3 grid grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_auto] items-end gap-2">
+                        <label class="block text-xs font-bold text-cocoa">Weight / size
+                          <input [(ngModel)]="option.name" [ngModelOptions]="{ standalone: true }" type="text" maxlength="40" placeholder="e.g. 200 g" class="admin-field" />
+                        </label>
+                        <label class="block text-xs font-bold text-cocoa">Price (₹)
+                          <input [(ngModel)]="option.price" [ngModelOptions]="{ standalone: true }" type="number" min="1" step="1" class="admin-field" />
+                        </label>
+                        <button type="button" (click)="removeWeightOption($index)" [disabled]="productDraft.weight_options?.length === 1" [attr.aria-label]="'Remove variant ' + option.name" class="mb-1 grid h-10 w-10 place-items-center rounded-lg text-red-700 hover:bg-red-50 disabled:opacity-30"><svg lucideTrash2 [size]="16"></svg></button>
+                      </div>
+                    }
+                    <button type="button" (click)="addWeightOption()" class="mt-3 min-h-10 rounded-full border border-cocoa/20 bg-white px-4 text-xs font-bold text-cocoa">+ Add variant</button>
+                  </fieldset>
+                  <fieldset>
+                    <legend class="text-xs font-bold text-cocoa">Tags</legend>
+                    <div class="mt-2 flex flex-wrap gap-2">
+                      @for (tag of tagOptions; track tag) {
+                        <button type="button" (click)="toggleTag(tag)" [attr.aria-pressed]="tags().includes(tag)"
+                          [class]="'min-h-10 rounded-full border px-4 text-xs font-bold ' + (tags().includes(tag) ? 'border-cocoa bg-cocoa text-cream' : 'border-cocoa/20 bg-white text-cocoa')">{{ tag }}</button>
+                      }
+                    </div>
+                  </fieldset>
                   <label class="block text-xs font-bold text-cocoa">Description
                     <textarea [(ngModel)]="productDraft.description" name="productDescription" rows="5" required maxlength="1000" placeholder="Describe the flavour, finish, and what makes this cake special…" class="admin-field resize-y"></textarea>
                   </label>
                   <label class="block text-xs font-bold text-cocoa">Available flavours
                     <textarea [(ngModel)]="productFlavoursInput" name="productFlavours" rows="2" required maxlength="2000" placeholder="Belgian chocolate, Vanilla berry, Red velvet" class="admin-field resize-y"></textarea>
                     <span class="mt-1 block text-xs font-normal text-cocoa/55">Enter comma-separated choices customers can select for this cake.</span>
+                  </label>
+                  <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-cocoa/10 bg-cream/60 p-4 text-sm font-semibold text-cocoa">
+                    <input [(ngModel)]="productDraft.in_stock" name="productInStock" type="checkbox" role="switch" class="mt-0.5 h-4 w-4 shrink-0 accent-cocoa" />
+                    <span>
+                      <span class="block">In stock</span>
+                      <span class="mt-1 block text-xs font-normal text-cocoa/55">Turn off to show this cake as out of stock. Customers can see it but can't order it.</span>
+                    </span>
                   </label>
                   <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-cocoa/10 bg-cream/60 p-4 text-sm font-semibold text-cocoa">
                     <input [(ngModel)]="productDraft.active" name="productActive" type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 accent-cocoa" />
@@ -348,20 +486,23 @@
                   </label>
                 </div>
                 <aside class="space-y-4">
-                  <label class="block text-xs font-bold text-cocoa">Image URL
-                    <input [(ngModel)]="productDraft.image" name="productImage" type="text" required placeholder="Paste an image URL or upload below" class="admin-field" />
-                  </label>
-                  <label class="block text-xs font-bold text-cocoa">Upload image
+                  <label class="block text-xs font-bold text-cocoa">Product image
                     <span class="mt-1 flex items-center gap-2">
-                      <input (change)="uploadImage($event, 'product')" type="file" accept="image/*" class="admin-field min-w-0 flex-1 file:mr-3 file:rounded-lg file:border-0 file:bg-sand file:px-3 file:py-1.5" />
-                      <button type="button" (click)="showImagePreview(productDraft.image, productDraft.name || 'Cake image preview')" [disabled]="!productDraft.image" aria-label="Preview cake image" title="Preview image" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-cocoa/15 text-cocoa transition hover:bg-sand/50 disabled:cursor-not-allowed disabled:opacity-40">
+                      <input (change)="selectImage($event, 'product')" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="admin-field min-w-0 flex-1 file:mr-3 file:rounded-lg file:border-0 file:bg-sand file:px-3 file:py-1.5" />
+                      <button type="button" (click)="showImagePreview(imagePreviewSource('product', productDraft.image), productDraft.name || 'Cake image preview')" [disabled]="!imagePreviewSource('product', productDraft.image)" aria-label="Preview cake image" title="Preview image" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-cocoa/15 text-cocoa transition hover:bg-sand/50 disabled:cursor-not-allowed disabled:opacity-40">
                         <svg lucideEye [size]="18"></svg>
                       </button>
+                    </span>
+                    <span class="mt-1 block text-xs font-normal text-cocoa/55">
+                      {{ selectedImageName('product') ? 'Selected: ' + selectedImageName('product') + ' · compresses and uploads on save.' : productDraft.image ? 'Choose a file to replace the current image, or keep it as-is.' : 'Choose an image. It will be compressed and uploaded when you save.' }}
                     </span>
                   </label>
                 </aside>
               </div>
               <div class="flex flex-col-reverse gap-3 border-t border-cocoa/10 bg-white/70 p-4 sm:flex-row sm:justify-end sm:px-7">
+                @if (error()) {
+                  <p class="self-center text-sm font-semibold text-red-700 sm:mr-auto" role="alert">{{ error() }}</p>
+                }
                 <button type="button" (click)="closeProductForm()" class="rounded-xl border border-cocoa/15 px-5 py-3 text-sm font-bold text-cocoa transition hover:bg-sand/40">Cancel</button>
                 <button [disabled]="saving()" class="rounded-xl bg-cocoa px-6 py-3 text-sm font-bold text-cream transition hover:bg-espresso disabled:cursor-not-allowed disabled:opacity-50">
                   {{ saving() ? 'Saving…' : productDraft.id ? 'Save changes' : 'Add cake' }}
@@ -390,11 +531,15 @@
                       </div>
                       <span class="shrink-0 text-xs font-bold text-cocoa">{{ product.price | currency:'INR':'symbol':'1.0-0' }}</span>
                     </div>
+                    <button type="button" role="switch" (click)="toggleStock(product)" [disabled]="saving()" [attr.aria-checked]="product.in_stock !== false" [attr.aria-label]="'In stock: ' + product.name" [class]="'mt-2 min-h-8 w-full rounded-full text-[11px] font-bold disabled:opacity-50 ' + (product.in_stock !== false ? 'bg-sage text-white' : 'bg-red-100 text-red-700')">{{ product.in_stock !== false ? 'In stock' : 'Out of stock' }}</button>
                     <div class="mt-3 flex items-center justify-between gap-2">
                       <span [class]="product.active ? 'text-[10px] font-bold text-sage' : 'text-[10px] font-bold text-cocoa/40'">
                         {{ product.active ? 'Visible on shop' : 'Hidden from shop' }}
                       </span>
                       <div class="flex gap-1">
+                        <button type="button" (click)="duplicateProduct(product)" class="grid h-8 w-8 place-items-center rounded-lg text-cocoa transition hover:bg-sand" [attr.aria-label]="'Duplicate ' + product.name" [attr.title]="'Duplicate ' + product.name">
+                          <svg lucideCopy [size]="15"></svg>
+                        </button>
                         <button type="button" (click)="editProduct(product)" class="grid h-8 w-8 place-items-center rounded-lg text-cocoa transition hover:bg-sand" [attr.aria-label]="'Edit ' + product.name" [attr.title]="'Edit ' + product.name">
                           <svg lucidePencil [size]="15"></svg>
                         </button>
@@ -415,7 +560,8 @@
 
       @if (section() === 'categories') {
         @if (categoryFormOpen()) {
-          <div class="mt-5 w-full">
+          <div class="mt-5 w-full max-md:fixed max-md:inset-0 max-md:z-[90] max-md:m-0 max-md:overflow-y-auto max-md:bg-cream">
+            @if (error()) { <p class="bg-red-50 p-3 text-sm text-red-800 md:hidden" role="alert">{{ error() }}</p> }
             <form (ngSubmit)="saveCategory()" class="overflow-hidden rounded-2xl border border-cocoa/10 bg-white/90 shadow-soft">
               <div class="flex items-center gap-4 border-b border-cocoa/10 bg-white/70 px-4 py-5 sm:px-7">
                 <button type="button" (click)="closeCategoryForm()" aria-label="Back to categories" title="Back to categories" class="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-cocoa/15 text-lg font-bold text-cocoa transition hover:bg-sand/50"><span aria-hidden="true">←</span></button>
@@ -439,15 +585,15 @@
                   </label>
                 </div>
                 <aside class="space-y-4">
-                  <label class="block text-xs font-bold text-cocoa">Image URL
-                    <input [(ngModel)]="categoryDraft.image" name="categoryImage" type="text" required placeholder="Paste an image URL or upload below" class="admin-field" />
-                  </label>
-                  <label class="block text-xs font-bold text-cocoa">Upload image
+                  <label class="block text-xs font-bold text-cocoa">Category image
                     <span class="mt-1 flex items-center gap-2">
-                      <input (change)="uploadImage($event, 'category')" type="file" accept="image/*" class="admin-field min-w-0 flex-1 file:mr-3 file:rounded-lg file:border-0 file:bg-sand file:px-3 file:py-1.5" />
-                      <button type="button" (click)="showImagePreview(categoryDraft.image, categoryDraft.name || 'Category image preview')" [disabled]="!categoryDraft.image" aria-label="Preview category image" title="Preview image" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-cocoa/15 text-cocoa transition hover:bg-sand/50 disabled:cursor-not-allowed disabled:opacity-40">
+                      <input (change)="selectImage($event, 'category')" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="admin-field min-w-0 flex-1 file:mr-3 file:rounded-lg file:border-0 file:bg-sand file:px-3 file:py-1.5" />
+                      <button type="button" (click)="showImagePreview(imagePreviewSource('category', categoryDraft.image), categoryDraft.name || 'Category image preview')" [disabled]="!imagePreviewSource('category', categoryDraft.image)" aria-label="Preview category image" title="Preview image" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-cocoa/15 text-cocoa transition hover:bg-sand/50 disabled:cursor-not-allowed disabled:opacity-40">
                         <svg lucideEye [size]="18"></svg>
                       </button>
+                    </span>
+                    <span class="mt-1 block text-xs font-normal text-cocoa/55">
+                      {{ selectedImageName('category') ? 'Selected: ' + selectedImageName('category') + ' · compresses and uploads on save.' : categoryDraft.image ? 'Choose a file to replace the current image, or keep it as-is.' : 'Choose an image. It will be compressed and uploaded when you save.' }}
                     </span>
                   </label>
                 </aside>
@@ -461,7 +607,8 @@
             </form>
           </div>
         } @else if (subcategoryFormOpen()) {
-          <div class="mt-5 w-full">
+          <div class="mt-5 w-full max-md:fixed max-md:inset-0 max-md:z-[90] max-md:m-0 max-md:overflow-y-auto max-md:bg-cream">
+            @if (error()) { <p class="bg-red-50 p-3 text-sm text-red-800 md:hidden" role="alert">{{ error() }}</p> }
             <form (ngSubmit)="saveSubcategory()" class="overflow-hidden rounded-2xl border border-cocoa/10 bg-white/90 shadow-soft">
               <div class="flex items-center gap-4 border-b border-cocoa/10 bg-white/70 px-4 py-5 sm:px-7">
                 <button type="button" (click)="closeSubcategoryForm()" aria-label="Back to categories" title="Back to categories" class="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-cocoa/15 text-lg font-bold text-cocoa transition hover:bg-sand/50"><span aria-hidden="true">←</span></button>
@@ -493,15 +640,15 @@
                   </label>
                 </div>
                 <aside class="space-y-4">
-                  <label class="block text-xs font-bold text-cocoa">Image URL <span class="font-normal text-cocoa/50">(optional)</span>
-                    <input [(ngModel)]="subcategoryDraft.image" name="subcategoryImage" type="text" placeholder="Uses parent image if blank" class="admin-field" />
-                  </label>
-                  <label class="block text-xs font-bold text-cocoa">Upload image
+                  <label class="block text-xs font-bold text-cocoa">Subcategory image <span class="font-normal text-cocoa/50">(optional)</span>
                     <span class="mt-1 flex items-center gap-2">
-                      <input (change)="uploadImage($event, 'subcategory')" type="file" accept="image/*" class="admin-field min-w-0 flex-1 file:mr-3 file:rounded-lg file:border-0 file:bg-sand file:px-3 file:py-1.5" />
-                      <button type="button" (click)="showImagePreview(subcategoryDraft.image || categories().find(item => item.id === subcategoryDraft.categoryId)?.image, subcategoryDraft.name || 'Subcategory image preview')" [disabled]="!subcategoryDraft.image && !categories().find(item => item.id === subcategoryDraft.categoryId)?.image" aria-label="Preview subcategory image" title="Preview image" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-cocoa/15 text-cocoa transition hover:bg-sand/50 disabled:cursor-not-allowed disabled:opacity-40">
+                      <input (change)="selectImage($event, 'subcategory')" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="admin-field min-w-0 flex-1 file:mr-3 file:rounded-lg file:border-0 file:bg-sand file:px-3 file:py-1.5" />
+                      <button type="button" (click)="showImagePreview(imagePreviewSource('subcategory', subcategoryDraft.image || categories().find(item => item.id === subcategoryDraft.categoryId)?.image), subcategoryDraft.name || 'Subcategory image preview')" [disabled]="!imagePreviewSource('subcategory', subcategoryDraft.image || categories().find(item => item.id === subcategoryDraft.categoryId)?.image)" aria-label="Preview subcategory image" title="Preview image" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-cocoa/15 text-cocoa transition hover:bg-sand/50 disabled:cursor-not-allowed disabled:opacity-40">
                         <svg lucideEye [size]="18"></svg>
                       </button>
+                    </span>
+                    <span class="mt-1 block text-xs font-normal text-cocoa/55">
+                      {{ selectedImageName('subcategory') ? 'Selected: ' + selectedImageName('subcategory') + ' · compresses and uploads on save.' : 'Select a file to replace the parent image, or leave blank to use it.' }}
                     </span>
                   </label>
                 </aside>
@@ -614,15 +761,15 @@
                   </label>
                 </div>
                 <aside class="space-y-4">
-                  <label class="block text-xs font-bold text-cocoa">Image URL <span class="font-normal text-cocoa/50">(optional)</span>
-                    <input [(ngModel)]="addonDraft.image" name="addonImage" type="text" placeholder="Paste an image URL or upload below" class="admin-field" />
-                  </label>
-                  <label class="block text-xs font-bold text-cocoa">Upload image
+                  <label class="block text-xs font-bold text-cocoa">Add-on image <span class="font-normal text-cocoa/50">(optional)</span>
                     <span class="mt-1 flex items-center gap-2">
-                      <input (change)="uploadImage($event, 'addon')" type="file" accept="image/*" class="admin-field min-w-0 flex-1 file:mr-3 file:rounded-lg file:border-0 file:bg-sand file:px-3 file:py-1.5" />
-                      <button type="button" (click)="showImagePreview(addonDraft.image, addonDraft.name || 'Add-on image preview')" [disabled]="!addonDraft.image" aria-label="Preview add-on image" title="Preview image" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-cocoa/15 text-cocoa transition hover:bg-sand/50 disabled:cursor-not-allowed disabled:opacity-40">
+                      <input (change)="selectImage($event, 'addon')" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="admin-field min-w-0 flex-1 file:mr-3 file:rounded-lg file:border-0 file:bg-sand file:px-3 file:py-1.5" />
+                      <button type="button" (click)="showImagePreview(imagePreviewSource('addon', addonDraft.image), addonDraft.name || 'Add-on image preview')" [disabled]="!imagePreviewSource('addon', addonDraft.image)" aria-label="Preview add-on image" title="Preview image" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-cocoa/15 text-cocoa transition hover:bg-sand/50 disabled:cursor-not-allowed disabled:opacity-40">
                         <svg lucideEye [size]="18"></svg>
                       </button>
+                    </span>
+                    <span class="mt-1 block text-xs font-normal text-cocoa/55">
+                      {{ selectedImageName('addon') ? 'Selected: ' + selectedImageName('addon') + ' · compresses and uploads on save.' : 'Select a file to replace the current image, or leave blank.' }}
                     </span>
                   </label>
                 </aside>
@@ -701,15 +848,15 @@
                   </label>
                 </div>
                 <aside class="space-y-4">
-                  <label class="block text-xs font-bold text-cocoa">Image URL
-                    <input [(ngModel)]="bannerDraft.image" name="bannerImage" type="text" required placeholder="Paste an image URL or upload below" class="admin-field" />
-                  </label>
-                  <label class="block text-xs font-bold text-cocoa">Upload image
+                  <label class="block text-xs font-bold text-cocoa">Banner image
                     <span class="mt-1 flex items-center gap-2">
-                      <input (change)="uploadImage($event, 'banner')" type="file" accept="image/*" class="admin-field min-w-0 flex-1 file:mr-3 file:rounded-lg file:border-0 file:bg-sand file:px-3 file:py-1.5" />
-                      <button type="button" (click)="showImagePreview(bannerDraft.image, bannerDraft.title || 'Banner image preview')" [disabled]="!bannerDraft.image" aria-label="Preview banner image" title="Preview image" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-cocoa/15 text-cocoa transition hover:bg-sand/50 disabled:cursor-not-allowed disabled:opacity-40">
+                      <input (change)="selectImage($event, 'banner')" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="admin-field min-w-0 flex-1 file:mr-3 file:rounded-lg file:border-0 file:bg-sand file:px-3 file:py-1.5" />
+                      <button type="button" (click)="showImagePreview(imagePreviewSource('banner', bannerDraft.image), bannerDraft.title || 'Banner image preview')" [disabled]="!imagePreviewSource('banner', bannerDraft.image)" aria-label="Preview banner image" title="Preview image" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-cocoa/15 text-cocoa transition hover:bg-sand/50 disabled:cursor-not-allowed disabled:opacity-40">
                         <svg lucideEye [size]="18"></svg>
                       </button>
+                    </span>
+                    <span class="mt-1 block text-xs font-normal text-cocoa/55">
+                      {{ selectedImageName('banner') ? 'Selected: ' + selectedImageName('banner') + ' · compresses and uploads on save.' : bannerDraft.image ? 'Choose a file to replace the current image, or keep it as-is.' : 'Choose an image. It will be compressed and uploaded when you save.' }}
                     </span>
                   </label>
                 </aside>
@@ -769,18 +916,25 @@
       <div class="fixed inset-0 z-[70] bg-espresso/20 backdrop-blur-[1px] lg:hidden" (click)="mobileMenuOpen.set(false)">
         <nav id="mobile-admin-menu" aria-label="Admin sections" class="fixed bottom-24 right-4 z-[71] grid w-64 gap-1 rounded-2xl border border-cocoa/10 bg-white p-3 shadow-soft" (click)="$event.stopPropagation()">
           <p class="px-3 pb-2 pt-1 text-[10px] font-bold uppercase tracking-[.16em] text-caramel">Admin menu</p>
+          <button type="button" (click)="openSection('home')" class="flex items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-cocoa"><svg lucideImage [size]="18"></svg>Home page</button>
+          <button type="button" (click)="openSection('menu')" [class]="section() === 'menu' ? 'flex items-center gap-3 rounded-xl bg-cocoa px-3 py-3 text-left text-sm font-bold text-white' : 'flex items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-cocoa'"><svg lucideClipboardList [size]="18"></svg>Menu editor</button>
+          <button type="button" (click)="openSection('live')" [class]="section() === 'live' ? 'flex items-center gap-3 rounded-xl bg-cocoa px-3 py-3 text-left text-sm font-bold text-white' : 'flex items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-cocoa'"><svg lucideEye [size]="18"></svg>Live view</button>
           <button type="button" (click)="openSection('products')" [class]="section() === 'products' ? 'flex items-center gap-3 rounded-xl bg-cocoa px-3 py-3 text-left text-sm font-bold text-white' : 'flex items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-cocoa transition hover:bg-sand/50'"><svg lucideCakeSlice [size]="18"></svg>Products</button>
           <button type="button" (click)="openSection('categories')" [class]="section() === 'categories' ? 'flex items-center gap-3 rounded-xl bg-cocoa px-3 py-3 text-left text-sm font-bold text-white' : 'flex items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-cocoa transition hover:bg-sand/50'"><svg lucideCakeSlice [size]="18"></svg>Categories</button>
           <button type="button" (click)="openSection('addons')" [class]="section() === 'addons' ? 'flex items-center gap-3 rounded-xl bg-cocoa px-3 py-3 text-left text-sm font-bold text-white' : 'flex items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-cocoa transition hover:bg-sand/50'"><svg lucideTags [size]="18"></svg>Add-ons</button>
           <button type="button" (click)="openSection('banners')" [class]="section() === 'banners' ? 'flex items-center gap-3 rounded-xl bg-cocoa px-3 py-3 text-left text-sm font-bold text-white' : 'flex items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-cocoa transition hover:bg-sand/50'"><svg lucideImage [size]="18"></svg>Banners</button>
           <button type="button" (click)="openSection('orders')" [class]="section() === 'orders' ? 'flex items-center gap-3 rounded-xl bg-cocoa px-3 py-3 text-left text-sm font-bold text-white' : 'flex items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-cocoa transition hover:bg-sand/50'"><svg lucideClipboardList [size]="18"></svg>Requests</button>
           <button type="button" (click)="openSection('reviews')" [class]="section() === 'reviews' ? 'flex items-center gap-3 rounded-xl bg-cocoa px-3 py-3 text-left text-sm font-bold text-white' : 'flex items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-cocoa transition hover:bg-sand/50'"><svg lucideStar [size]="18"></svg>Reviews</button>
+          <button type="button" (click)="openSection('gifts')" [class]="section() === 'gifts' ? 'flex items-center gap-3 rounded-xl bg-cocoa px-3 py-3 text-left text-sm font-bold text-white' : 'flex items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-cocoa transition hover:bg-sand/50'"><svg lucideGift [size]="18"></svg>Gifts</button>
+          <button type="button" (click)="openSection('content')" [class]="section() === 'content' ? 'flex items-center gap-3 rounded-xl bg-cocoa px-3 py-3 text-left text-sm font-bold text-white' : 'flex items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-cocoa'"><svg lucidePencil [size]="18"></svg>Page text</button>
           <button type="button" (click)="openSection('trash')" [class]="section() === 'trash' ? 'flex items-center gap-3 rounded-xl bg-cocoa px-3 py-3 text-left text-sm font-bold text-white' : 'flex items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-cocoa transition hover:bg-sand/50'"><svg lucideTrash2 [size]="18"></svg>Trash</button>
         </nav>
       </div>
     }
     <button type="button" (click)="mobileMenuOpen.update(open => !open)" [attr.aria-expanded]="mobileMenuOpen()" aria-controls="mobile-admin-menu" [attr.aria-label]="mobileMenuOpen() ? 'Close admin menu' : 'Open admin menu'" class="fixed bottom-5 right-5 z-[72] grid h-14 w-14 place-items-center rounded-full bg-cocoa text-3xl font-light text-cream shadow-card transition hover:bg-espresso focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel lg:hidden">
-      <span class="transition-transform duration-200" [class.rotate-45]="mobileMenuOpen()" aria-hidden="true">+</span>
+      <span class="grid place-items-center" aria-hidden="true">
+        @if (mobileMenuOpen()) { <svg lucideX [size]="26"></svg> } @else { <svg lucideMenu [size]="26"></svg> }
+      </span>
     </button>
     @if (pendingDelete(); as pending) {
       <div class="fixed inset-0 z-[110] grid place-items-center bg-espresso/60 p-4 backdrop-blur-sm" (click)="cancelDelete()" (keydown.escape)="cancelDelete()">

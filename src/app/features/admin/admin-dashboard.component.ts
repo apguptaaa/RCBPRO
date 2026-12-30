@@ -1,7 +1,8 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { LucideCakeSlice, LucideImage, LucideLogOut, LucideTags, LucideTrash2, LucideClipboardList, LucideStar, LucidePencil, LucideEye } from '@lucide/angular';
+import { LucideCakeSlice, LucideImage, LucideLogOut, LucideTags, LucideTrash2, LucideClipboardList, LucideStar, LucidePencil, LucideEye, LucideCopy, LucideGift, LucideMenu, LucideX } from '@lucide/angular';
 import {
   AdminAddon, AdminBanner, AdminCategory, AdminProduct, AdminSubcategory,
   AddonDraft, BannerDraft, CategoryDraft, ProductDraft, SubcategoryDraft
@@ -14,9 +15,15 @@ import { AdminReview, ReviewDraft } from '../../core/data/review.models';
 import { ReviewDataService } from '../../core/services/review-data.service';
 import { TrashEntry, TrashEntityType } from '../../core/data/trash.models';
 import { DEFAULT_FLAVOURS } from '../../core/data/catalog.data';
-import { formatBytes } from '../../core/utils/image-optimizer';
+import { formatBytes, ImageUploadTarget } from '../../core/utils/image-optimizer';
+import { ContentEditorComponent } from './content-editor.component';
+import { GiftEditorComponent } from './gift-editor.component';
+import { ShimmerComponent } from '../../shared/shimmer.component';
+import { CatalogImportComponent } from './catalog-import.component';
+import { MenuEditorComponent } from './menu-editor.component';
+import { HomeEditorComponent } from './home-editor.component';
 
-type AdminSection = 'products' | 'categories' | 'addons' | 'banners' | 'orders' | 'reviews' | 'trash';
+type AdminSection = 'home' | 'menu' | 'live' | 'products' | 'categories' | 'addons' | 'banners' | 'orders' | 'reviews' | 'gifts' | 'content' | 'trash';
 
 interface PendingDelete {
   type: TrashEntityType;
@@ -41,7 +48,7 @@ interface InquiryFieldView {
 @Component({
   selector: 'app-admin-dashboard',
   standalone: true,
-  imports: [FormsModule, CurrencyPipe, DatePipe, LucideCakeSlice, LucideImage, LucideLogOut, LucideTags, LucideTrash2, LucideClipboardList, LucideStar, LucidePencil, LucideEye],
+  imports: [HomeEditorComponent, MenuEditorComponent, CatalogImportComponent, ShimmerComponent, ContentEditorComponent, GiftEditorComponent, RouterLink, FormsModule, CurrencyPipe, DatePipe, LucideCakeSlice, LucideImage, LucideLogOut, LucideTags, LucideTrash2, LucideClipboardList, LucideStar, LucidePencil, LucideEye, LucideCopy, LucideGift, LucideMenu, LucideX],
   templateUrl: './admin-dashboard.component.html'
 })
 export class AdminDashboardComponent implements OnInit {
@@ -50,7 +57,37 @@ export class AdminDashboardComponent implements OnInit {
   private readonly accountData = inject(AccountDataService);
   private readonly reviewData = inject(ReviewDataService);
   readonly store = inject(StoreService);
-  readonly section = signal<AdminSection>('products');
+  readonly section = signal<AdminSection>('live');
+  /** Where to go back to after closing a form opened from Live view or Menu editor. */
+  private readonly returnTo = signal<AdminSection | null>(null);
+
+  constructor() {
+    // When that form closes, go back to Live view.
+    effect(() => {
+      const formOpen = this.productFormOpen() || this.categoryFormOpen() ||
+        this.subcategoryFormOpen() || this.bannerFormOpen();
+      const back = this.returnTo();
+      if (back && !formOpen) {
+        this.returnTo.set(null);
+        this.section.set(back);
+      }
+    });
+  }
+
+  fromLive(section: AdminSection): void {
+    this.section.set(section);
+    this.returnTo.set('live');
+  }
+
+  fromHome(): void {
+    this.section.set('banners');
+    this.returnTo.set('home');
+  }
+
+  fromMenu(section: AdminSection): void {
+    this.section.set(section);
+    this.returnTo.set('menu');
+  }
   readonly mobileMenuOpen = signal(false);
   readonly productFormOpen = signal(false);
   readonly imagePreviewOpen = signal(false);
@@ -90,6 +127,11 @@ export class AdminDashboardComponent implements OnInit {
   readonly inquiriesLoading = signal(false);
   readonly trashLoading = signal(false);
 
+  private readonly pendingImages = new Map<ImageUploadTarget, File>();
+  private readonly pendingImagePreviews = new Map<ImageUploadTarget, string>();
+  private readonly pendingImageInputs = new Map<ImageUploadTarget, HTMLInputElement>();
+  private imageUploadSummary = '';
+
   productDraft: ProductDraft = this.emptyProduct();
   categoryDraft: CategoryDraft = this.emptyCategory();
   subcategoryDraft: SubcategoryDraft = this.emptySubcategory();
@@ -103,6 +145,8 @@ export class AdminDashboardComponent implements OnInit {
   }
 
   async openSection(section: AdminSection): Promise<void> {
+    this.clearPendingImages();
+    this.returnTo.set(null);
     this.section.set(section);
     this.mobileMenuOpen.set(false);
     this.productFormOpen.set(false);
@@ -240,18 +284,36 @@ export class AdminDashboardComponent implements OnInit {
   }
 
   editReview(review: AdminReview): void {
+    this.clearPendingImage('review');
     this.reviewDraft = { ...review };
   }
 
   async saveReview(): Promise<void> {
     await this.runSave(async () => {
+      const avatar = await this.uploadPendingImage('review', this.reviewDraft.avatar);
       await this.reviewData.saveReview({
         ...this.reviewDraft,
+        avatar,
         rating: Number(this.reviewDraft.rating)
       });
       this.reviewDraft = this.emptyReview();
       this.reviews.set(await this.reviewData.getAdminReviews());
     }, 'Review saved.');
+  }
+
+  /** Reloads lists without the shimmer, so the import result stays on screen. */
+  async refreshAfterImport(): Promise<void> {
+    try {
+      const catalog = await this.data.getAdminCatalog();
+      this.products.set(catalog.products);
+      this.categories.set(catalog.categories);
+      this.subcategories.set(catalog.subcategories);
+      this.addons.set(catalog.addons);
+      this.banners.set(catalog.banners);
+      await this.store.refreshCatalog();
+    } catch (error) {
+      this.error.set(this.errorMessage(error));
+    }
   }
 
   async load(): Promise<boolean> {
@@ -274,14 +336,44 @@ export class AdminDashboardComponent implements OnInit {
   }
 
   editProduct(product: AdminProduct): void {
+    this.clearPendingImage('product');
     this.section.set('products');
-    this.productDraft = { ...product };
+    // A cake without variants starts from the price it has now.
+    const variants = product.weight_options?.length
+      ? product.weight_options
+      : product.unit_type === 'count'
+        ? [6, 12, 24].map(count => ({ name: `${count} cupcakes`, price: Math.round(product.price * count / 6) }))
+        : [{ name: '500 g', price: product.price }];
+    this.productDraft = { ...product, weight_options: variants.map(option => ({ ...option })) };
     this.productFlavoursInput = (product.flavours?.length ? product.flavours : DEFAULT_FLAVOURS).join(', ');
     this.productFormOpen.set(true);
     this.store.toast.set(`Editing ${product.name}`);
   }
 
+  /** Opens a new cake filled in from an existing one. Its title must be changed before saving. */
+  duplicateProduct(product: AdminProduct): void {
+    this.editProduct(product);
+    const { id: _id, ...copy } = this.productDraft;
+    this.productDraft = { ...copy, rating: 5, reviews: 0 };
+    this.error.set('');
+    this.store.toast.set('Copy created. Change the title, then save.');
+  }
+
+  async toggleStock(product: AdminProduct): Promise<void> {
+    const inStock = product.in_stock === false;
+    await this.runSave(async () => {
+      await this.data.saveProduct({
+        ...product,
+        subcategory: product.subcategory || '',
+        flavours: product.flavours?.length ? product.flavours : [...DEFAULT_FLAVOURS],
+        in_stock: inStock
+      });
+      await this.refreshAfterImport();
+    }, `${product.name} is now ${inStock ? 'in stock' : 'out of stock'}.`);
+  }
+
   addProduct(): void {
+    this.clearPendingImage('product');
     this.productDraft = this.emptyProduct();
     this.productFlavoursInput = DEFAULT_FLAVOURS.join(', ');
     this.error.set('');
@@ -289,6 +381,7 @@ export class AdminDashboardComponent implements OnInit {
   }
 
   closeProductForm(): void {
+    this.clearPendingImage('product');
     this.productFormOpen.set(false);
     this.closeImagePreview();
     this.productDraft = this.emptyProduct();
@@ -308,14 +401,51 @@ export class AdminDashboardComponent implements OnInit {
     this.previewImage.set('');
   }
 
+  readonly tagOptions = ['Recommended', 'Hot seller', 'Limited'];
+
+  /** Tags are saved in the badge field, separated by commas. */
+  tags(): string[] {
+    return (this.productDraft.badge ?? '').split(',').map(tag => tag.trim()).filter(Boolean);
+  }
+
+  toggleTag(tag: string): void {
+    const tags = this.tags();
+    this.productDraft.badge = (tags.includes(tag) ? tags.filter(t => t !== tag) : [...tags, tag]).join(', ');
+  }
+
+  addWeightOption(): void {
+    this.productDraft.weight_options = [...(this.productDraft.weight_options ?? []), { name: '', price: 0 }];
+  }
+
+  removeWeightOption(index: number): void {
+    this.productDraft.weight_options = (this.productDraft.weight_options ?? []).filter((_, i) => i !== index);
+  }
+
   async saveProduct(): Promise<void> {
     await this.runSave(async () => {
+      const variants = (this.productDraft.weight_options ?? [])
+        .map(option => ({ name: option.name.trim(), price: Number(option.price) }));
+      if (!variants.length || variants.some(option => !option.name || !(option.price > 0))) {
+        throw new Error('Every variant needs a weight and a price.');
+      }
+      if (new Set(variants.map(option => option.name.toLowerCase())).size !== variants.length) {
+        throw new Error('Each variant can be added only once.');
+      }
+      const title = this.productDraft.name.trim().toLowerCase();
+      const sameTitle = (product: AdminProduct) => product.name.trim().toLowerCase() === title;
+      const keepsTitle = this.products().some(product => product.id === this.productDraft.id && sameTitle(product));
+      if (!keepsTitle && this.products().some(product => product.id !== this.productDraft.id && sameTitle(product))) {
+        throw new Error('A cake with this title already exists. Change the title.');
+      }
+      const image = await this.uploadPendingImage('product', this.productDraft.image, true);
       await this.data.saveProduct({
         ...this.productDraft,
+        image,
         subcategory: this.productDraft.subcategory || '',
         flavours: this.productFlavoursInput.split(',').map(flavour => flavour.trim()).filter(Boolean),
-        old_price: Number(this.productDraft.old_price),
-        price: Number(this.productDraft.price)
+        weight_options: variants,
+        old_price: 0,
+        price: Math.min(...variants.map(option => option.price))
       });
       this.productDraft = this.emptyProduct();
       this.productFlavoursInput = DEFAULT_FLAVOURS.join(', ');
@@ -334,6 +464,7 @@ export class AdminDashboardComponent implements OnInit {
   }
 
   editCategory(category: AdminCategory): void {
+    this.clearPendingImage('category');
     this.section.set('categories');
     this.subcategoryFormOpen.set(false);
     this.categoryDraft = { ...category };
@@ -342,6 +473,7 @@ export class AdminDashboardComponent implements OnInit {
   }
 
   addCategory(): void {
+    this.clearPendingImage('category');
     this.subcategoryFormOpen.set(false);
     this.categoryDraft = this.emptyCategory();
     this.error.set('');
@@ -349,6 +481,7 @@ export class AdminDashboardComponent implements OnInit {
   }
 
   closeCategoryForm(): void {
+    this.clearPendingImage('category');
     this.categoryFormOpen.set(false);
     this.closeImagePreview();
     this.categoryDraft = this.emptyCategory();
@@ -357,7 +490,8 @@ export class AdminDashboardComponent implements OnInit {
 
   async saveCategory(): Promise<void> {
     await this.runSave(async () => {
-      await this.data.saveCategory(this.categoryDraft);
+      const image = await this.uploadPendingImage('category', this.categoryDraft.image, true);
+      await this.data.saveCategory({ ...this.categoryDraft, image });
       this.categoryDraft = this.emptyCategory();
       if (!await this.load()) throw new Error('Category was saved, but the list could not be refreshed.');
       await this.store.refreshCatalog();
@@ -367,6 +501,7 @@ export class AdminDashboardComponent implements OnInit {
   }
 
   editSubcategory(subcategory: AdminSubcategory): void {
+    this.clearPendingImage('subcategory');
     this.section.set('categories');
     this.categoryFormOpen.set(false);
     this.subcategoryDraft = { ...subcategory };
@@ -375,6 +510,7 @@ export class AdminDashboardComponent implements OnInit {
   }
 
   addSubcategory(): void {
+    this.clearPendingImage('subcategory');
     this.categoryFormOpen.set(false);
     this.subcategoryDraft = this.emptySubcategory();
     this.error.set('');
@@ -382,6 +518,7 @@ export class AdminDashboardComponent implements OnInit {
   }
 
   closeSubcategoryForm(): void {
+    this.clearPendingImage('subcategory');
     this.subcategoryFormOpen.set(false);
     this.closeImagePreview();
     this.subcategoryDraft = this.emptySubcategory();
@@ -390,7 +527,8 @@ export class AdminDashboardComponent implements OnInit {
 
   async saveSubcategory(): Promise<void> {
     await this.runSave(async () => {
-      await this.data.saveSubcategory(this.subcategoryDraft);
+      const image = await this.uploadPendingImage('subcategory', this.subcategoryDraft.image);
+      await this.data.saveSubcategory({ ...this.subcategoryDraft, image });
       this.subcategoryDraft = this.emptySubcategory();
       if (!await this.load()) throw new Error('Subcategory was saved, but the list could not be refreshed.');
       await this.store.refreshCatalog();
@@ -400,6 +538,7 @@ export class AdminDashboardComponent implements OnInit {
   }
 
   editAddon(addon: AdminAddon): void {
+    this.clearPendingImage('addon');
     this.section.set('addons');
     this.addonDraft = { ...addon };
     this.addonFormOpen.set(true);
@@ -407,12 +546,14 @@ export class AdminDashboardComponent implements OnInit {
   }
 
   addAddon(): void {
+    this.clearPendingImage('addon');
     this.addonDraft = this.emptyAddon();
     this.error.set('');
     this.addonFormOpen.set(true);
   }
 
   closeAddonForm(): void {
+    this.clearPendingImage('addon');
     this.addonFormOpen.set(false);
     this.closeImagePreview();
     this.addonDraft = this.emptyAddon();
@@ -421,8 +562,10 @@ export class AdminDashboardComponent implements OnInit {
 
   async saveAddon(): Promise<void> {
     await this.runSave(async () => {
+      const image = await this.uploadPendingImage('addon', this.addonDraft.image);
       await this.data.saveAddon({
         ...this.addonDraft,
+        image,
         product_id: this.addonDraft.product_id ? Number(this.addonDraft.product_id) : null,
         price: Number(this.addonDraft.price)
       });
@@ -435,6 +578,7 @@ export class AdminDashboardComponent implements OnInit {
   }
 
   editBanner(banner: AdminBanner): void {
+    this.clearPendingImage('banner');
     this.section.set('banners');
     this.bannerDraft = { ...banner };
     this.bannerFormOpen.set(true);
@@ -442,12 +586,14 @@ export class AdminDashboardComponent implements OnInit {
   }
 
   addBanner(): void {
+    this.clearPendingImage('banner');
     this.bannerDraft = this.emptyBanner();
     this.error.set('');
     this.bannerFormOpen.set(true);
   }
 
   closeBannerForm(): void {
+    this.clearPendingImage('banner');
     this.bannerFormOpen.set(false);
     this.closeImagePreview();
     this.bannerDraft = this.emptyBanner();
@@ -456,7 +602,8 @@ export class AdminDashboardComponent implements OnInit {
 
   async saveBanner(): Promise<void> {
     await this.runSave(async () => {
-      await this.data.saveBanner(this.bannerDraft);
+      const image = await this.uploadPendingImage('banner', this.bannerDraft.image, true);
+      await this.data.saveBanner({ ...this.bannerDraft, image });
       this.bannerDraft = this.emptyBanner();
       if (!await this.load()) throw new Error('Banner was saved, but the list could not be refreshed.');
       await this.store.refreshCatalog();
@@ -568,44 +715,42 @@ export class AdminDashboardComponent implements OnInit {
     this.pendingDelete.set({ type, id, name, permanent: false });
   }
 
-  async uploadImage(event: Event, target: 'product' | 'category' | 'subcategory' | 'addon' | 'banner' | 'review'): Promise<void> {
+  selectImage(event: Event, target: ImageUploadTarget): void {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
     if (!file) return;
     if (!file.type.startsWith('image/')) {
       this.error.set('Select an image file.');
+      this.clearPendingImage(target);
       input.value = '';
       return;
     }
     if (file.size > 15 * 1024 * 1024) {
       this.error.set('Image must be 15 MB or smaller.');
+      this.clearPendingImage(target);
       input.value = '';
       return;
     }
 
     this.error.set('');
-    this.saving.set(true);
-    try {
-      const result = await this.data.uploadImage(file, target);
-      if (target === 'product') this.productDraft.image = result.url;
-      if (target === 'category') this.categoryDraft.image = result.url;
-      if (target === 'subcategory') this.subcategoryDraft.image = result.url;
-      if (target === 'addon') this.addonDraft.image = result.url;
-      if (target === 'banner') this.bannerDraft.image = result.url;
-      if (target === 'review') this.reviewDraft.avatar = result.url;
-      const savedPct = result.originalBytes > result.optimizedBytes
-        ? Math.round((1 - result.optimizedBytes / result.originalBytes) * 100)
-        : 0;
-      const detail = savedPct > 0
-        ? `Image optimized & uploaded: ${formatBytes(result.originalBytes)} → ${formatBytes(result.optimizedBytes)} (${savedPct}% smaller).`
-        : `Image uploaded (${formatBytes(result.optimizedBytes)}).`;
-      this.store.toast.set(detail);
-    } catch (error) {
-      this.error.set(this.errorMessage(error));
-    } finally {
-      this.saving.set(false);
-      input.value = '';
-    }
+    this.clearPendingImage(target, false);
+    this.pendingImages.set(target, file);
+    this.pendingImagePreviews.set(target, URL.createObjectURL(file));
+    this.pendingImageInputs.set(target, input);
+    this.store.toast.set('Image selected. It will be compressed and uploaded when you save.');
+  }
+
+  selectedImageName(target: ImageUploadTarget): string {
+    return this.pendingImages.get(target)?.name ?? '';
+  }
+
+  imagePreviewSource(target: ImageUploadTarget, currentImage: string | null | undefined): string {
+    return this.pendingImagePreviews.get(target) ?? currentImage ?? '';
+  }
+
+  clearReviewDraft(): void {
+    this.clearPendingImage('review');
+    this.reviewDraft = this.emptyReview();
   }
 
   async signOut(): Promise<void> {
@@ -619,9 +764,10 @@ export class AdminDashboardComponent implements OnInit {
   private async runSave(action: () => Promise<void>, success: string): Promise<void> {
     this.saving.set(true);
     this.error.set('');
+    this.imageUploadSummary = '';
     try {
       await action();
-      this.store.toast.set(success);
+      this.store.toast.set(this.imageUploadSummary ? `${success} ${this.imageUploadSummary}` : success);
     } catch (error) {
       this.error.set(this.errorMessage(error));
     } finally {
@@ -631,6 +777,52 @@ export class AdminDashboardComponent implements OnInit {
 
   private errorMessage(error: unknown): string {
     return error instanceof Error ? error.message : 'The requested change could not be saved.';
+  }
+
+  private async uploadPendingImage(
+    target: ImageUploadTarget,
+    currentImage: string | null | undefined,
+    required = false
+  ): Promise<string> {
+    const file = this.pendingImages.get(target);
+    if (!file) {
+      if (required && !currentImage) throw new Error('Choose an image before saving.');
+      return currentImage ?? '';
+    }
+
+    this.store.toast.set('Compressing and uploading image…');
+    const result = await this.data.uploadImage(file, target);
+    if (result.originalBytes > result.optimizedBytes) {
+      this.imageUploadSummary = `Image compressed from ${formatBytes(result.originalBytes)} to ${formatBytes(result.optimizedBytes)}.`;
+    }
+    this.setDraftImage(target, result.url);
+    this.clearPendingImage(target);
+    return result.url;
+  }
+
+  private setDraftImage(target: ImageUploadTarget, image: string): void {
+    if (target === 'product') this.productDraft.image = image;
+    if (target === 'category') this.categoryDraft.image = image;
+    if (target === 'subcategory') this.subcategoryDraft.image = image;
+    if (target === 'addon') this.addonDraft.image = image;
+    if (target === 'banner') this.bannerDraft.image = image;
+    if (target === 'review') this.reviewDraft.avatar = image;
+  }
+
+  private clearPendingImage(target: ImageUploadTarget, resetInput = true): void {
+    this.pendingImages.delete(target);
+    const preview = this.pendingImagePreviews.get(target);
+    if (preview) URL.revokeObjectURL(preview);
+    this.pendingImagePreviews.delete(target);
+    const input = this.pendingImageInputs.get(target);
+    if (resetInput && input) input.value = '';
+    this.pendingImageInputs.delete(target);
+  }
+
+  private clearPendingImages(): void {
+    for (const target of ['product', 'category', 'subcategory', 'addon', 'banner', 'review'] as const) {
+      this.clearPendingImage(target);
+    }
   }
 
   emptyProduct(): ProductDraft {
@@ -649,6 +841,8 @@ export class AdminDashboardComponent implements OnInit {
       active: true,
       flavours: [...DEFAULT_FLAVOURS],
       unit_type: 'weight',
+      weight_options: [{ name: '', price: 0 }],
+      in_stock: true,
       subcategory: ''
     };
   }

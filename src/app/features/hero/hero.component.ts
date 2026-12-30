@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { CakeSearchService } from '../../core/services/cake-search.service';
 import { GOOGLE_BUSINESS_PROFILE } from '../../core/data/google-business-profile.data';
 import { StoreService } from '../../core/services/store.service';
+import { ContentService } from '../../core/services/content.service';
 import {
   LucideMapPin,
   LucideSearch,
@@ -27,6 +28,7 @@ import {
 export class HeroComponent implements OnDestroy {
   readonly store = inject(StoreService);
   private readonly cakeSearch = inject(CakeSearchService);
+  readonly content = inject(ContentService);
   readonly googleProfile = GOOGLE_BUSINESS_PROFILE;
   readonly animatedGoogleReviewCount = signal(0);
   private animationFrame?: number;

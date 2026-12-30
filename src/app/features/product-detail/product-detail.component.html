@@ -100,10 +100,12 @@
 
           <div class="mt-5 flex flex-wrap items-end gap-x-3 gap-y-1">
             <strong class="font-display text-4xl font-bold text-espresso">{{ totalPrice() | formatPrice }}</strong>
-            <span class="pb-1 text-sm text-cocoa/40 line-through">{{ oldPrice() | formatPrice }}</span>
-            <span class="pb-1 text-sm font-bold text-sage">
-              {{ 100 - (price() / oldPrice() * 100) | number:'1.0-0' }}% off
-            </span>
+            @if (oldPrice() > price()) {
+              <span class="pb-1 text-sm text-cocoa/40 line-through">{{ oldPrice() | formatPrice }}</span>
+              <span class="pb-1 text-sm font-bold text-sage">
+                {{ 100 - (price() / oldPrice() * 100) | number:'1.0-0' }}% off
+              </span>
+            }
             <span class="w-full text-xs text-cocoa/45">Inclusive of all taxes</span>
           </div>
 
@@ -132,7 +134,7 @@
             </fieldset>
           }
 
-          @if (cake.unit_type === 'count') {
+          @if (byCount()) {
             <fieldset class="mt-6">
               <legend class="mb-3 text-sm font-semibold">Cupcake quantity <span class="font-normal text-cocoa/45">· Count</span></legend>
               <div class="flex flex-wrap gap-2">
@@ -155,7 +157,7 @@
             <fieldset class="mt-6">
               <legend class="mb-3 text-sm font-semibold">Weight <span class="font-normal text-cocoa/45">· Serving info</span></legend>
               <div class="grid grid-cols-3 gap-2 sm:grid-cols-6">
-                @for (size of sizes; track size.label) {
+                @for (size of sizes(); track size.label) {
                   <button
                     type="button"
                     (click)="selectedSize.set(size.label)"
@@ -241,9 +243,10 @@
 
           <button
             (click)="addToBag(cake)"
-            class="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-cocoa px-5 py-4 text-sm font-bold text-cream transition hover:bg-espresso">
+            [disabled]="cake.in_stock === false"
+            class="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-cocoa px-5 py-4 text-sm font-bold text-cream transition hover:bg-espresso disabled:cursor-not-allowed disabled:opacity-45">
             <svg lucideShoppingBag [size]="18"></svg>
-            Add to cart · {{ totalPrice() | formatPrice }}
+            {{ cake.in_stock === false ? 'Out of stock' : 'Add to cart · ' + (totalPrice() | formatPrice) }}
           </button>
           <button
             (click)="navigateToShop()"

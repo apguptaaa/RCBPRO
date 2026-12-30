@@ -27,6 +27,9 @@ export interface MenuItem {
   foodType: string;
   variants: MenuVariant[];
   modifierGroupIds: string[];
+  inStock?: boolean;
+  /** Tags such as "Recommended, Hot seller". */
+  badge?: string;
 }
 
 export interface MenuModifierOption {

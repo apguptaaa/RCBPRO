@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { MenuService } from '../../core/services/menu.service';
+import { StoreService } from '../../core/services/store.service';
 
 @Component({
   selector: 'app-categories',
@@ -9,12 +10,14 @@ import { MenuService } from '../../core/services/menu.service';
 })
 export class CategoriesComponent {
   private readonly menu = inject(MenuService);
+  private readonly store = inject(StoreService);
   private readonly router = inject(Router);
   readonly categories = computed(() => {
     const data = this.menu.data();
     return data.categories.map(category => ({
       ...category,
-      image: data.items.find(item => item.category === category.name)?.imageUrl
+      image: this.store.adminCategories().find(item => item.name.toLowerCase() === category.name.toLowerCase())?.image
+        || data.items.find(item => item.category === category.name)?.imageUrl
         || '/images/menu-placeholder.svg'
     }));
   });

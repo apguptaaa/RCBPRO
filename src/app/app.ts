@@ -1,5 +1,8 @@
-import { Component, OnDestroy, OnInit, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
+import { filter, map } from 'rxjs';
+import { AdminAuthService } from './core/services/admin-auth.service';
 import { AnnouncementBarComponent } from './layout/announcement-bar/announcement-bar.component';
 import { HeaderComponent } from './layout/header/header.component';
 import { FooterComponent } from './layout/footer/footer.component';
@@ -34,6 +37,7 @@ export function isNewYear2027Season(date: Date): boolean {
   standalone: true,
   imports: [
     RouterOutlet,
+    RouterLink,
     // Layout chrome (persistent across all routes)
     AnnouncementBarComponent,
     HeaderComponent,
@@ -56,6 +60,16 @@ export function isNewYear2027Season(date: Date): boolean {
   styleUrl: './app.css'
 })
 export class App implements OnInit, OnDestroy {
+  readonly auth = inject(AdminAuthService);
+  private readonly router = inject(Router);
+  /** True on /admin, where the shop's floating buttons are hidden. */
+  readonly onAdminPage = toSignal(
+    this.router.events.pipe(
+      filter(event => event instanceof NavigationEnd),
+      map(() => this.router.url.startsWith('/admin'))
+    ),
+    { initialValue: this.router.url.startsWith('/admin') }
+  );
   readonly christmasSeason = signal(isChristmasSeason(new Date()));
   readonly santaSeason = signal(isSantaSeason(new Date()));
   readonly newYearSeason = signal(isNewYear2027Season(new Date()));

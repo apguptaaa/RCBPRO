@@ -1,6 +1,5 @@
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { CartItem, Category, Product } from '../models/product.model';
-import { CATEGORY_DATA, PRODUCTS } from '../data/catalog.data';
 import { AdminAddon, AdminBanner } from '../data/admin-catalog.models';
 import { AdminDataService } from './admin-data.service';
 import { AdminAuthService } from './admin-auth.service';
@@ -40,11 +39,19 @@ export class StoreService {
   private cartSync: Promise<void> = Promise.resolve();
   private favoritesSync: Promise<void> = Promise.resolve();
   private connectedAccount = '';
-  readonly products     = signal<Product[]>(PRODUCTS.map(product => ({ ...product })));
-  readonly categories = signal<Category[]>(CATEGORY_DATA.map(category => ({ ...category })));
+  readonly products     = signal<Product[]>([]);
+  readonly categories = signal<Category[]>([]);
   readonly addons = signal<AdminAddon[]>([]);
   readonly banners = signal<AdminBanner[]>([]);
   readonly catalogError = signal('');
+  /** Only what the admin panel saved, without the built-in sample data. */
+  readonly adminCategories = signal<{ name: string; image: string }[]>([]);
+  /** Admin panel data used by the menu pages. */
+  readonly adminCatalog = signal<{
+    categories: string[];
+    subcategories: { name: string; parent: string }[];
+    products: Product[];
+  }>({ categories: [], subcategories: [], products: [] });
 
   // ── Overlay state ────────────────────────────────────────────────────────
   readonly mobileOpen = signal(false);
@@ -128,12 +135,7 @@ export class StoreService {
         ...product,
         oldPrice: old_price
       }));
-      const productsById = new Map<number, Product>();
-      for (const product of apiProducts) productsById.set(product.id, product);
-      for (const product of PRODUCTS) {
-        if (!productsById.has(product.id)) productsById.set(product.id, product);
-      }
-      this.products.set([...productsById.values()]);
+      this.products.set(apiProducts);
       const categoriesFromApi = [
         ...categories.map(({ name, image }) => ({ name, image })),
         ...subcategories
@@ -144,16 +146,20 @@ export class StoreService {
             parentName: categories.find(category => category.id === subcategory.categoryId)?.name
           }))
       ];
-      const categoriesByName = new Map(
-        CATEGORY_DATA.map(category => [category.name.toLowerCase(), { ...category }])
-      );
+      const categoriesByName = new Map<string, Category>();
       for (const category of categoriesFromApi) {
-        categoriesByName.set(category.name.toLowerCase(), {
-          ...category,
-          image: category.image || CATEGORY_DATA.find(item => item.name === category.name)?.image || ''
-        });
+        categoriesByName.set(category.name.toLowerCase(), category);
       }
       this.categories.set([...categoriesByName.values()]);
+      this.adminCategories.set(categories.map(({ name, image }) => ({ name, image })));
+      this.adminCatalog.set({
+        categories: categories.map(category => category.name),
+        subcategories: subcategories.flatMap(sub => {
+          const parent = categories.find(category => category.id === sub.categoryId);
+          return parent ? [{ name: sub.name, parent: parent.name }] : [];
+        }),
+        products: apiProducts
+      });
       this.addons.set(addons);
       this.banners.set(banners);
       this.catalogError.set('');
@@ -170,9 +176,15 @@ export class StoreService {
 
   // ── Cart ─────────────────────────────────────────────────────────────────
   addToCart(product: Product, options: { variant?: string; message?: string } = {}): void {
+    if (product.in_stock === false) {
+      this.toast.set(`${product.name} is out of stock`);
+      return;
+    }
+    // Without a chosen variant, the one whose price is shown (the cheapest) is added.
+    const cheapest = product.weight_options?.find(option => option.price === product.price);
     const item = {
       ...product,
-      variant: options.variant?.trim() || undefined,
+      variant: options.variant?.trim() || (cheapest ? `Weight: ${cheapest.name}` : undefined),
       message: options.message?.trim() || undefined
     };
     this.cart.update(current => {

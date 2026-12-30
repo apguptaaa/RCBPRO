@@ -43,7 +43,9 @@
         <!-- Price row -->
         <div class="mt-6 flex items-end gap-3">
           <strong class="text-2xl">{{ product.price | formatPrice }}</strong>
-          <span class="pb-1 text-sm text-cocoa/40 line-through">{{ product.oldPrice | formatPrice }}</span>
+          @if (product.oldPrice > product.price) {
+            <span class="pb-1 text-sm text-cocoa/40 line-through">{{ product.oldPrice | formatPrice }}</span>
+          }
         </div>
 
         <!-- Delivery info -->
@@ -57,9 +59,10 @@
         <!-- Add to bag -->
         <button
           (click)="addAndClose()"
-          class="mt-6 flex items-center justify-center gap-2 rounded-xl bg-cocoa px-5 py-4 text-sm font-bold text-cream transition hover:bg-espresso">
+          [disabled]="product.in_stock === false"
+          class="mt-6 flex items-center justify-center gap-2 rounded-xl bg-cocoa px-5 py-4 text-sm font-bold text-cream transition hover:bg-espresso disabled:cursor-not-allowed disabled:opacity-45">
           <svg lucideShoppingBag [size]="18"></svg>
-          Add to bag
+          {{ product.in_stock === false ? 'Out of stock' : 'Add to bag' }}
         </button>
       </div>
 

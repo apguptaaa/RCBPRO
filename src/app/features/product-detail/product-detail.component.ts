@@ -76,14 +76,23 @@ export class ProductDetailComponent {
     }
   ];
 
-  readonly sizes = [
-    { label: '500 g', grams: 500 },
-    { label: '1 kg', grams: 1000 },
-    { label: '1.5 kg', grams: 1500 },
-    { label: '2 kg', grams: 2000 },
-    { label: '3 kg', grams: 3000 },
-    { label: '4 kg', grams: 4000 }
-  ];
+  /** The cake's own variants, or the standard sizes priced from the 500 g price. */
+  readonly sizes = computed(() => {
+    const product = this.product();
+    if (product?.weight_options?.length) {
+      return product.weight_options.map(option => ({ label: option.name, price: option.price, old_price: 0 }));
+    }
+    return [500, 1000, 1500, 2000, 3000, 4000].map(grams => ({
+      label: grams < 1000 ? `${grams} g` : `${grams / 1000} kg`,
+      price: Math.round((product?.price ?? 0) * grams / 500),
+      old_price: Math.round((product?.oldPrice ?? 0) * grams / 500)
+    }));
+  });
+  /** Cupcakes without their own variants are sold in boxes of 6, 12 or 24. */
+  readonly byCount = computed(() => {
+    const product = this.product();
+    return product?.unit_type === 'count' && !product.weight_options?.length;
+  });
   readonly cupcakeCounts = [6, 12, 24];
   readonly selectedSize = signal('500 g');
   readonly selectedCupCount = signal(6);
@@ -97,16 +106,16 @@ export class ProductDetailComponent {
 
   readonly price = computed(() => {
     const product = this.product();
-    if (product?.unit_type === 'count') return Math.round(product.price * this.selectedCupCount() / 6);
-    const size = this.sizes.find(item => item.label === this.selectedSize());
-    return product && size ? Math.round(product.price * size.grams / 500) : product?.price ?? 0;
+    if (product && this.byCount()) return Math.round(product.price * this.selectedCupCount() / 6);
+    const size = this.sizes().find(item => item.label === this.selectedSize());
+    return size?.price ?? product?.price ?? 0;
   });
 
   readonly oldPrice = computed(() => {
     const product = this.product();
-    if (product?.unit_type === 'count') return Math.round(product.oldPrice * this.selectedCupCount() / 6);
-    const size = this.sizes.find(item => item.label === this.selectedSize());
-    return product && size ? Math.round(product.oldPrice * size.grams / 500) : product?.oldPrice ?? 0;
+    if (product && this.byCount()) return Math.round(product.oldPrice * this.selectedCupCount() / 6);
+    const size = this.sizes().find(item => item.label === this.selectedSize());
+    return size?.old_price ?? product?.oldPrice ?? 0;
   });
   readonly applicableAddons = computed(() => {
     const productId = this.product()?.id;
@@ -119,6 +128,12 @@ export class ProductDetailComponent {
   });
 
   constructor() {
+    effect(() => {
+      const sizes = this.sizes();
+      if (!sizes.some(size => size.label === this.selectedSize())) {
+        this.selectedSize.set(sizes[0]?.label ?? '');
+      }
+    });
     effect(() => {
       const flavours = this.availableFlavours();
       if (!flavours.includes(this.selectedFlavour())) {
@@ -183,7 +198,7 @@ export class ProductDetailComponent {
       .map(addon => addon.name);
     const variant = [
       this.selectedFlavour() ? `Flavour: ${this.selectedFlavour()}` : '',
-      product.unit_type === 'count' ? `Quantity: ${this.selectedCupCount()} cupcakes` : `Weight: ${size}`,
+      this.byCount() ? `Quantity: ${this.selectedCupCount()} cupcakes` : `Weight: ${size}`,
       this.heartShape() ? 'Heart shape' : '',
       selectedAddons.length ? `Add-ons: ${selectedAddons.join(', ')}` : ''
     ].filter(Boolean).join(' · ');

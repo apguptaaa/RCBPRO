@@ -127,7 +127,8 @@ export class MenuItemDetailComponent {
   }
 
   canAddToCart(item: MenuItem): boolean {
-    return item.variants.length > 0
+    return item.inStock !== false
+      && item.variants.length > 0
       && this.menu.getAddOns(item)
         .filter(group => this.isSingleChoice(group))
         .every(group => group.options.some(option => this.isOptionSelected(item, option.id)));
@@ -138,7 +139,7 @@ export class MenuItemDetailComponent {
 
     const price = this.totalPrice(item);
     const product: Product = {
-      id: Number(item.catalogueId),
+      id: Number(item.catalogueId.replace('db-', '')),
       name: item.name,
       category: item.category,
       subcategory: item.subcategory || undefined,
@@ -183,7 +184,7 @@ export class MenuItemDetailComponent {
       customer_name: this.auth.user()?.name,
       details: {
         items: [{
-          product_id: Number(item.catalogueId),
+          product_id: Number(item.catalogueId.replace('db-', '')),
           name: item.name,
           quantity: 1,
           variant,
