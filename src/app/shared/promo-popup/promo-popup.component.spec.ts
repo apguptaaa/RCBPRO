@@ -24,12 +24,13 @@ describe('PromoPopupComponent', () => {
     component.visible.set(true);
     component.won.set({ label: '10% OFF', code: 'SWEET10', color: '#697360', emoji: '🎉' });
     component.phone.set('1234567890');
+    component.name.set('Asha');
 
     const savingPhone = component.claim();
     await savingPhone;
     fixture.detectChanges();
 
-    expect(post).toHaveBeenCalledWith('/promo/claim', { phone: '1234567890' });
+    expect(post).toHaveBeenCalledWith('/promo/claim', { name: 'Asha', phone: '1234567890' });
     expect(component.won()?.code).toBe('SWEET10');
     expect(fixture.nativeElement.textContent).toContain('SWEET10');
     expect(fixture.nativeElement.textContent).toContain('Your reward code is ready. We could not save your phone number. Please try again.');

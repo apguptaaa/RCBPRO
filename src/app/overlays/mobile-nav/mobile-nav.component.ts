@@ -3,18 +3,25 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { StoreService } from '../../core/services/store.service';
 import { AdminAuthService } from '../../core/services/admin-auth.service';
 import { MenuService } from '../../core/services/menu.service';
+import { GOOGLE_BUSINESS_PROFILE } from '../../core/data/google-business-profile.data';
 import {
   LucideX,
   LucideChevronRight,
   LucidePhone,
   LucideStar,
   LucideHeart,
-  LucideMenu
+  LucideMenu,
+  LucideCakeSlice,
+  LucideGift,
+  LucidePencil,
+  LucideClipboardList
 } from '@lucide/angular';
 
 interface NavLink {
   label: string;
+  hint: string;
   path: string;
+  icon: string;
 }
 
 @Component({
@@ -27,6 +34,10 @@ interface NavLink {
     LucideStar,
     LucideHeart,
     LucideMenu,
+    LucideCakeSlice,
+    LucideGift,
+    LucidePencil,
+    LucideClipboardList,
     RouterLink,
     RouterLinkActive
   ],
@@ -47,14 +58,20 @@ export class MobileNavComponent {
     }));
   });
 
-  readonly navLinks: NavLink[] = [
-    { label: 'Home',           path: '/' },
-    { label: 'Full menu',      path: '/menu' },
-    { label: 'Best Sellers',   path: '/best-sellers' },
-    { label: 'Occasions',      path: '/occasions' },
-    { label: 'Customize cake', path: '/customize' },
-    { label: 'Help & support', path: '/support' },
-    { label: 'About us',       path: '/about' }
+  readonly google = GOOGLE_BUSINESS_PROFILE;
+
+  readonly exploreLinks: NavLink[] = [
+    { label: 'Home',           hint: 'Back to the start',            path: '/',             icon: '🏠' },
+    { label: 'Full menu',      hint: 'All cakes, brownies and more', path: '/menu',         icon: '🍰' },
+    { label: 'Best sellers',   hint: 'Most loved by customers',      path: '/best-sellers', icon: '⭐' },
+    { label: 'Occasions',      hint: 'Birthday, anniversary and more', path: '/occasions',  icon: '🎉' },
+    { label: 'Customize cake', hint: 'Design your own cake',         path: '/customize',    icon: '🎨' }
+  ];
+
+  readonly helpLinks: NavLink[] = [
+    { label: 'Customer reviews', hint: 'What our customers say',       path: '/reviews', icon: '💬' },
+    { label: 'Help & support',   hint: 'Orders, delivery and questions', path: '/support', icon: '🙋' },
+    { label: 'About us',         hint: 'Our story',                    path: '/about',   icon: '👑' }
   ];
 
   constructor() {

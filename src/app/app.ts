@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { AdminAuthService } from './core/services/admin-auth.service';
+import { StoreService } from './core/services/store.service';
 import { AnnouncementBarComponent } from './layout/announcement-bar/announcement-bar.component';
 import { HeaderComponent } from './layout/header/header.component';
 import { FooterComponent } from './layout/footer/footer.component';
@@ -61,6 +62,7 @@ export function isNewYear2027Season(date: Date): boolean {
 })
 export class App implements OnInit, OnDestroy {
   readonly auth = inject(AdminAuthService);
+  readonly store = inject(StoreService);
   private readonly router = inject(Router);
   /** True on /admin, where the shop's floating buttons are hidden. */
   readonly onAdminPage = toSignal(

@@ -23,7 +23,7 @@
       <app-cake-helper />
       <app-scroll-to-top />
     }
-    @if ((auth.role() === 'admin' || auth.role() === 'super_admin') && !onAdminPage()) {
+    @if ((auth.role() === 'admin' || auth.role() === 'super_admin') && !onAdminPage() && !store.mobileOpen()) {
       <a routerLink="/admin"
         class="fixed left-3 z-[60] flex min-h-11 items-center rounded-full border border-[#f2b84b] bg-cocoa px-4 text-xs font-bold text-cream shadow-card"
         [style.bottom]="'calc(5.5rem + env(safe-area-inset-bottom))'">

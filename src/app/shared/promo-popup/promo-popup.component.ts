@@ -92,7 +92,7 @@ function isPromoReward(value: unknown): value is PromoReward {
       border-radius: 50%;
       background: white;
       border: 3px solid #3a241b;
-      font-size: 0.6rem;
+      font-size: 0.7rem;
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: .08em;
@@ -117,6 +117,7 @@ export class PromoPopupComponent implements OnInit, OnDestroy {
   readonly spinning  = signal(false);
   readonly won       = signal<WheelSlice | null>(null);
   readonly phone     = signal('');
+  readonly name      = signal('');
   readonly loading   = signal(false);
   readonly phoneSaved = signal(false);
   readonly error     = signal('');
@@ -125,6 +126,8 @@ export class PromoPopupComponent implements OnInit, OnDestroy {
 
   readonly slices = SLICES;
   readonly phoneValid = computed(() => this.phone().trim().length === 10);
+  readonly nameValid = computed(() => this.name().trim().length >= 2);
+  readonly canSpin = computed(() => this.nameValid() && this.phoneValid());
   readonly store = inject(StoreService);
   private readonly api = inject(ApiClientService);
   private timer?: ReturnType<typeof setTimeout>;
@@ -166,7 +169,8 @@ export class PromoPopupComponent implements OnInit, OnDestroy {
 
       this.won.set(slice);
       this.phone.set(claim.phone);
-      sessionStorage.setItem(CLAIM_SESSION_KEY, JSON.stringify({ phone: claim.phone, offer: slice.code }));
+      this.name.set(claim.name ?? '');
+      sessionStorage.setItem(CLAIM_SESSION_KEY, JSON.stringify({ name: claim.name, phone: claim.phone, offer: slice.code }));
       this.visible.set(true);
       return true;
     } catch {
@@ -228,7 +232,7 @@ export class PromoPopupComponent implements OnInit, OnDestroy {
   }
 
   spin(): void {
-    if (this.spinning() || this.won()) return;
+    if (this.spinning() || this.won() || !this.canSpin()) return;
     this.spinning.set(true);
 
     // Pick a random winner
@@ -266,6 +270,11 @@ export class PromoPopupComponent implements OnInit, OnDestroy {
     requestAnimationFrame(animate);
   }
 
+  onNameInput(event: Event): void {
+    this.name.set((event.target as HTMLInputElement).value.replace(/\s{2,}/g, ' ').slice(0, 60));
+    this.error.set('');
+  }
+
   onPhoneInput(event: Event): void {
     const raw = (event.target as HTMLInputElement).value.replace(/\D/g, '');
     this.phone.set(raw);
@@ -281,14 +290,14 @@ export class PromoPopupComponent implements OnInit, OnDestroy {
     }
     const offer = this.won()?.code;
     if (!offer) return;
-    const localReward: PromoReward = { phone: ph, offer };
+    const localReward: PromoReward = { name: this.name().trim() || undefined, phone: ph, offer };
 
     this.loading.set(true);
     this.phoneSaved.set(false);
     this.claimError.set('');
     try {
       sessionStorage.setItem(CLAIM_SESSION_KEY, JSON.stringify(localReward));
-      const response = await this.api.post<{ phone: string }>('/promo/claim', { phone: ph });
+      const response = await this.api.post<{ phone: string }>('/promo/claim', { name: this.name().trim() || undefined, phone: ph });
       if (!isSavedPhone(response) || response.phone !== ph) {
         throw new Error('The bakery could not save your phone number. Please try again.');
       }
